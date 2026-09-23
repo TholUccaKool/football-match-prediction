@@ -21,6 +21,7 @@ from src.data._soccerdata_patch import patch_soccerdata_session, _BROWSER_UA
 patch_soccerdata_session()
 
 from src.utils.io import load_config, get_raw_dir, season_range
+from src.utils import run_status
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -52,6 +53,8 @@ def _with_retries(fn, label: str):
             return fn()
         except Exception as exc:  # noqa: BLE001 - we re-raise after retries
             last_exc = exc
+            run_status.record("football_data_fetch_error",
+                              f"{label}: {type(exc).__name__}: {str(exc)[:120]}")
             if attempt < len(RETRY_WAITS):
                 wait = RETRY_WAITS[attempt]
                 logger.warning(f"  {label}: {type(exc).__name__}: {exc} - retrying in {wait}s "
@@ -202,5 +205,6 @@ if __name__ == "__main__":
         ingest()
     except IngestAborted as exc:
         logger.error(str(exc))
+        run_status.record("ingest_circuit_breaker", str(exc))
         print(f"::error::Match-history ingest aborted: {exc}")
         sys.exit(1)

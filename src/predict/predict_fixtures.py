@@ -29,6 +29,7 @@ from src.models.dixon_coles import DixonColesModel
 from src.models.gbm_classifier import GBMClassifier, FEATURES_MARKET_BLEND
 from src.models.market_derivations import over_under, btts, correct_score_top_n, asian_handicap
 from src.utils.io import load_config, get_processed_dir, get_raw_dir
+from src.utils import run_status
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 logger = logging.getLogger(__name__)
@@ -228,10 +229,13 @@ def _tsdb_get(url: str) -> dict | None:
             resp = requests.get(url, timeout=15)
         except Exception as exc:
             logger.warning("  TheSportsDB request error for %s: %s", url, exc)
+            run_status.record("tsdb_request_failed", f"{url}: {exc}")
             time.sleep(TSDB_REQUEST_DELAY)
             return None
 
         if resp.status_code == 429 or resp.status_code >= 500:
+            if resp.status_code == 429:
+                run_status.record("tsdb_rate_limited", f"{url} (attempt {attempt + 1})")
             if attempt < n_retries:
                 wait = TSDB_RETRY_WAITS[attempt]
                 logger.warning("  TheSportsDB HTTP %d for %s - backing off %ds (retry %d/%d)",
@@ -240,6 +244,7 @@ def _tsdb_get(url: str) -> dict | None:
                 continue
             logger.warning("  TheSportsDB HTTP %d for %s - giving up after %d retries",
                            resp.status_code, url, n_retries)
+            run_status.record("tsdb_request_failed", f"HTTP {resp.status_code} {url}")
             time.sleep(TSDB_REQUEST_DELAY)
             return None
 
@@ -249,6 +254,7 @@ def _tsdb_get(url: str) -> dict | None:
             return resp.json()
         except Exception as exc:
             logger.warning("  TheSportsDB bad response for %s: %s", url, exc)
+            run_status.record("tsdb_request_failed", f"{url}: {exc}")
             return None
     return None
 
@@ -1396,7 +1402,12 @@ def main():
               f"{', '.join(sorted(fixtures['league'].unique()))}")
     else:
         print("\nFetching upcoming fixtures from football-data.co.uk...")
-        fixtures = fetch_fixtures()
+        try:
+            fixtures = fetch_fixtures()
+        except Exception as exc:
+            logger.error("  football-data.co.uk fixtures fetch failed: %s", exc)
+            run_status.record("football_data_fetch_error", f"fixtures.csv: {exc}")
+            fixtures = pd.DataFrame()  # fall through to the TheSportsDB backup for all leagues
         if "_from_tsdb" not in fixtures.columns and not fixtures.empty:
             fixtures["_from_tsdb"] = False
 
@@ -1416,6 +1427,8 @@ def main():
                 print("  TheSportsDB returned no upcoming fixtures either.")
 
         if fixtures.empty:
+            run_status.record("no_live_fixtures",
+                              f"0 fixtures from football-data.co.uk and TheSportsDB for {len(TARGET_DIVS)} leagues")
             print(f"\nNo upcoming fixtures found for the {len(TARGET_DIVS)} target leagues.")
             print("This is expected during the off-season (June-August).")
             print("Tip: use --as-of YYYY-MM-DD to demo against a past matchday.")

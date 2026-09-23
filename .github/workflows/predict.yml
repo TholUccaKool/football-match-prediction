@@ -35,6 +35,9 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Reset run status
+        run: rm -f output/run_status.json
+
       # Last-known-good dataset: restored before ingest so that if football-data.co.uk is
       # down (503s on 2026-09-07/08 killed two runs) we still have a matches.parquet to
       # predict from. Saved again below only after a successful fresh build.
@@ -83,20 +86,40 @@ jobs:
           key: matches-parquet-${{ github.run_id }}
 
       - name: Generate predictions (live with demo fallback)
+        id: predict
         run: |
           set +e
           # Try live mode first (--archive copies to archive/ and builds index)
           python -m src.predict.predict_fixtures --archive 2>&1
           EXIT_CODE=$?
+          echo "live_exit=$EXIT_CODE" >> "$GITHUB_OUTPUT"
 
           # Check if any HTML was produced (live mode succeeds but may find 0 fixtures)
           HTML_COUNT=$(find output -name "predictions_*.html" 2>/dev/null | wc -l)
 
           if [ "$HTML_COUNT" -eq 0 ]; then
             echo "::notice::No live fixtures found — falling back to demo date 2026-05-24"
+            echo "demo_fallback=true" >> "$GITHUB_OUTPUT"
             # --html only: demo pages must not be archived as if they were real rounds
             python -m src.predict.predict_fixtures --html --as-of 2026-05-24
+          else
+            echo "demo_fallback=false" >> "$GITHUB_OUTPUT"
           fi
+
+      # Posts to Discord ONLY if a real failure condition was recorded this run
+      # (TheSportsDB 429s, football-data.co.uk fetch errors, ingest circuit breaker,
+      # zero live fixtures / demo fallback, crashed steps). Silent on healthy runs.
+      - name: Notify Discord on failure conditions
+        if: always()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          INGEST_OUTCOME: ${{ steps.ingest.outcome }}
+          UNDERSTAT_OUTCOME: ${{ steps.understat.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          PREDICT_LIVE_EXIT: ${{ steps.predict.outputs.live_exit }}
+          DEMO_FALLBACK: ${{ steps.predict.outputs.demo_fallback }}
+        run: python -m src.utils.notify_discord
 
       - name: Commit archive to repo
         run: |
