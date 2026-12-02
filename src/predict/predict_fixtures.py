@@ -226,7 +226,7 @@ def _tsdb_get(url: str) -> dict | None:
     n_retries = len(TSDB_RETRY_WAITS)
     for attempt in range(n_retries + 1):
         try:
-            resp = requests.get(url, timeout=15)
+            resp = requests.get(url, headers={"User-Agent": _BROWSER_UA}, timeout=15)
         except Exception as exc:
             logger.warning("  TheSportsDB request error for %s: %s", url, exc)
             run_status.record("tsdb_request_failed", f"{url}: {exc}")
@@ -280,7 +280,7 @@ def fetch_tsdb_fixtures(leagues: list[str]) -> pd.DataFrame:
             continue
         for day_offset in range(7):
             day = today + timedelta(days=day_offset)
-            url = (f"https://www.thesportsdb.com/api/v1/json/3/"
+            url = (f"https://www.thesportsdb.com/api/v1/json/123/"
                    f"eventsday.php?d={day.isoformat()}&l={tsdb_id}")
             data = _tsdb_get(url)
             if data is None:

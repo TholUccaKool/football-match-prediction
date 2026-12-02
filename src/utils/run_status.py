@@ -1,8 +1,8 @@
 """Machine-readable record of failure conditions hit during a pipeline run.
 
 Each script appends conditions to output/run_status.json (output/ is gitignored).
-The workflow's "Notify Discord" step reads the file after the predict step and
-posts a message only if at least one condition was recorded.
+The workflow's "Notify email" step reads the file after the predict step and
+sends an alert only if at least one condition was recorded.
 
 Condition keys used across the pipeline:
   tsdb_rate_limited          any HTTP 429 from TheSportsDB (even if the retry succeeded)

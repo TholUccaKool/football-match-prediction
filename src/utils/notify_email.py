@@ -1,23 +1,30 @@
-"""Post a Discord message if this run hit any failure condition. Never fails the job.
+"""Send a Gmail SMTP alert if this run hit any failure condition. Never fails the job.
 
-Reads output/run_status.json (written via run_status.record) plus a few
-workflow-level signals passed as environment variables:
-  DISCORD_WEBHOOK_URL   webhook to post to (skip with a warning if unset)
-  RUN_URL               link to the Actions run
+Reads output/run_status.json (written via run_status.record) plus workflow-level
+signals passed as environment variables:
+  GMAIL_USER            Gmail address used to authenticate and send (required to send)
+  GMAIL_APP_PASSWORD    Gmail App Password (required to send; never logged)
+  ALERT_EMAIL           Recipient address (falls back to GMAIL_USER if unset/empty)
+  RUN_URL               Link to the GitHub Actions run
   INGEST_OUTCOME / UNDERSTAT_OUTCOME / BUILD_OUTCOME   'success' | 'failure' | 'skipped' | ''
-  PREDICT_LIVE_EXIT     exit code of the live-mode predict command
+  PREDICT_LIVE_EXIT     Exit code of the live-mode predict command
   DEMO_FALLBACK         'true' if the workflow fell back to the demo page
 
-Usage: python -m src.utils.notify_discord [--dry-run]
+Clean runs (no failure conditions) exit 0 silently.
+
+Usage: python -m src.utils.notify_email [--dry-run]
 """
 
 import os
+import smtplib
 import sys
 from datetime import datetime, timezone
-
-import requests
+from email.message import EmailMessage
 
 from src.utils import run_status
+
+SMTP_HOST = "smtp.gmail.com"
+SMTP_PORT = 465
 
 LABELS = {
     "tsdb_rate_limited": "TheSportsDB rate-limited (HTTP 429)",
@@ -55,50 +62,70 @@ def collect_conditions() -> dict:
     return conds
 
 
-def build_message(conds: dict) -> str:
+def build_email(conds: dict) -> tuple[str, str]:
+    """Return (subject, plain-text body) summarizing the recorded failure conditions."""
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     n = len(conds)
-    lines = [f":warning: **Football predictions run hit {n} issue{'s' if n != 1 else ''}** - {now}"]
+    subject = f"[Football Predictions] Run hit {n} issue{'s' if n != 1 else ''} ({now})"
+    lines = [f"Football predictions run hit {n} issue{'s' if n != 1 else ''} at {now}:", ""]
     for key, entry in conds.items():
         label = LABELS.get(key, key)
         count = entry.get("count", 0)
         details = entry.get("details") or []
-        line = f"- **{label}** x{count}"
+        line = f"- {label} (x{count})"
         if details:
-            line += f" - e.g. `{details[0][:160]}`"
+            line += f" — e.g. {details[0][:200]}"
         lines.append(line)
-    run_url = os.environ.get("RUN_URL")
+    run_url = os.environ.get("RUN_URL", "").strip()
     if run_url:
-        lines.append(f"Run: {run_url}")
-    msg = "\n".join(lines)
-    return msg[:1990]  # Discord content limit is 2000 chars
+        lines.extend(["", f"Run: {run_url}"])
+    return subject, "\n".join(lines) + "\n"
+
+
+def send_email(subject: str, body: str, gmail_user: str, gmail_app_password: str, recipient: str) -> None:
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = gmail_user
+    msg["To"] = recipient
+    msg.set_content(body)
+
+    with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=20) as smtp:
+        smtp.login(gmail_user, gmail_app_password)
+        smtp.send_message(msg)
 
 
 def main() -> int:
     dry_run = "--dry-run" in sys.argv
     conds = collect_conditions()
     if not conds:
-        print("No failure conditions recorded this run - no Discord notification.")
         return 0
 
-    msg = build_message(conds)
+    subject, body = build_email(conds)
     print("Failure conditions:", ", ".join(conds))
-    print("Message:\n" + msg)
+    print(f"Subject: {subject}")
+    print(body, end="")
 
-    webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
     if dry_run:
-        print("(dry run - not posting)")
+        print("(dry run - not sending email)")
         return 0
-    if not webhook:
-        print("::warning::DISCORD_WEBHOOK_URL not set - failure conditions were hit but not sent: "
-              + ", ".join(conds))
+
+    gmail_user = os.environ.get("GMAIL_USER", "").strip()
+    gmail_app_password = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
+    recipient = os.environ.get("ALERT_EMAIL", "").strip() or gmail_user
+
+    if not gmail_user or not gmail_app_password:
+        print(
+            "::warning::GMAIL_USER or GMAIL_APP_PASSWORD not set - "
+            "failure conditions were hit but email alert was not sent: "
+            + ", ".join(conds)
+        )
         return 0
+
     try:
-        resp = requests.post(webhook, json={"content": msg}, timeout=15)
-        resp.raise_for_status()
-        print(f"Discord notification sent (HTTP {resp.status_code}).")
+        send_email(subject, body, gmail_user, gmail_app_password, recipient)
+        print("Email alert sent via Gmail SMTP.")
     except Exception as exc:
-        print(f"::warning::Discord notification failed: {exc}")
+        print(f"::warning::Gmail SMTP notification failed: {type(exc).__name__}")
     return 0
 
 

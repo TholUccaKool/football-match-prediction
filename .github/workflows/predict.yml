@@ -106,20 +106,22 @@ jobs:
             echo "demo_fallback=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # Posts to Discord ONLY if a real failure condition was recorded this run
-      # (TheSportsDB 429s, football-data.co.uk fetch errors, ingest circuit breaker,
+      # Sends a Gmail SMTP alert ONLY if a real failure condition was recorded this run
+      # (TheSportsDB 429s/failures, football-data.co.uk fetch errors, ingest circuit breaker,
       # zero live fixtures / demo fallback, crashed steps). Silent on healthy runs.
-      - name: Notify Discord on failure conditions
+      - name: Notify email on failure conditions
         if: always()
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           INGEST_OUTCOME: ${{ steps.ingest.outcome }}
           UNDERSTAT_OUTCOME: ${{ steps.understat.outcome }}
           BUILD_OUTCOME: ${{ steps.build.outcome }}
           PREDICT_LIVE_EXIT: ${{ steps.predict.outputs.live_exit }}
           DEMO_FALLBACK: ${{ steps.predict.outputs.demo_fallback }}
-        run: python -m src.utils.notify_discord
+        run: python -m src.utils.notify_email
 
       - name: Commit archive to repo
         run: |
