@@ -87,6 +87,8 @@ jobs:
 
       - name: Generate predictions (live with demo fallback)
         id: predict
+        env:
+          TSDB_API_KEY: ${{ secrets.TSDB_API_KEY }}
         run: |
           set +e
           # Try live mode first (--archive copies to archive/ and builds index)

@@ -6,10 +6,12 @@ Models are fit on all available historical data up to the target date.
 """
 
 import argparse
+import hashlib
 import html as html_mod
 import io
 import json
 import logging
+import os
 import re
 import shutil
 import sys
@@ -211,7 +213,8 @@ def _map_tsdb_team(name: str) -> str:
     return _TSDB_TO_FD.get(name, name)
 
 
-TSDB_REQUEST_DELAY = 2.5          # seconds between requests; free key allows ~30/min
+TSDB_API_KEY = os.getenv("TSDB_API_KEY", "").strip() or "123"
+TSDB_REQUEST_DELAY = 4.2 if TSDB_API_KEY == "123" else 1.0  # seconds between requests
 TSDB_RETRY_WAITS = (15, 30, 60)   # backoff on HTTP 429 / 5xx, seconds
 
 
@@ -280,7 +283,7 @@ def fetch_tsdb_fixtures(leagues: list[str]) -> pd.DataFrame:
             continue
         for day_offset in range(7):
             day = today + timedelta(days=day_offset)
-            url = (f"https://www.thesportsdb.com/api/v1/json/123/"
+            url = (f"https://www.thesportsdb.com/api/v1/json/{TSDB_API_KEY}/"
                    f"eventsday.php?d={day.isoformat()}&l={tsdb_id}")
             data = _tsdb_get(url)
             if data is None:
@@ -814,307 +817,1135 @@ def render_terminal(predictions, demo_mode):
                       f" ({OUTCOME_WORDS[act['result']]})")
 
 
-# ── HTML output ──────────────────────────────────────────────────────────
+# ── HTML output ("The Second Opinion" — FotMob-style dark UI) ────────────
+
+_LEAGUE_DISPLAY = {
+    "EPL": "England - Premier League",
+    "La Liga": "Spain - La Liga",
+    "Serie A": "Italy - Serie A",
+    "Bundesliga": "Germany - Bundesliga",
+    "Ligue 1": "France - Ligue 1",
+    "Championship": "England - Championship",
+    "Segunda Division": "Spain - Segunda División",
+    "Eredivisie": "Netherlands - Eredivisie",
+    "Primeira Liga": "Portugal - Primeira Liga",
+}
+
+_SHIELD_PALETTE = [
+    ("#1e3a5f", "#60a5fa"),
+    ("#3b1d5a", "#c084fc"),
+    ("#164e3b", "#34d399"),
+    ("#5c2415", "#fb923c"),
+    ("#4c1d24", "#f87171"),
+    ("#1e3a4c", "#38bdf8"),
+    ("#3f3a14", "#facc15"),
+    ("#2d2a55", "#818cf8"),
+    ("#14453d", "#2dd4bf"),
+    ("#4a1d3f", "#f472b6"),
+]
+
+
+def _team_monogram(name: str) -> str:
+    """Derive a crisp 3-letter uppercase monogram from a team name."""
+    cleaned = re.sub(r"[^A-Za-z0-9\s']", "", name).strip()
+    tokens = [t for t in cleaned.split() if t.upper() not in {"FC", "SC", "SV", "AS", "RC", "CF", "CD", "UD", "AC", "SS", "US", "AFC", "VFB", "VFL", "TSG", "OGC", "PEC", "ADO", "NEC", "RKC"}]
+    if not tokens:
+        tokens = cleaned.split() or [name]
+    if len(tokens) == 1:
+        code = re.sub(r"[^A-Za-z0-9]", "", tokens[0])[:3]
+    elif len(tokens) == 2:
+        a = re.sub(r"[^A-Za-z0-9]", "", tokens[0])
+        b = re.sub(r"[^A-Za-z0-9]", "", tokens[1])
+        code = (a[:1] + b[:2]) if len(b) >= 2 else (a[:2] + b[:1])
+    else:
+        code = "".join(re.sub(r"[^A-Za-z0-9]", "", t)[:1] for t in tokens[:3])
+    return (code or "TM").upper()[:3]
+
+
+def _team_shield_svg(name: str) -> str:
+    """Generate a self-contained geometric 3-letter SVG monogram shield."""
+    digest = int(hashlib.md5(name.encode("utf-8")).hexdigest()[:8], 16)
+    fill, stroke = _SHIELD_PALETTE[digest % len(_SHIELD_PALETTE)]
+    mono = html_mod.escape(_team_monogram(name))
+    return (
+        f'<svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" '
+        f'aria-hidden="true" focusable="false">'
+        f'<path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" '
+        f'fill="{fill}" stroke="{stroke}" stroke-width="1.35" stroke-linejoin="round"/>'
+        f'<text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" '
+        f'font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" '
+        f'letter-spacing="0.4">{mono}</text>'
+        f'</svg>'
+    )
+
 
 _HTML_CSS = """\
+:root {
+  --bg: #09090B;
+  --card: #161618;
+  --surface: #1C1C20;
+  --surface-hover: #222227;
+  --border: #262629;
+  --border-strong: #323238;
+  --text: #F4F4F5;
+  --text-sec: #A1A1AA;
+  --text-muted: #71717A;
+  --accent: #22C55E;
+  --accent-soft: rgba(34, 197, 94, 0.14);
+  --blue: #3B82F6;
+  --slate: #64748B;
+  --rose: #EF4444;
+  --amber: #F59E0B;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --indigo: #818CF8;
+}
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-       background: #f5f5f5; color: #1a1a1a; max-width: 820px; margin: 0 auto; padding: 16px 12px; }
-h1 { font-size: 1.4rem; margin-bottom: 4px; }
-.meta { color: #666; font-size: 0.82rem; margin-bottom: 12px; }
-.demo-banner { background: #fff3cd; border: 1px solid #ffc107; border-radius: 6px;
-               padding: 8px 12px; margin-bottom: 14px; font-size: 0.85rem; }
-.about-box { background: #f0f4ff; border: 1px solid #c7d2fe; border-radius: 8px;
-             padding: 12px 16px; margin-bottom: 16px; font-size: 0.84rem; line-height: 1.45; }
-.about-box strong { color: #4338ca; }
-/* ── Date tabs ── */
-.date-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 12px 0;
-             -webkit-overflow-scrolling: touch; scrollbar-width: none; position: sticky;
-             top: 0; background: #f5f5f5; z-index: 10; }
+html, body { background: var(--bg); color: var(--text); }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.45;
+  min-height: 100vh;
+}
+.tnum { font-variant-numeric: tabular-nums; }
+.container { max-width: 860px; margin: 0 auto; padding: 0 14px 48px 14px; }
+
+/* ── Sticky Header ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(9, 9, 11, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.header-inner { max-width: 860px; margin: 0 auto; padding: 12px 14px 8px 14px; }
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand-block { display: flex; flex-direction: column; gap: 2px; }
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-dot {
+  width: 8px; height: 8px; border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+  display: inline-block;
+}
+.brand-meta { font-size: 0.74rem; color: var(--text-muted); }
+
+/* ── Archive Nav ── */
+.archive-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+.archive-nav-link {
+  color: var(--text-sec);
+  text-decoration: none;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-weight: 500;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.archive-nav-link:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface); }
+.archive-nav-link.disabled { opacity: 0.35; pointer-events: none; }
+.archive-nav-current {
+  color: var(--text);
+  font-weight: 600;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.archive-banner {
+  background: var(--amber-soft);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  color: #FDE68A;
+  border-radius: 10px;
+  padding: 9px 14px;
+  margin: 0 0 14px 0;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.archive-banner a { color: #FBBF24; font-weight: 600; text-decoration: none; }
+.archive-banner a:hover { text-decoration: underline; }
+
+/* ── Date Tabs ── */
+.date-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 0 4px 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
 .date-tabs::-webkit-scrollbar { display: none; }
-.date-tab { flex-shrink: 0; padding: 6px 14px; border-radius: 20px; border: 1px solid #ddd;
-            background: #fff; font-size: 0.82rem; font-weight: 500; color: #555; cursor: pointer;
-            transition: all 0.15s; white-space: nowrap; }
-.date-tab:hover { border-color: #999; }
-.date-tab.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+.date-tab {
+  flex-shrink: 0;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-sec);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.date-tab:hover { border-color: var(--border-strong); color: var(--text); }
+.date-tab.active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+  font-weight: 600;
+}
+.date-tab .tab-cnt { opacity: 0.65; margin-left: 3px; font-size: 0.74rem; }
+
+/* ── Demo Banner ── */
+.demo-banner {
+  background: var(--amber-soft);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #FDE68A;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 0.83rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.demo-pill {
+  background: var(--amber);
+  color: #09090B;
+  font-weight: 700;
+  font-size: 0.68rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+/* ── Filter Bar ── */
+.filter-bar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.pill-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  align-items: center;
+  padding-bottom: 2px;
+}
+.pill-row::-webkit-scrollbar { display: none; }
+.filter-pill {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-sec);
+  font-size: 0.77rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.filter-pill:hover { border-color: var(--border-strong); color: var(--text); }
+.filter-pill.active {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--accent);
+}
+.mode-pill.active {
+  background: var(--accent-soft);
+  color: #86EFAC;
+  border-color: rgba(34, 197, 94, 0.45);
+}
+.overconf-badge {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #FCD34D;
+  background: var(--amber-soft);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.overconf-badge.visible { display: inline-flex; }
+
+/* ── Mode Summary Strip (shown for 1X2 / All Markets mode) ── */
+.mode-panel {
+  display: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+.mode-panel.visible { display: block; }
+.mode-panel-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.mode-panel-title { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+.mode-panel-note { font-size: 0.75rem; color: var(--text-sec); margin-bottom: 10px; line-height: 1.45; }
+.pick-strip-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.pick-strip-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.pick-strip-item:hover { border-color: var(--border-strong); }
+.pick-strip-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pick-strip-match { color: var(--text-muted); font-size: 0.74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pick-strip-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; font-weight: 600; }
+.mkt-chip {
+  font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+  letter-spacing: 0.03em; flex-shrink: 0;
+}
+.mkt-1x2 { background: rgba(59, 130, 246, 0.2); color: #93C5FD; }
+.mkt-ou { background: rgba(245, 158, 11, 0.2); color: #FCD34D; }
+.mkt-btts { background: rgba(34, 197, 94, 0.2); color: #86EFAC; }
+.mkt-ah { background: rgba(129, 140, 248, 0.2); color: #C7D2FE; }
+
+/* ── Date Groups & League Cards ── */
 .date-group { display: none; }
 .date-group.active { display: block; }
-/* ── Top picks ── */
-.top-picks { background: #fff; border-radius: 8px; border: 1px solid #ddd;
-             padding: 12px 16px; margin-bottom: 16px; }
-.top-picks-hdr { font-size: 0.92rem; font-weight: 600; margin-bottom: 8px; }
-.top-picks ol { padding-left: 22px; }
-.top-picks li { padding: 2px 0; font-size: 0.85rem; }
-.top-picks .pick-name { font-weight: 600; }
-.top-picks .pick-matchup { color: #666; }
-.top-picks .pick-pct { font-weight: 600; }
-.top-picks .pick-tag { font-size: 0.75rem; color: #888; }
-.top-picks .market-tag { font-size: 0.7rem; font-weight: 600; color: #fff;
-            border-radius: 3px; padding: 1px 5px; margin-right: 4px; }
-.top-picks .mt-1x2 { background: #4338ca; }
-.top-picks .mt-ou { background: #f59e0b; }
-.top-picks .mt-btts { background: #22c55e; }
-.top-picks .mt-ah { background: #3b82f6; }
-.top-picks .caveat { font-size: 0.82rem; color: #666; margin-bottom: 8px; line-height: 1.4; }
-.top-picks .section-note { font-size: 0.82rem; color: #666; margin-bottom: 8px; line-height: 1.4; }
-/* ── League sections ── */
-.league-section { margin-bottom: 16px; }
-.league-hdr { font-size: 0.88rem; font-weight: 600; color: #555; padding: 8px 12px;
-              background: #e9ecef; border-radius: 6px 6px 0 0; }
-/* ── Match cards (compact) ── */
-.match-card { background: #fff; border: 1px solid #ddd; border-top: none;
-              padding: 10px 14px; cursor: pointer; transition: background 0.1s; }
-.match-card:last-child { border-radius: 0 0 6px 6px; }
-.league-section .match-card:first-of-type { border-top: 1px solid #ddd; }
-.match-card:hover { background: #fafafa; }
-.match-summary { display: flex; align-items: center; gap: 10px; }
-.match-teams { flex: 1; font-size: 0.92rem; font-weight: 600; }
-.match-time { font-size: 0.78rem; color: #888; flex-shrink: 0; min-width: 44px; text-align: right; }
-.match-pick { font-size: 0.78rem; color: #4338ca; flex-shrink: 0; max-width: 180px;
-              text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.match-pick strong { font-weight: 600; }
-.backup-tag { display: inline-block; font-size: 0.65rem; font-weight: 600; color: #b45309;
-              background: #fef3c7; border: 1px solid #fcd34d; border-radius: 3px;
-              padding: 0 4px; margin-left: 6px; vertical-align: middle; }
-.expand-icon { font-size: 0.7rem; color: #bbb; flex-shrink: 0; transition: transform 0.2s; }
-.match-card.open .expand-icon { transform: rotate(180deg); }
-/* ── Detail panel (hidden by default) ── */
-.match-detail { display: none; padding-top: 10px; border-top: 1px solid #eee; margin-top: 10px; }
-.match-card.open .match-detail { display: block; }
-.consensus-badge { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 6px;
-                   padding: 7px 10px; margin-bottom: 10px; font-size: 0.84rem; }
-.consensus-badge strong { color: #4338ca; }
-.consensus-badge .agree-tag { font-size: 0.78rem; color: #666; }
-.source-row { display: flex; align-items: center; margin-bottom: 5px; }
-.source-label { width: 90px; font-size: 0.78rem; font-weight: 500; color: #555; flex-shrink: 0; }
-.bar-wrap { flex: 1; display: flex; height: 20px; border-radius: 4px; overflow: hidden; }
-.seg { display: flex; align-items: center; justify-content: center;
-       font-size: 0.68rem; font-weight: 600; color: #fff; min-width: 26px; }
-.seg-home { background: #3b82f6; }
-.seg-draw { background: #9ca3af; }
-.seg-away { background: #ef4444; }
-.secondary-markets { margin-top: 10px; padding-top: 8px; border-top: 1px solid #eee; }
-.secondary-markets h4 { font-size: 0.78rem; font-weight: 600; color: #555; margin: 6px 0 3px 0; }
-.secondary-markets h4:first-child { margin-top: 0; }
-.two-bar { display: flex; height: 20px; border-radius: 4px; overflow: hidden; margin-bottom: 2px; }
-.two-bar .seg-over { background: #f59e0b; }
-.two-bar .seg-under { background: #6366f1; }
-.two-bar .seg-yes { background: #22c55e; }
-.two-bar .seg-no { background: #ef4444; }
-.two-bar .seg-cover { background: #3b82f6; }
-.two-bar .seg-push { background: #9ca3af; }
-.two-bar .seg-lose { background: #ef4444; }
-.bar-label { font-size: 0.7rem; color: #888; margin-bottom: 4px; }
-.score-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 3px 0; }
-.score-chip { background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 4px;
-              padding: 2px 7px; font-size: 0.75rem; font-weight: 500; }
-.score-chip .pct { color: #666; font-weight: 400; }
-.result-line { margin-top: 8px; padding-top: 7px; border-top: 1px solid #eee;
-               font-size: 0.84rem; font-weight: 500; }
-.correct { border-left: 4px solid #22c55e; }
-.incorrect { border-left: 4px solid #ef4444; }
-.footer { margin-top: 24px; padding-top: 14px; border-top: 1px solid #ccc;
-          font-size: 0.78rem; color: #888; }
-.unvalidated { font-size: 0.72rem; color: #b45309; font-style: italic; }
-/* ── Archive navigation ── */
-.archive-nav { display: flex; justify-content: space-between; align-items: center;
-               padding: 8px 12px; margin-bottom: 12px; background: #fff; border: 1px solid #ddd;
-               border-radius: 8px; font-size: 0.88rem; }
-.archive-nav-link { color: #4338ca; text-decoration: none; font-weight: 500; min-width: 80px; }
-.archive-nav-link:first-child { text-align: left; }
-.archive-nav-link:last-child { text-align: right; }
-.archive-nav-link:hover { text-decoration: underline; }
-.archive-nav-link.disabled { visibility: hidden; }
-.archive-nav-current { font-weight: 600; text-align: center; }
-.archive-banner { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px;
-                  padding: 8px 12px; margin-bottom: 14px; font-size: 0.85rem; text-align: center; }
-.archive-banner a { color: #4338ca; font-weight: 600; }
+.league-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.league-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #121214;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-sec);
+  letter-spacing: 0.01em;
+}
+.league-cnt { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
+
+/* ── Zero-Clutter Match Row ── */
+.match-row-wrap { border-bottom: 1px solid var(--border); }
+.match-row-wrap:last-child { border-bottom: none; }
+.match-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr 20px;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.14s;
+}
+.match-row:hover { background: var(--surface-hover); }
+.match-row-wrap.open .match-row { background: var(--surface); }
+.team-side {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.team-side.home { justify-content: flex-end; text-align: right; }
+.team-side.away { justify-content: flex-start; text-align: left; }
+.team-name {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.team-shield { flex-shrink: 0; display: block; }
+.kickoff-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+}
+.kickoff-time {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-sec);
+}
+.day-offset-badge {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 4px;
+  margin-top: 2px;
+}
+.chevron {
+  width: 16px; height: 16px;
+  color: var(--text-muted);
+  transition: transform 0.2s ease, color 0.15s;
+  justify-self: end;
+}
+.match-row-wrap.open .chevron { transform: rotate(180deg); color: var(--text); }
+
+/* ── Click-to-Reveal Probability Drawer ── */
+.match-drawer {
+  display: none;
+  background: #111113;
+  border-top: 1px solid var(--border);
+  padding: 16px 14px 18px 14px;
+}
+.match-row-wrap.open .match-drawer { display: block; }
+.drawer-grid { display: flex; flex-direction: column; gap: 14px; }
+.drawer-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 13px;
+}
+.block-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.block-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-sec);
+}
+.no-odds-pill {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #FCD34D;
+  background: var(--amber-soft);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.agree-pill {
+  font-size: 0.7rem;
+  color: var(--text-sec);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* Block 1: 1X2 Bar + Table */
+.prob-bar-3 {
+  display: flex;
+  height: 26px;
+  border-radius: 6px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+.pseg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #fff;
+  min-width: 34px;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+.pseg-h { background: #2563EB; }
+.pseg-d { background: #52525B; }
+.pseg-a { background: #DC2626; }
+.prob-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+.prob-table th {
+  text-align: right;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  padding: 4px 6px 6px 6px;
+  border-bottom: 1px solid var(--border);
+}
+.prob-table th:first-child, .prob-table td:first-child { text-align: left; padding-left: 2px; }
+.prob-table td {
+  text-align: right;
+  padding: 5px 6px;
+  color: var(--text-sec);
+  border-bottom: 1px solid rgba(38, 38, 41, 0.6);
+}
+.prob-table tr:last-child td { border-bottom: none; }
+.prob-table tr.row-consensus td { color: var(--text); font-weight: 600; background: rgba(255,255,255,0.03); }
+.prob-table tr.row-edge td { font-weight: 600; }
+.edge-pos { color: #4ADE80 !important; }
+.edge-neg { color: #F87171 !important; }
+.edge-flat { color: var(--text-muted) !important; }
+
+/* Block 2: Derived Markets */
+.derived-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.derived-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+.derived-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.derived-name { font-size: 0.75rem; font-weight: 600; color: var(--text); }
+.unval-tag {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #FCD34D;
+  background: var(--amber-soft);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.two-bar {
+  display: flex;
+  height: 20px;
+  border-radius: 5px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 5px;
+}
+.two-bar .pseg { font-size: 0.68rem; min-width: 28px; }
+.seg-over { background: #D97706; }
+.seg-under { background: #4F46E5; }
+.seg-yes { background: #16A34A; }
+.seg-no { background: #DC2626; }
+.seg-cover { background: #2563EB; }
+.seg-push { background: #52525B; }
+.seg-lose { background: #DC2626; }
+.derived-sub { font-size: 0.71rem; color: var(--text-muted); }
+
+/* Block 3: Top 5 Correct Scorelines */
+.score-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+.score-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.score-pill strong { color: var(--text); font-weight: 700; }
+.score-pill span { color: var(--text-sec); font-size: 0.74rem; }
+
+/* Block 4: Second-Opinion Pick Comparison */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.compare-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.compare-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.compare-pick { font-size: 0.88rem; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.compare-meta { font-size: 0.73rem; color: var(--text-sec); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.actual-strip {
+  margin-top: 10px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-sec);
+}
+.actual-strip strong { color: var(--text); }
+
+/* ── Full-Weight Calibration & Market Reality Card ── */
+.calibration-card {
+  margin-top: 24px;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--amber);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.calibration-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.calibration-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.cal-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.79rem;
+  color: var(--text-sec);
+  line-height: 1.45;
+}
+.cal-item strong { color: var(--text); display: block; margin-bottom: 2px; font-size: 0.8rem; }
+
+/* ── Commercial-Ready 18+ Footer ── */
+.site-footer {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.5;
+}
+.footer-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.age-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text);
+  border: 1.5px solid var(--text-sec);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+.footer-heading { font-weight: 600; color: var(--text-sec); }
+
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+@media (max-width: 540px) {
+  .match-row { padding: 12px 10px; gap: 7px; grid-template-columns: 1fr auto 1fr 16px; }
+  .team-name { font-size: 0.82rem; }
+  .team-shield { width: 21px; height: 23px; }
+  .kickoff-cell { min-width: 46px; }
+}
 """
 
 _HTML_JS = """\
-function switchTab(dateKey) {
-  document.querySelectorAll('.date-tab').forEach(t => t.classList.toggle('active', t.dataset.date === dateKey));
-  document.querySelectorAll('.date-group').forEach(g => g.classList.toggle('active', g.id === 'day-' + dateKey));
-  // Update top picks visibility
-  document.querySelectorAll('.top-pick-item').forEach(li => {
-    li.style.display = (!li.dataset.date || li.dataset.date === dateKey) ? '' : 'none';
+(function() {
+  var state = { date: null, league: 'ALL', mode: 'all' };
+
+  function closeAllDrawers(exceptEl) {
+    document.querySelectorAll('.match-row-wrap.open').forEach(function(el) {
+      if (el !== exceptEl) {
+        el.classList.remove('open');
+        var btn = el.querySelector('.match-row');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  window.toggleMatch = function(rowEl) {
+    var wrap = rowEl.closest('.match-row-wrap');
+    if (!wrap) return;
+    var willOpen = !wrap.classList.contains('open');
+    closeAllDrawers(wrap);
+    wrap.classList.toggle('open', willOpen);
+    rowEl.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  };
+
+  window.jumpToMatch = function(matchId) {
+    var wrap = document.getElementById(matchId);
+    if (!wrap) return;
+    var row = wrap.querySelector('.match-row');
+    closeAllDrawers(wrap);
+    wrap.classList.add('open');
+    if (row) row.setAttribute('aria-expanded', 'true');
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  function rebuildLeaguePills() {
+    var container = document.getElementById('league-pills');
+    if (!container || !state.date) return;
+    var group = document.getElementById('day-' + state.date);
+    var leagues = [];
+    if (group) {
+      group.querySelectorAll('.league-card').forEach(function(card) {
+        leagues.push({ key: card.dataset.league, label: card.dataset.leagueShort || card.dataset.league });
+      });
+    }
+    var validKeys = leagues.map(function(l) { return l.key; });
+    if (state.league !== 'ALL' && validKeys.indexOf(state.league) === -1) {
+      state.league = 'ALL';
+    }
+    var html = '<button type="button" class="filter-pill' + (state.league === 'ALL' ? ' active' : '') +
+      '" data-league="ALL" onclick="setLeague(\\'ALL\\')">All Leagues</button>';
+    leagues.forEach(function(l) {
+      var active = state.league === l.key ? ' active' : '';
+      html += '<button type="button" class="filter-pill' + active +
+        '" data-league="' + l.key.replace(/"/g, '&quot;') +
+        '" onclick="setLeague(this.dataset.league)">' + l.label + '</button>';
+    });
+    container.innerHTML = html;
+  }
+
+  function applyFilters() {
+    document.querySelectorAll('.date-tab').forEach(function(t) {
+      t.classList.toggle('active', t.dataset.date === state.date);
+    });
+    document.querySelectorAll('.date-group').forEach(function(g) {
+      g.classList.toggle('active', g.id === 'day-' + state.date);
+    });
+    var activeGroup = document.getElementById('day-' + state.date);
+    if (activeGroup) {
+      activeGroup.querySelectorAll('.league-card').forEach(function(card) {
+        var show = (state.league === 'ALL' || card.dataset.league === state.league);
+        card.style.display = show ? '' : 'none';
+      });
+    }
+    document.querySelectorAll('.mode-pill').forEach(function(p) {
+      p.classList.toggle('active', p.dataset.mode === state.mode);
+    });
+    var badge = document.getElementById('overconf-badge');
+    if (badge) badge.classList.toggle('visible', state.mode === 'all_markets');
+
+    var p1x2 = document.getElementById('mode-panel-1x2');
+    var pAll = document.getElementById('mode-panel-all');
+    if (p1x2) p1x2.classList.toggle('visible', state.mode === '1x2');
+    if (pAll) pAll.classList.toggle('visible', state.mode === 'all_markets');
+
+    ['mode-panel-1x2', 'mode-panel-all'].forEach(function(pid) {
+      var panel = document.getElementById(pid);
+      if (!panel) return;
+      panel.querySelectorAll('.pick-strip-item').forEach(function(item) {
+        var matchDate = item.dataset.date === state.date;
+        var matchLeague = (state.league === 'ALL' || item.dataset.league === state.league);
+        item.style.display = (matchDate && matchLeague) ? '' : 'none';
+      });
+    });
+  }
+
+  window.switchDate = function(dateKey) {
+    state.date = dateKey;
+    closeAllDrawers(null);
+    rebuildLeaguePills();
+    applyFilters();
+  };
+
+  window.setLeague = function(leagueKey) {
+    state.league = leagueKey;
+    closeAllDrawers(null);
+    rebuildLeaguePills();
+    applyFilters();
+  };
+
+  window.setMode = function(modeKey) {
+    state.mode = modeKey;
+    applyFilters();
+  };
+
+  function fmtShortDate(iso) {
+    var parts = iso.split('-');
+    if (parts.length !== 3) return iso;
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var m = parseInt(parts[1], 10) - 1;
+    var d = parseInt(parts[2], 10);
+    return (months[m] || parts[1]) + ' ' + (d < 10 ? '0' + d : d);
+  }
+
+  function hydrateArchiveNav() {
+    var navEl = document.getElementById('archive-nav');
+    if (!navEl) return;
+    var isArchive = window.location.pathname.indexOf('/archive/') !== -1 || navEl.dataset.isArchive === 'true';
+    var indexUrl = isArchive ? 'index.json' : 'archive/index.json';
+    var curDate = navEl.dataset.currentDate || '';
+    fetch(indexUrl).then(function(r) {
+      if (!r.ok) return null;
+      return r.json();
+    }).then(function(dates) {
+      if (!Array.isArray(dates) || !dates.length) return;
+      var idx = dates.indexOf(curDate);
+      if (idx === -1) idx = dates.length - 1;
+      var prevDate = idx > 0 ? dates[idx - 1] : null;
+      var nextDate = idx < dates.length - 1 ? dates[idx + 1] : null;
+      var prefix = isArchive ? '' : 'archive/';
+      var latestHref = isArchive ? '../index.html' : 'index.html';
+      var html = '';
+      if (prevDate) {
+        html += '<a class="archive-nav-link tnum" href="' + prefix + 'predictions-' + prevDate + '.html">&larr; ' + fmtShortDate(prevDate) + '</a>';
+      } else {
+        html += '<span class="archive-nav-link disabled">&larr; Prev</span>';
+      }
+      if (isArchive) {
+        html += '<a class="archive-nav-link" href="' + latestHref + '">Latest</a>';
+      } else {
+        html += '<span class="archive-nav-current tnum">' + fmtShortDate(dates[idx]) + ' (Latest)</span>';
+      }
+      if (nextDate) {
+        html += '<a class="archive-nav-link tnum" href="' + prefix + 'predictions-' + nextDate + '.html">' + fmtShortDate(nextDate) + ' &rarr;</a>';
+      } else {
+        html += '<span class="archive-nav-link disabled">Next &rarr;</span>';
+      }
+      navEl.innerHTML = html;
+    }).catch(function() {});
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var first = document.querySelector('.date-tab');
+    if (first) {
+      state.date = first.dataset.date;
+      rebuildLeaguePills();
+      applyFilters();
+    }
+    hydrateArchiveNav();
   });
-  // Re-number visible picks
-  let n = 0;
-  document.querySelectorAll('.top-pick-item').forEach(li => {
-    if (li.style.display !== 'none') { n++; li.setAttribute('value', n); }
-  });
-}
-function toggleCard(el) {
-  el.closest('.match-card').classList.toggle('open');
-}
-document.addEventListener('DOMContentLoaded', function() {
-  var first = document.querySelector('.date-tab');
-  if (first) switchTab(first.dataset.date);
-});
+})();
 """
 
 
-def _bar_segments(probs):
-    """Generate HTML for a 3-segment probability bar."""
-    parts = []
-    labels = ["H", "D", "A"]
-    classes = ["seg-home", "seg-draw", "seg-away"]
-    for v, lbl, cls in zip(probs, labels, classes):
-        if pd.isna(v):
-            continue
-        pct = v * 100
-        width = max(pct, 4)
-        parts.append(
-            f'<div class="seg {cls}" style="width:{width:.1f}%">'
-            f'{pct:.0f}%</div>'
-        )
-    return "".join(parts)
+def _fmt_edge_pp(val):
+    if pd.isna(val):
+        return '<td class="tnum edge-flat">&mdash;</td>'
+    pp = val * 100
+    cls = "edge-pos" if pp >= 0.5 else ("edge-neg" if pp <= -0.5 else "edge-flat")
+    sign = "+" if pp > 0 else ""
+    return f'<td class="tnum {cls}">{sign}{pp:.1f}pp</td>'
+
+
+def _consensus_vec(m):
+    """Return 3-element consensus probability vector [H, D, A] across active sources."""
+    no_mkt = m["consensus"].get("no_market", False)
+    active = [s for s in SOURCE_LABELS if not (no_mkt and s in ("Market", "XGBoost"))]
+    valid = [m["probs"][s] for s in active if not np.any(np.isnan(m["probs"][s]))]
+    if not valid:
+        return np.array([np.nan, np.nan, np.nan])
+    return np.mean(valid, axis=0)
 
 
 def _render_match_detail(m, body):
-    """Append expanded detail HTML for a single match card."""
+    """Append the 4-block click-to-reveal probability drawer for a single match."""
     has_actual = "actual" in m
     no_mkt = m["consensus"].get("no_market", False)
-
-    pick = html_mod.escape(_consensus_pick(m))
-    pct = m["consensus"]["avg_pct"] * 100
+    con_vec = _consensus_vec(m)
+    mkt_vec = m["probs"]["Market"]
+    has_mkt = (not no_mkt) and (not np.any(np.isnan(mkt_vec)))
     agree = html_mod.escape(_agreement_text(m))
+
+    body.append('<div class="drawer-grid">')
+
+    # ── Block 1: 1X2 Consensus vs Market ──
+    body.append('<div class="drawer-block">')
+    body.append('<div class="block-hdr">')
+    body.append('<span class="block-title">1X2 Consensus vs Market</span>')
+    if no_mkt:
+        body.append('<span class="no-odds-pill">NO ODDS &middot; 2 sources, no market</span>')
+    else:
+        body.append(f'<span class="agree-pill">{agree}</span>')
+    body.append('</div>')
+
+    if not np.any(np.isnan(con_vec)):
+        w_h, w_d, w_a = max(con_vec[0] * 100, 6), max(con_vec[1] * 100, 6), max(con_vec[2] * 100, 6)
+        body.append(
+            f'<div class="prob-bar-3 tnum">'
+            f'<div class="pseg pseg-h" style="width:{w_h:.1f}%">H {con_vec[0]*100:.1f}%</div>'
+            f'<div class="pseg pseg-d" style="width:{w_d:.1f}%">D {con_vec[1]*100:.1f}%</div>'
+            f'<div class="pseg pseg-a" style="width:{w_a:.1f}%">A {con_vec[2]*100:.1f}%</div>'
+            f'</div>'
+        )
+
+    body.append('<table class="prob-table tnum"><thead><tr>'
+                '<th>Source</th><th>Home</th><th>Draw</th><th>Away</th>'
+                '</tr></thead><tbody>')
+
+    table_sources = [("Elo", "Elo"), ("Dixon-Coles", "Dixon-Coles")]
+    if not no_mkt:
+        table_sources.append(("XGBoost", "XGBoost"))
+    for src_key, src_label in table_sources:
+        p = m["probs"][src_key]
+        body.append(
+            f'<tr><td>{src_label}</td>'
+            f'<td>{_fmt_pct(p[0]).strip()}</td>'
+            f'<td>{_fmt_pct(p[1]).strip()}</td>'
+            f'<td>{_fmt_pct(p[2]).strip()}</td></tr>'
+        )
     body.append(
-        f'<div class="consensus-badge">Model favors: <strong>{pick}</strong>'
-        f' &mdash; {pct:.1f}% avg '
-        f'<span class="agree-tag">({agree})</span></div>')
+        f'<tr class="row-consensus"><td>Consensus</td>'
+        f'<td>{_fmt_pct(con_vec[0]).strip()}</td>'
+        f'<td>{_fmt_pct(con_vec[1]).strip()}</td>'
+        f'<td>{_fmt_pct(con_vec[2]).strip()}</td></tr>'
+    )
+    if has_mkt:
+        body.append(
+            f'<tr><td>Book Fair</td>'
+            f'<td>{_fmt_pct(mkt_vec[0]).strip()}</td>'
+            f'<td>{_fmt_pct(mkt_vec[1]).strip()}</td>'
+            f'<td>{_fmt_pct(mkt_vec[2]).strip()}</td></tr>'
+        )
+        edge = con_vec - mkt_vec
+        body.append(
+            f'<tr class="row-edge"><td>Edge</td>'
+            f'{_fmt_edge_pp(edge[0])}{_fmt_edge_pp(edge[1])}{_fmt_edge_pp(edge[2])}</tr>'
+        )
+    body.append('</tbody></table>')
+    body.append('</div>')  # Block 1
 
-    active_sources = [s for s in SOURCE_LABELS
-                      if not (no_mkt and s in ("Market", "XGBoost"))]
-    for src in active_sources:
-        p = m["probs"][src]
-        border_cls = ""
-        if has_actual and not np.any(np.isnan(p)):
-            pred = OUTCOME_MAP[int(np.argmax(p))]
-            border_cls = " correct" if pred == m["actual"]["result"] else " incorrect"
-        body.append(f'<div class="source-row{border_cls}">')
-        body.append(f'<div class="source-label">{html_mod.escape(src)}</div>')
-        body.append(f'<div class="bar-wrap">{_bar_segments(p)}</div>')
-        body.append("</div>")
+    # ── Block 2: Derived Markets (Dixon-Coles) ──
+    has_derived = any(k in m for k in ("over_under", "btts", "asian_handicap"))
+    if has_derived:
+        body.append('<div class="drawer-block">')
+        body.append('<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>')
+        body.append('<div class="derived-grid">')
 
-    has_secondary = any(k in m for k in ("over_under", "btts", "correct_score", "asian_handicap"))
-    if has_secondary:
-        body.append('<div class="secondary-markets">')
         if "over_under" in m:
             ou = m["over_under"]
-            body.append('<h4>Over/Under 2.5 Goals</h4>')
             p_o, p_u = ou["model_over"], ou["model_under"]
-            w_o, w_u = max(p_o * 100, 4), max(p_u * 100, 4)
+            w_o, w_u = max(p_o * 100, 8), max(p_u * 100, 8)
+            mkt_txt = (
+                f'Book Fair: Over {ou["market"]["over"]*100:.1f}% / Under {ou["market"]["under"]*100:.1f}%'
+                if ou["market"] else 'Model only &mdash; no market odds'
+            )
             body.append(
-                f'<div class="two-bar">'
-                f'<div class="seg seg-over" style="width:{w_o:.1f}%">O {p_o*100:.0f}%</div>'
-                f'<div class="seg seg-under" style="width:{w_u:.1f}%">U {p_u*100:.0f}%</div>'
-                f'</div>')
-            if ou["market"]:
-                body.append(
-                    f'<div class="bar-label">Market: Over {ou["market"]["over"]*100:.1f}%'
-                    f' / Under {ou["market"]["under"]*100:.1f}%</div>')
-            else:
-                body.append('<div class="bar-label">Model only</div>')
+                f'<div class="derived-card">'
+                f'<div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div>'
+                f'<div class="two-bar tnum">'
+                f'<div class="pseg seg-over" style="width:{w_o:.1f}%">O {p_o*100:.0f}%</div>'
+                f'<div class="pseg seg-under" style="width:{w_u:.1f}%">U {p_u*100:.0f}%</div>'
+                f'</div>'
+                f'<div class="derived-sub tnum">{mkt_txt}</div>'
+                f'</div>'
+            )
+
         if "btts" in m:
             b = m["btts"]
-            body.append('<h4>Both Teams to Score</h4>')
-            w_y, w_n = max(b["yes"] * 100, 4), max(b["no"] * 100, 4)
+            w_y, w_n = max(b["yes"] * 100, 8), max(b["no"] * 100, 8)
             body.append(
-                f'<div class="two-bar">'
-                f'<div class="seg seg-yes" style="width:{w_y:.1f}%">Yes {b["yes"]*100:.0f}%</div>'
-                f'<div class="seg seg-no" style="width:{w_n:.1f}%">No {b["no"]*100:.0f}%</div>'
-                f'</div>')
-            body.append('<div class="bar-label">Model only &mdash; no BTTS odds in data source</div>')
-        if "correct_score" in m:
-            body.append('<h4>Most Likely Scores</h4>')
-            body.append('<div class="score-list">')
-            for score, prob in m["correct_score"]:
-                body.append(
-                    f'<div class="score-chip">{html_mod.escape(score)}'
-                    f' <span class="pct">{prob*100:.1f}%</span></div>')
-            body.append('</div>')
+                f'<div class="derived-card">'
+                f'<div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span>'
+                f'<span class="unval-tag">No odds &middot; unvalidated</span></div>'
+                f'<div class="two-bar tnum">'
+                f'<div class="pseg seg-yes" style="width:{w_y:.1f}%">Yes {b["yes"]*100:.0f}%</div>'
+                f'<div class="pseg seg-no" style="width:{w_n:.1f}%">No {b["no"]*100:.0f}%</div>'
+                f'</div>'
+                f'<div class="derived-sub tnum">Yes {b["yes"]*100:.1f}% / No {b["no"]*100:.1f}%</div>'
+                f'</div>'
+            )
+
         if "asian_handicap" in m:
             ah = m["asian_handicap"]
             line = ah["line"]
-            line_str = f"{line:+.2g}" if line != 0 else "0"
-            body.append(f'<h4>Asian Handicap ({html_mod.escape(line_str)})</h4>')
-            w_c = max(ah["home_cover"] * 100, 4)
-            w_p = max(ah["push"] * 100, 2) if ah["push"] > 0.005 else 0
-            w_l = max(ah["home_lose"] * 100, 4)
-            seg_parts = (
-                f'<div class="seg seg-cover" style="width:{w_c:.1f}%">'
-                f'Cover {ah["home_cover"]*100:.0f}%</div>')
+            line_str = f"{line:+.2f}".rstrip("0").rstrip(".") if line != 0 else "0"
+            w_c = max(ah["home_cover"] * 100, 8)
+            w_p = max(ah["push"] * 100, 4) if ah["push"] > 0.005 else 0
+            w_l = max(ah["home_lose"] * 100, 8)
+            segs = f'<div class="pseg seg-cover" style="width:{w_c:.1f}%">H {ah["home_cover"]*100:.0f}%</div>'
             if w_p > 0:
-                seg_parts += (
-                    f'<div class="seg seg-push" style="width:{w_p:.1f}%">'
-                    f'Push {ah["push"]*100:.0f}%</div>')
-            seg_parts += (
-                f'<div class="seg seg-lose" style="width:{w_l:.1f}%">'
-                f'Lose {ah["home_lose"]*100:.0f}%</div>')
-            body.append(f'<div class="two-bar">{seg_parts}</div>')
-            if ah["market"]:
-                body.append(
-                    f'<div class="bar-label">Market: Home {ah["market"]["home_cover"]*100:.1f}%'
-                    f' / Away {ah["market"]["away_cover"]*100:.1f}%</div>')
-            else:
-                body.append('<div class="bar-label">Model only</div>')
-        body.append('</div>')
+                segs += f'<div class="pseg seg-push" style="width:{w_p:.1f}%">P {ah["push"]*100:.0f}%</div>'
+            segs += f'<div class="pseg seg-lose" style="width:{w_l:.1f}%">A {ah["home_lose"]*100:.0f}%</div>'
+            mkt_txt = (
+                f'Book Fair: Home {ah["market"]["home_cover"]*100:.1f}% / Away {ah["market"]["away_cover"]*100:.1f}%'
+                if ah["market"] else 'Model only'
+            )
+            body.append(
+                f'<div class="derived-card">'
+                f'<div class="derived-hdr"><span class="derived-name">Asian Handicap ({html_mod.escape(line_str)})</span></div>'
+                f'<div class="two-bar tnum">{segs}</div>'
+                f'<div class="derived-sub tnum">{mkt_txt}</div>'
+                f'</div>'
+            )
 
+        body.append('</div></div>')  # Block 2
+
+    # ── Block 3: Top 5 Correct Scorelines ──
+    if "correct_score" in m:
+        body.append('<div class="drawer-block">')
+        body.append('<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>')
+        body.append('<div class="score-pills tnum">')
+        for score, prob in m["correct_score"]:
+            body.append(
+                f'<div class="score-pill"><strong>{html_mod.escape(score)}</strong>'
+                f'<span>{prob*100:.1f}%</span></div>'
+            )
+        body.append('</div></div>')  # Block 3
+
+    # ── Block 4: Second-Opinion Pick Comparison ──
+    best_1x2_pick = html_mod.escape(_consensus_pick(m))
+    best_1x2_pct = m["consensus"]["avg_pct"] * 100
+    best_all = _best_overall_pick(m)
+    best_all_mkt = html_mod.escape(best_all["market"])
+    best_all_cls = {"1X2": "1x2", "O/U": "ou", "BTTS": "btts", "AH": "ah"}.get(best_all["market"], "1x2")
+    best_all_text = html_mod.escape(best_all["pick_text"])
+    best_all_pct = best_all["prob"] * 100
+    best_all_note = "No odds · unvalidated" if best_all["tag"] else ("~7pp overconfident" if best_all["market"] != "1X2" else "Matches 1X2 baseline")
+
+    body.append('<div class="drawer-block">')
+    body.append('<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>')
+    body.append('<div class="compare-grid">')
+    body.append(
+        f'<div class="compare-card">'
+        f'<div class="compare-label">Best-Calibrated Pick (1X2 Only)</div>'
+        f'<div class="compare-pick">{best_1x2_pick}</div>'
+        f'<div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span>'
+        f'<strong>{best_1x2_pct:.1f}%</strong> &middot; {agree}</div>'
+        f'</div>'
+    )
+    body.append(
+        f'<div class="compare-card">'
+        f'<div class="compare-label">Best Pick (All Markets)</div>'
+        f'<div class="compare-pick">{best_all_text}</div>'
+        f'<div class="compare-meta tnum"><span class="mkt-chip mkt-{best_all_cls}">{best_all_mkt}</span>'
+        f'<strong>{best_all_pct:.1f}%</strong> &middot; {best_all_note}</div>'
+        f'</div>'
+    )
+    body.append('</div>')
     if has_actual:
         act = m["actual"]
         rw = OUTCOME_WORDS[act["result"]]
         body.append(
-            f'<div class="result-line">Result: {act["home_goals"]}-{act["away_goals"]}'
-            f' ({rw})</div>')
+            f'<div class="actual-strip tnum">Historical Actual Result: '
+            f'<strong>{act["home_goals"]}-{act["away_goals"]}</strong> ({rw})</div>'
+        )
+    body.append('</div>')  # Block 4
+
+    body.append('</div>')  # drawer-grid
 
 
-def _render_archive_nav(nav):
-    """Return HTML for the prev/next archive navigation bar."""
+def _render_archive_nav_links(nav):
+    """Return inner HTML for the prev/latest/next archive navigation bar."""
+    is_archive = bool(nav.get("is_archive"))
+    prefix = "" if is_archive else "archive/"
     parts = []
-    parts.append('<div class="archive-nav">')
-
     if nav.get("prev_date"):
         pd_label = datetime.strptime(nav["prev_date"], "%Y-%m-%d").strftime("%b %d")
-        prev_href = f"archive/predictions-{nav['prev_date']}.html" if not nav.get("is_archive") else f"predictions-{nav['prev_date']}.html"
-        parts.append(f'<a class="archive-nav-link" href="{prev_href}">&larr; {pd_label}</a>')
+        parts.append(f'<a class="archive-nav-link tnum" href="{prefix}predictions-{nav["prev_date"]}.html">&larr; {pd_label}</a>')
     else:
-        parts.append('<span class="archive-nav-link disabled"></span>')
+        parts.append('<span class="archive-nav-link disabled">&larr; Prev</span>')
 
     cur_label = datetime.strptime(nav["current_date"], "%Y-%m-%d").strftime("%b %d")
-    if nav.get("is_archive"):
-        parts.append(f'<span class="archive-nav-current">{cur_label}</span>')
+    if is_archive:
+        parts.append('<a class="archive-nav-link" href="../index.html">Latest</a>')
     else:
-        parts.append(f'<span class="archive-nav-current">{cur_label} (latest)</span>')
+        parts.append(f'<span class="archive-nav-current tnum">{cur_label} (Latest)</span>')
 
     if nav.get("next_date"):
         nd_label = datetime.strptime(nav["next_date"], "%Y-%m-%d").strftime("%b %d")
-        next_href = f"archive/predictions-{nav['next_date']}.html" if not nav.get("is_archive") else f"predictions-{nav['next_date']}.html"
-        parts.append(f'<a class="archive-nav-link" href="{next_href}">&rarr; {nd_label}</a>')
+        parts.append(f'<a class="archive-nav-link tnum" href="{prefix}predictions-{nav["next_date"]}.html">{nd_label} &rarr;</a>')
     else:
-        parts.append('<span class="archive-nav-link disabled"></span>')
-
-    parts.append('</div>')
-
-    if nav.get("is_archive"):
-        parts.append(
-            f'<div class="archive-banner">Archived prediction round from {cur_label} &mdash; '
-            f'<a href="../index.html">view latest predictions</a></div>')
-
-    return "\n".join(parts)
+        parts.append('<span class="archive-nav-link disabled">Next &rarr;</span>')
+    return "".join(parts)
 
 
-def render_html(predictions, demo_mode, as_of_date, archive_nav=None):
+def _render_archive_nav(nav):
+    """Return HTML for the prev/next archive navigation bar (legacy + new wrapper)."""
+    cur_date = nav["current_date"]
+    is_archive = bool(nav.get("is_archive"))
+    nav_html = (
+        f'<!-- ARCHIVE_NAV_START --><nav class="archive-nav" id="archive-nav" '
+        f'data-current-date="{cur_date}" data-is-archive="{"true" if is_archive else "false"}">'
+        f'{_render_archive_nav_links(nav)}</nav><!-- ARCHIVE_NAV_END -->'
+    )
+    return nav_html
+
+
+def _render_archive_banner(nav):
+    if not nav or not nav.get("is_archive"):
+        return '<!-- ARCHIVE_BANNER_START --><!-- ARCHIVE_BANNER_END -->'
+    cur_label = datetime.strptime(nav["current_date"], "%Y-%m-%d").strftime("%b %d, %Y")
+    return (
+        f'<!-- ARCHIVE_BANNER_START --><div class="archive-banner">'
+        f'<span>Archived prediction round from <strong>{cur_label}</strong></span>'
+        f'<a href="../index.html">View latest predictions &rarr;</a>'
+        f'</div><!-- ARCHIVE_BANNER_END -->'
+    )
+
+
+def render_html(predictions, demo_mode, as_of_date, archive_nav=None, output_path=None):
     """Write a self-contained HTML report and return the output path.
 
     archive_nav: optional dict with keys 'prev_date', 'next_date', 'current_date',
                  'is_archive' for inter-page navigation.
+    output_path: optional explicit output file path (str or Path).
     """
-    out_dir = ROOT_DIR / "output"
-    out_dir.mkdir(exist_ok=True)
     date_label = as_of_date if demo_mode else datetime.now().strftime("%Y-%m-%d")
-    out_path = out_dir / f"predictions_{date_label}.html"
+    if output_path:
+        out_path = Path(output_path)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+    else:
+        out_dir = ROOT_DIR / "output"
+        out_dir.mkdir(exist_ok=True)
+        out_path = out_dir / f"predictions_{date_label}.html"
 
     # Group by date → league → matches
     by_date = {}
@@ -1123,169 +1954,223 @@ def render_html(predictions, demo_mode, as_of_date, archive_nav=None):
         by_date.setdefault(dk, []).append(m)
     sorted_dates = sorted(by_date.keys())
 
-    # Build date tab labels
-    today = datetime.now().date()
+    # Assign stable match IDs for jump-to-match from mode summary strips
+    for idx, m in enumerate(predictions):
+        m["_uid"] = f"match-{idx}"
+
+    ref_today = datetime.strptime(as_of_date, "%Y-%m-%d").date() if demo_mode else datetime.now().date()
+
     def _tab_label(ds):
         d = datetime.strptime(ds, "%Y-%m-%d").date()
-        if d == today:
+        if d == ref_today:
             return "Today"
-        if d == today + timedelta(days=1):
+        if d == ref_today + timedelta(days=1):
             return "Tomorrow"
         return d.strftime("%a %d %b")
 
+    default_nav = archive_nav or {
+        "prev_date": None,
+        "next_date": None,
+        "current_date": date_label,
+        "is_archive": False,
+    }
+
     body = []
 
-    # Archive navigation bar (injected at top)
-    if archive_nav:
-        body.append(_render_archive_nav(archive_nav))
-
-    # Header
-    body.append("<h1>Match Predictions</h1>")
-    body.append(f'<p class="meta">Generated {datetime.now().strftime("%Y-%m-%d %H:%M")} '
-                f'&middot; {len(predictions)} matches across {len(sorted_dates)} day(s)</p>')
-    if demo_mode:
-        body.append(
-            f'<div class="demo-banner">[DEMO MODE] Using historical date '
-            f'{html_mod.escape(as_of_date)} as stand-in fixtures &mdash; NOT live data</div>')
-
-    # About box
+    # ── Sticky Header ──
+    body.append('<header class="site-header"><div class="header-inner">')
+    body.append('<div class="header-top">')
     body.append(
-        '<div class="about-box">'
-        '<strong>What is this?</strong> '
-        'Automated football match predictions for the top European leagues, '
-        'built from three statistical models (Elo ratings, Dixon-Coles, and XGBoost) '
-        'trained on eight seasons of historical data. '
-        'Updates Mon/Tue/Fri. Click any match to expand full detail. '
-        '<strong>Important:</strong> these are model estimates, not betting advice. '
-        'None of these models consistently beat the market.'
-        '</div>')
+        f'<div class="brand-block">'
+        f'<div class="brand-title"><span class="brand-dot"></span>The Second Opinion</div>'
+        f'<div class="brand-meta tnum">Generated {datetime.now().strftime("%Y-%m-%d %H:%M")} '
+        f'&middot; {len(predictions)} matches across {len(sorted_dates)} day(s)</div>'
+        f'</div>'
+    )
+    body.append(_render_archive_nav(default_nav))
+    body.append('</div>')  # header-top
 
-    # Date tabs
-    body.append('<div class="date-tabs">')
+    # Date tabs inside sticky header
+    body.append('<div class="date-tabs" role="tablist">')
     for ds in sorted_dates:
         label = html_mod.escape(_tab_label(ds))
         n = len(by_date[ds])
-        body.append(f'<div class="date-tab" data-date="{ds}" onclick="switchTab(\'{ds}\')">'
-                    f'{label} <span style="opacity:0.6">({n})</span></div>')
+        body.append(
+            f'<button type="button" class="date-tab tnum" data-date="{ds}" '
+            f'onclick="switchDate(\'{ds}\')">{label}<span class="tab-cnt">({n})</span></button>'
+        )
+    body.append('</div>')
+    body.append('</div></header>')
+
+    body.append('<main class="container">')
+
+    # Archive banner placeholder (filled when archived)
+    body.append(_render_archive_banner(archive_nav))
+
+    # Demo banner
+    if demo_mode:
+        body.append(
+            f'<div class="demo-banner">'
+            f'<span class="demo-pill">DEMO SNAPSHOT</span>'
+            f'<span>Historical fixtures from <strong class="tnum">{html_mod.escape(as_of_date)}</strong> '
+            f'&mdash; stand-in snapshot, not live upcoming matches.</span>'
+            f'</div>'
+        )
+
+    # Filter pills (Leagues + Mode)
+    body.append('<div class="filter-bar">')
+    body.append('<div class="pill-row" id="league-pills"></div>')
+    body.append(
+        '<div class="pill-row">'
+        '<button type="button" class="filter-pill mode-pill active" data-mode="all" onclick="setMode(\'all\')">All Fixtures</button>'
+        '<button type="button" class="filter-pill mode-pill" data-mode="1x2" onclick="setMode(\'1x2\')">Best-Calibrated (1X2 Only)</button>'
+        '<button type="button" class="filter-pill mode-pill" data-mode="all_markets" onclick="setMode(\'all_markets\')">Best Pick (All Markets)</button>'
+        '<span class="overconf-badge" id="overconf-badge">~7pp overconfident</span>'
+        '</div>'
+    )
     body.append('</div>')
 
-    # ── Primary list: Best Pick Every Match (All Markets) ──
-    all_market_picks = []
-    for m in predictions:
-        best = _best_overall_pick(m)
-        all_market_picks.append((m, best))
-    all_market_picks.sort(key=lambda x: x[1]["prob"], reverse=True)
-
-    body.append('<div class="top-picks">')
-    body.append('<div class="top-picks-hdr">Best Pick Every Match (All Markets)</div>')
-    body.append(
-        '<p class="caveat">A full 8-season backtest of this exact approach: raises hit rate '
-        'to ~58% (vs ~51% for match-result-only picks), but displayed confidence runs ~7 '
-        'points hot on average (stated ~65%, actual ~58%). About 83% of entries here are '
-        'O/U or BTTS &mdash; single-model estimates, not full 4-source consensus. BTTS '
-        'specifically has never been checked against real bookmaker odds.</p>')
-    body.append('<ol>')
-    for m, best in all_market_picks:
-        dk = m["date"].strftime("%Y-%m-%d")
-        market = html_mod.escape(best["market"])
-        market_cls = {"1X2": "1x2", "O/U": "ou", "BTTS": "btts", "AH": "ah"}.get(best["market"], "1x2")
-        pick_text = html_mod.escape(best["pick_text"])
-        matchup = html_mod.escape(f"{m['home_team']} v {m['away_team']}")
-        pct = best["prob"] * 100
-        unvalidated = ' <span class="pick-tag">(unvalidated)</span>' if best["tag"] else ""
-        body.append(
-            f'<li class="top-pick-item" data-date="{dk}">'
-            f'<span class="market-tag mt-{market_cls}">{market}</span>'
-            f'<span class="pick-name">{pick_text}</span> '
-            f'<span class="pick-matchup">({matchup})</span> '
-            f'&mdash; <span class="pick-pct">{pct:.1f}%</span>'
-            f'{unvalidated}</li>')
-    body.append('</ol></div>')
-
-    # ── Secondary list: Best-Calibrated Picks (Match Result Only) ──
+    # Mode summary panel: Best-Calibrated (1X2 Only)
     ranked_hda = sorted(predictions, key=lambda m: m["consensus"]["avg_pct"], reverse=True)
-    body.append('<div class="top-picks">')
-    body.append('<div class="top-picks-hdr">Best-Calibrated Picks (Match Result Only)</div>')
-    body.append(
-        '<p class="section-note">This list alone is well-calibrated in backtesting '
-        '(states ~50%, actual ~51%) &mdash; the safer, more honest-confidence view.</p>')
-    body.append('<ol>')
+    body.append('<section class="mode-panel" id="mode-panel-1x2">')
+    body.append('<div class="mode-panel-hdr"><span class="mode-panel-title">Best-Calibrated Picks (1X2 Only)</span></div>')
+    body.append('<p class="mode-panel-note">Well-calibrated 1X2 baseline (50.5% stated vs 51.3% actual in 8-season backtest). Click any row to jump to its full breakdown.</p>')
+    body.append('<ul class="pick-strip-list">')
     for m in ranked_hda:
         dk = m["date"].strftime("%Y-%m-%d")
+        lg = html_mod.escape(m["league"])
         pick = html_mod.escape(_consensus_pick(m))
-        matchup = html_mod.escape(f"{m['home_team']} v {m['away_team']}")
+        matchup = html_mod.escape(f"{m['home_team']} vs {m['away_team']}")
         pct = m["consensus"]["avg_pct"] * 100
-        tag = "unanimous" if m["consensus"]["unanimous"] else "split"
         body.append(
-            f'<li class="top-pick-item" data-date="{dk}">'
-            f'<span class="market-tag mt-1x2">1X2</span>'
-            f'<span class="pick-name">{pick}</span> '
-            f'<span class="pick-matchup">({matchup})</span> '
-            f'&mdash; <span class="pick-pct">{pct:.1f}%</span> '
-            f'<span class="pick-tag">[{tag}]</span></li>')
-    body.append('</ol></div>')
+            f'<li class="pick-strip-item" data-date="{dk}" data-league="{lg}" onclick="jumpToMatch(\'{m["_uid"]}\')">'
+            f'<div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span>'
+            f'<span>{pick}</span><span class="pick-strip-match">({matchup})</span></div>'
+            f'<div class="pick-strip-right tnum">{pct:.1f}%</div></li>'
+        )
+    body.append('</ul></section>')
 
-    # Date groups
+    # Mode summary panel: Best Pick (All Markets)
+    all_market_picks = sorted(
+        [(m, _best_overall_pick(m)) for m in predictions],
+        key=lambda x: x[1]["prob"], reverse=True
+    )
+    body.append('<section class="mode-panel" id="mode-panel-all">')
+    body.append('<div class="mode-panel-hdr"><span class="mode-panel-title">Best Pick Every Match (All Markets)</span>'
+                '<span class="overconf-badge visible">~7pp overconfident</span></div>')
+    body.append('<p class="mode-panel-note">Secondary markets (O/U, BTTS, AH) come from a single Dixon-Coles grid and run ~7pp hot on average (stated ~65% vs ~58% actual). BTTS is unvalidated against bookmaker odds.</p>')
+    body.append('<ul class="pick-strip-list">')
+    for m, best in all_market_picks:
+        dk = m["date"].strftime("%Y-%m-%d")
+        lg = html_mod.escape(m["league"])
+        mkt = html_mod.escape(best["market"])
+        mkt_cls = {"1X2": "1x2", "O/U": "ou", "BTTS": "btts", "AH": "ah"}.get(best["market"], "1x2")
+        pick_text = html_mod.escape(best["pick_text"])
+        matchup = html_mod.escape(f"{m['home_team']} vs {m['away_team']}")
+        pct = best["prob"] * 100
+        unval = ' <span class="unval-tag">unvalidated</span>' if best["tag"] else ""
+        body.append(
+            f'<li class="pick-strip-item" data-date="{dk}" data-league="{lg}" onclick="jumpToMatch(\'{m["_uid"]}\')">'
+            f'<div class="pick-strip-left"><span class="mkt-chip mkt-{mkt_cls}">{mkt}</span>'
+            f'<span>{pick_text}</span><span class="pick-strip-match">({matchup})</span>{unval}</div>'
+            f'<div class="pick-strip-right tnum">{pct:.1f}%</div></li>'
+        )
+    body.append('</ul></section>')
+
+    # ── Fixture Groups by Date → League ──
     for ds in sorted_dates:
-        day_matches = by_date[ds]
+        day_matches = sorted(by_date[ds], key=lambda x: (x["league"], x["date"]))
+        day_date = datetime.strptime(ds, "%Y-%m-%d").date()
+        day_delta = (day_date - ref_today).days
         body.append(f'<div class="date-group" id="day-{ds}">')
 
-        # Group by league within this date
         day_by_league = {}
         for m in day_matches:
             day_by_league.setdefault(m["league"], []).append(m)
 
         for league in sorted(day_by_league):
-            body.append('<div class="league-section">')
-            body.append(f'<div class="league-hdr">{html_mod.escape(league)}</div>')
+            matches = day_by_league[league]
+            display_league = html_mod.escape(_LEAGUE_DISPLAY.get(league, league))
+            short_league = html_mod.escape(league)
+            body.append(
+                f'<section class="league-card" data-league="{short_league}" data-league-short="{short_league}">'
+                f'<div class="league-hdr"><span>{display_league}</span>'
+                f'<span class="league-cnt tnum">{len(matches)}</span></div>'
+            )
 
-            for m in day_by_league[league]:
+            for m in matches:
                 ht = html_mod.escape(m["home_team"])
                 at = html_mod.escape(m["away_team"])
-                no_mkt = m["consensus"].get("no_market", False)
+                ht_svg = _team_shield_svg(m["home_team"])
+                at_svg = _team_shield_svg(m["away_team"])
                 kick_time = m["date"].strftime("%H:%M")
-                pick_text = html_mod.escape(_consensus_pick(m))
-                pct = m["consensus"]["avg_pct"] * 100
+                day_badge = f'<span class="day-offset-badge tnum">+{day_delta}d</span>' if day_delta > 0 else ""
 
-                body.append('<div class="match-card">')
-                body.append(f'<div class="match-summary" onclick="toggleCard(this)">')
-                backup_tag = '<span class="backup-tag">NO ODDS</span>' if no_mkt else ''
-                body.append(f'<div class="match-teams">{ht} v {at}{backup_tag}</div>')
-                body.append(f'<div class="match-pick"><strong>{pct:.0f}%</strong> {pick_text}</div>')
-                body.append(f'<div class="match-time">{kick_time}</div>')
-                body.append('<div class="expand-icon">&#9660;</div>')
-                body.append('</div>')
-
-                # Detail panel (hidden by default)
-                body.append('<div class="match-detail">')
-                if no_mkt:
-                    body.append(
-                        '<div class="demo-banner" style="margin-bottom:8px;font-size:0.8rem">'
-                        'Schedule from backup source &mdash; no market odds available'
-                        '</div>')
+                body.append(f'<div class="match-row-wrap" id="{m["_uid"]}">')
+                body.append(
+                    f'<div class="match-row" role="button" tabindex="0" aria-expanded="false" '
+                    f'onclick="toggleMatch(this)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){{event.preventDefault();toggleMatch(this);}}">'
+                    f'<div class="team-side home"><span class="team-name">{ht}</span>{ht_svg}</div>'
+                    f'<div class="kickoff-cell"><span class="kickoff-time tnum">{kick_time}</span>{day_badge}</div>'
+                    f'<div class="team-side away">{at_svg}<span class="team-name">{at}</span></div>'
+                    f'<svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
+                    f'<path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+                    f'</div>'
+                )
+                body.append('<div class="match-drawer">')
                 _render_match_detail(m, body)
-                body.append('</div>')  # match-detail
-                body.append('</div>')  # match-card
+                body.append('</div>')  # match-drawer
+                body.append('</div>')  # match-row-wrap
 
-            body.append('</div>')  # league-section
+            body.append('</section>')  # league-card
 
         body.append('</div>')  # date-group
 
-    # Footer
-    body.append('<div class="footer">')
-    body.append("<p>Probabilities are model estimates, not recommendations. "
-                "Highest probability = most likely outcome, not necessarily value "
-                "against the bookmaker's price.</p>")
-    if demo_mode:
-        body.append(
-            "<p>Actual results shown for gut-check only &mdash; not a backtest.</p>")
-    body.append("</div>")
+    # ── Full-Weight Calibration & Market Reality Card ──
+    body.append(
+        '<section class="calibration-card" aria-label="Calibration and Market Reality">'
+        '<div class="calibration-title">Calibration &amp; Market Reality</div>'
+        '<p style="font-size:0.8rem;color:var(--text-sec);">'
+        'Honest 8-season out-of-sample backtest diagnostics across 9 European leagues. '
+        'These probabilities are an independent statistical second opinion &mdash; not a claim of beating sharp bookmakers.'
+        '</p>'
+        '<ul class="calibration-list tnum">'
+        '<li class="cal-item"><strong>Negative Pinnacle CLV (-2.4% to -3.5%)</strong>'
+        'Across out-of-sample backtests, model prices trail Pinnacle closing lines by -2.4% to -3.5% CLV. '
+        'None of these models consistently beat sharp closing markets.</li>'
+        '<li class="cal-item"><strong>1X2 Baseline Well-Calibrated (50.5% vs 51.3%)</strong>'
+        'Match-result consensus picks are well-calibrated: 50.5% average stated confidence vs 51.3% actual hit rate.</li>'
+        '<li class="cal-item"><strong>All-Market Overconfidence (~7pp hot)</strong>'
+        'Derived Dixon-Coles markets (O/U 2.5, BTTS, AH) run ~7pp overconfident on average (stated ~65% vs ~58% actual).</li>'
+        '<li class="cal-item"><strong>Unvalidated BTTS &amp; Losing Parlays</strong>'
+        'BTTS has never been validated against historical bookmaker odds. Multi-leg parlay/accumulator backtests lose money over time due to compounding vig and calibration error.</li>'
+        '</ul>'
+        '</section>'
+    )
+
+    # ── Commercial-Ready 18+ Footer ──
+    body.append(
+        '<footer class="site-footer">'
+        '<div class="footer-top">'
+        '<span class="age-badge">18+</span>'
+        '<span class="footer-heading">Informational &amp; Statistical Research Only</span>'
+        '</div>'
+        '<p>The Second Opinion publishes independent statistical match probabilities for informational and research purposes only. '
+        'This site does not accept, facilitate, or broker wagers, does not provide financial or betting advice, and makes no guarantee of profit or accuracy. '
+        'Highest probability indicates the most likely modeled outcome, not positive expected value against market odds.</p>'
+        '<p>All interface components and team monogram shields are original geometric graphics created for this project, '
+        'with no affiliation to, endorsement by, or connection with any third-party sports application, league, or football club.</p>'
+        + ('<p>Demo mode: historical actual results are displayed for visual sanity-checking only and do not constitute a backtest.</p>' if demo_mode else '')
+        + '</footer>'
+    )
+
+    body.append('</main>')
 
     html_content = (
         "<!DOCTYPE html>\n<html lang='en'>\n<head>\n"
         "<meta charset='utf-8'>\n"
         "<meta name='viewport' content='width=device-width, initial-scale=1'>\n"
-        f"<title>Predictions {html_mod.escape(date_label)}</title>\n"
+        f"<title>The Second Opinion &middot; Predictions {html_mod.escape(date_label)}</title>\n"
         f"<style>{_HTML_CSS}</style>\n"
         "</head>\n<body>\n"
         + "\n".join(body)
@@ -1351,19 +2236,48 @@ def build_archive(html_path):
 
 
 def _inject_nav_into_html(html_path, nav):
-    """Replace or insert archive nav into an existing HTML file."""
+    """Replace or insert archive nav into an existing HTML file (new or legacy template)."""
     if not html_path.exists():
         return
     content = html_path.read_text(encoding="utf-8")
     nav_html = _render_archive_nav(nav)
 
-    # Remove any existing archive nav + banner
-    content = re.sub(
-        r'<div class="archive-nav">.*?</div>\s*(?:<div class="archive-banner">.*?</div>)?\s*',
-        '', content, flags=re.DOTALL)
+    if "<!-- ARCHIVE_NAV_START -->" in content:
+        content = re.sub(
+            r'<!-- ARCHIVE_NAV_START -->.*?<!-- ARCHIVE_NAV_END -->',
+            nav_html, content, flags=re.DOTALL)
+        if "<!-- ARCHIVE_BANNER_START -->" in content:
+            content = re.sub(
+                r'<!-- ARCHIVE_BANNER_START -->.*?<!-- ARCHIVE_BANNER_END -->',
+                _render_archive_banner(nav), content, flags=re.DOTALL)
+    else:
+        # Legacy archive HTML pages
+        legacy_parts = ['<div class="archive-nav">']
+        is_arch = bool(nav.get("is_archive"))
+        prefix = "" if is_arch else "archive/"
+        if nav.get("prev_date"):
+            pd_lbl = datetime.strptime(nav["prev_date"], "%Y-%m-%d").strftime("%b %d")
+            legacy_parts.append(f'<a class="archive-nav-link" href="{prefix}predictions-{nav["prev_date"]}.html">&larr; {pd_lbl}</a>')
+        else:
+            legacy_parts.append('<span class="archive-nav-link disabled"></span>')
+        cur_lbl = datetime.strptime(nav["current_date"], "%Y-%m-%d").strftime("%b %d")
+        legacy_parts.append(f'<span class="archive-nav-current">{cur_lbl}{"" if is_arch else " (latest)"}</span>')
+        if nav.get("next_date"):
+            nd_lbl = datetime.strptime(nav["next_date"], "%Y-%m-%d").strftime("%b %d")
+            legacy_parts.append(f'<a class="archive-nav-link" href="{prefix}predictions-{nav["next_date"]}.html">&rarr; {nd_lbl}</a>')
+        else:
+            legacy_parts.append('<span class="archive-nav-link disabled"></span>')
+        legacy_parts.append('</div>')
+        if is_arch:
+            legacy_parts.append(
+                f'<div class="archive-banner">Archived prediction round from {cur_lbl} &mdash; '
+                f'<a href="../index.html">view latest predictions</a></div>')
+        legacy_nav = "\n".join(legacy_parts)
+        content = re.sub(
+            r'<div class="archive-nav">.*?</div>\s*(?:<div class="archive-banner">.*?</div>)?\s*',
+            '', content, flags=re.DOTALL)
+        content = content.replace("<body>\n", "<body>\n" + legacy_nav + "\n", 1)
 
-    # Insert after <body>
-    content = content.replace("<body>\n", "<body>\n" + nav_html + "\n", 1)
     html_path.write_text(content, encoding="utf-8")
 
 
@@ -1374,12 +2288,12 @@ def main():
         description="Compare model probabilities against market odds for upcoming fixtures.")
     parser.add_argument("--as-of", metavar="YYYY-MM-DD",
                         help="Demo mode: use matches from this past date as stand-in fixtures.")
-    parser.add_argument("--html", action="store_true",
-                        help="Also generate an HTML report in output/.")
+    parser.add_argument("--html", nargs="?", const=True, default=False, metavar="PATH",
+                        help="Also generate an HTML report (default: output/predictions_YYYY-MM-DD.html, or explicit PATH).")
     parser.add_argument("--archive", action="store_true",
                         help="Archive the HTML report (implies --html).")
     args = parser.parse_args()
-    if args.archive:
+    if args.archive and not args.html:
         args.html = True
 
     demo_mode = args.as_of is not None
@@ -1478,7 +2392,8 @@ def main():
 
     # Render HTML if requested
     if args.html:
-        html_path = render_html(predictions, demo_mode, args.as_of or "")
+        explicit_path = args.html if isinstance(args.html, str) else None
+        html_path = render_html(predictions, demo_mode, args.as_of or "", output_path=explicit_path)
         print(f"\nHTML report written to: {html_path}")
 
         if args.archive:
