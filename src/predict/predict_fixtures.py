@@ -925,7 +925,7 @@ body {
   min-height: 100vh;
 }
 .tnum { font-variant-numeric: tabular-nums; }
-.container { max-width: 860px; margin: 0 auto; padding: 0 14px 48px 14px; }
+.container { max-width: 860px; margin: 0 auto; padding: 0 14px 96px 14px; }
 
 /* ── Sticky Header ── */
 .site-header {
@@ -1583,17 +1583,390 @@ body {
   border-radius: 12px;
 }
 
+/* ── Second-Opinion Slip Generator (Auto-Slips) ── */
+.slip-gen-card {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 13px 14px;
+  margin-bottom: 16px;
+}
+.slip-gen-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+.slip-gen-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.slip-gen-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.slip-gen-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 11px;
+}
+.slip-mode-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-sec);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.slip-mode-btn:hover { border-color: var(--border-strong); color: var(--text); }
+.slip-mode-btn.active {
+  background: var(--accent-soft);
+  color: #86EFAC;
+  border-color: rgba(34, 197, 94, 0.45);
+}
+.slip-mode-btn.active.warn-mode {
+  background: var(--amber-soft);
+  color: #FCD34D;
+  border-color: rgba(245, 158, 11, 0.45);
+}
+.slip-btts-toggle {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: var(--text-sec);
+  cursor: pointer;
+  margin-left: 4px;
+  user-select: none;
+}
+.slip-btts-toggle.visible { display: inline-flex; }
+.slip-btts-toggle input { accent-color: var(--amber); cursor: pointer; }
+.slip-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 10px;
+}
+.slip-preset {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.slip-preset-top { display: flex; flex-direction: column; gap: 3px; }
+.slip-preset-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #86EFAC;
+}
+.slip-preset-badge.warn { color: #FCD34D; }
+.slip-preset-badge.fun { color: #C7D2FE; }
+.slip-preset-name { font-size: 0.84rem; font-weight: 700; color: var(--text); }
+.slip-preset-legs {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 2px 0;
+}
+.slip-preset-leg {
+  font-size: 0.75rem;
+  color: var(--text);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(38, 38, 41, 0.7);
+}
+.slip-preset-leg:last-child { border-bottom: none; padding-bottom: 0; }
+.slip-preset-leg-meta { color: var(--text-muted); font-size: 0.7rem; display: block; }
+.slip-preset-metrics {
+  background: rgba(9, 9, 11, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 9px;
+  font-size: 0.74rem;
+  color: var(--text-sec);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.slip-preset-metrics strong { color: var(--text); }
+.slip-preset-warn {
+  font-size: 0.69rem;
+  color: #FCD34D;
+  line-height: 1.38;
+}
+.slip-preset-empty {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  padding: 8px 0;
+}
+.slip-load-btn {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  background: var(--accent-soft);
+  color: #86EFAC;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.slip-load-btn:hover { background: rgba(34, 197, 94, 0.24); color: #DCFCE7; }
+
+/* ── + Slip Tap Buttons inside Match Drawers ── */
+.slip-pick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(38, 38, 41, 0.7);
+}
+.slip-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-sec);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.slip-add-btn:hover { border-color: var(--accent); color: var(--text); }
+.slip-add-btn.in-slip {
+  background: var(--accent-soft);
+  border-color: rgba(34, 197, 94, 0.55);
+  color: #86EFAC;
+}
+.derived-slip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+/* ── Calibration Tags ── */
+.cal-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.cal-good { background: rgba(34, 197, 94, 0.16); color: #86EFAC; border: 1px solid rgba(34, 197, 94, 0.35); }
+.cal-warn { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.35); }
+.cal-unval { background: rgba(239, 68, 68, 0.16); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+/* ── Sticky Bottom My Slip Bar & Drawer ── */
+.my-slip-shell {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+.my-slip-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 14px 10px 14px;
+  pointer-events: auto;
+}
+.my-slip-panel {
+  background: rgba(22, 22, 24, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+.my-slip-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  user-select: none;
+}
+.my-slip-bar:hover { background: rgba(34, 34, 39, 0.7); }
+.my-slip-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.my-slip-title { font-size: 0.84rem; font-weight: 700; color: var(--text); }
+.my-slip-count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: #86EFAC;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.my-slip-count.empty {
+  background: var(--surface);
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+.my-slip-summary {
+  font-size: 0.76rem;
+  color: var(--text-sec);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.my-slip-summary strong { color: var(--text); }
+.my-slip-drawer {
+  display: none;
+  border-top: 1px solid var(--border);
+  padding: 11px 14px 13px 14px;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+.my-slip-panel.open .my-slip-drawer { display: block; }
+.my-slip-panel.open .my-slip-chev { transform: rotate(180deg); color: var(--text); }
+.my-slip-chev {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+.my-slip-legs {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.my-slip-leg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+}
+.my-slip-leg-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.my-slip-leg-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.my-slip-leg-match { font-size: 0.72rem; color: var(--text-muted); }
+.my-slip-leg-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.my-slip-remove {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  color: var(--text-sec);
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.my-slip-remove:hover { border-color: var(--rose); color: #FCA5A5; }
+.my-slip-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.my-slip-caveat { font-size: 0.71rem; color: var(--text-sec); max-width: 620px; line-height: 1.4; }
+.my-slip-clear {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.14);
+  color: #FCA5A5;
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.my-slip-clear:hover { background: rgba(239, 68, 68, 0.25); }
+
 @media (max-width: 540px) {
   .match-row { padding: 12px 10px; gap: 7px; grid-template-columns: 1fr auto 1fr 16px; }
   .team-name { font-size: 0.82rem; }
   .team-shield { width: 21px; height: 23px; }
   .kickoff-cell { min-width: 46px; }
+  .slip-presets-grid { grid-template-columns: 1fr; }
 }
 """
 
 _HTML_JS = """\
 (function() {
-  var state = { date: null, league: 'ALL', mode: 'all' };
+  var state = { date: null, league: 'ALL', mode: 'all', slipMode: '1x2', includeBtts: false, slipOpen: false };
+  var matchData = {};
+  var mySlip = {}; // { matchId: pickKey } — enforces max 1 leg per match
+  var lastAutoPresets = {};
+
+  function loadMatchData() {
+    var el = document.getElementById('match-picks-data');
+    if (!el) return;
+    try {
+      matchData = JSON.parse(el.textContent || '{}');
+    } catch (e) {
+      matchData = {};
+    }
+  }
+
+  function escHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function fmtFairOdds(prob) {
+    if (!prob || prob <= 0) return '&mdash;';
+    return (1 / prob).toFixed(2) + 'x';
+  }
+
+  function mktChipClass(mkt) {
+    if (mkt === 'O/U') return 'mkt-ou';
+    if (mkt === 'BTTS') return 'mkt-btts';
+    if (mkt === 'AH') return 'mkt-ah';
+    return 'mkt-1x2';
+  }
 
   function closeAllDrawers(exceptEl) {
     document.querySelectorAll('.match-row-wrap.open').forEach(function(el) {
@@ -1649,6 +2022,249 @@ _HTML_JS = """\
     container.innerHTML = html;
   }
 
+  function getEligibleAutoPicks() {
+    var list = [];
+    Object.keys(matchData).forEach(function(id) {
+      var m = matchData[id];
+      if (!m) return;
+      if (state.date && m.date !== state.date) return;
+      if (state.league !== 'ALL' && m.league !== state.league) return;
+      var key = null;
+      if (state.slipMode === '1x2') {
+        key = m.best_1x2_key;
+      } else {
+        key = state.includeBtts ? m.best_all_key : m.best_all_no_btts_key;
+      }
+      if (!key || !m.picks || !m.picks[key]) return;
+      var p = m.picks[key];
+      if (!p.prob || p.prob <= 0) return;
+      list.push({ matchId: id, pickKey: key, match: m, pick: p });
+    });
+    list.sort(function(a, b) { return b.pick.prob - a.pick.prob; });
+    return list;
+  }
+
+  function renderAutoSlips() {
+    var grid = document.getElementById('slip-presets-grid');
+    if (!grid) return;
+
+    document.querySelectorAll('.slip-mode-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.dataset.slipMode === state.slipMode);
+    });
+    var bttsToggle = document.getElementById('slip-btts-toggle');
+    if (bttsToggle) bttsToggle.classList.toggle('visible', state.slipMode === 'all_markets');
+
+    var subEl = document.getElementById('slip-gen-sub');
+    var picks = getEligibleAutoPicks();
+    if (subEl) {
+      var scope = state.league === 'ALL' ? 'All Leagues' : state.league;
+      subEl.textContent = (state.date ? fmtShortDate(state.date) : '') + ' · ' + scope + ' · ' + picks.length + ' match(es)';
+    }
+
+    var accCount = picks.length >= 4 ? 4 : 3;
+    var presets = [
+      {
+        key: 'single',
+        badge: 'Highest Win Rate',
+        badgeCls: '',
+        title: 'Recommended Single',
+        need: 1,
+        legs: picks.slice(0, 1),
+        warn: state.slipMode === 'all_markets'
+          ? 'Secondary markets run ~7pp overconfident on average vs 8-season backtests.'
+          : 'Single picks avoid compounding bookmaker vig across multiple legs.'
+      },
+      {
+        key: 'double',
+        badge: 'Balanced Combo',
+        badgeCls: 'warn',
+        title: '2-Leg Double',
+        need: 2,
+        legs: picks.slice(0, 2),
+        warn: 'Combined hit rate multiplies across legs (p1 × p2); bookmaker margin also compounds.'
+      },
+      {
+        key: 'acca',
+        badge: 'High Variance / For Fun',
+        badgeCls: 'fun',
+        title: accCount + '-Leg Accumulator',
+        need: 3,
+        legs: picks.slice(0, accCount),
+        warn: 'Bookmaker vig compounds across every leg — 8-season backtests show parlays lose money long-term.'
+      }
+    ];
+
+    lastAutoPresets = {};
+    var html = '';
+    presets.forEach(function(pr) {
+      html += '<div class="slip-preset">';
+      html += '<div class="slip-preset-top">';
+      html += '<span class="slip-preset-badge ' + pr.badgeCls + '">' + escHtml(pr.badge) + '</span>';
+      html += '<span class="slip-preset-name">' + escHtml(pr.title) + '</span>';
+      html += '</div>';
+
+      if (pr.legs.length < pr.need) {
+        html += '<div class="slip-preset-empty">Not enough matches in the current date/league filter (need at least ' + pr.need + ', found ' + picks.length + ').</div>';
+      } else {
+        lastAutoPresets[pr.key] = pr.legs.map(function(x) { return { matchId: x.matchId, pickKey: x.pickKey }; });
+        var joint = 1.0;
+        var sumP = 0.0;
+        html += '<ul class="slip-preset-legs">';
+        pr.legs.forEach(function(leg) {
+          joint *= leg.pick.prob;
+          sumP += leg.pick.prob;
+          html += '<li class="slip-preset-leg">' +
+            '<div><span class="mkt-chip ' + mktChipClass(leg.pick.market) + '">' + escHtml(leg.pick.market) + '</span> ' +
+            '<span>' + escHtml(leg.pick.selection) + '</span>' +
+            '<span class="slip-preset-leg-meta">' + escHtml(leg.match.home + ' vs ' + leg.match.away) + '</span></div>' +
+            '<strong class="tnum">' + (leg.pick.prob * 100).toFixed(1) + '%</strong>' +
+            '</li>';
+        });
+        html += '</ul>';
+        var avgP = (sumP / pr.legs.length) * 100;
+        var jointPct = (joint * 100).toFixed(1);
+        html += '<div class="slip-preset-metrics tnum">';
+        if (pr.legs.length > 1) {
+          html += '<div>' + pr.legs.length + ' legs @ ~' + avgP.toFixed(1) + '% avg = <strong>' + jointPct + '% combined hit rate</strong></div>';
+        } else {
+          html += '<div>Model win prob: <strong>' + jointPct + '%</strong></div>';
+        }
+        html += '<div>Fair decimal odds: <strong>' + fmtFairOdds(joint) + '</strong></div>';
+        html += '</div>';
+        html += '<div class="slip-preset-warn">' + escHtml(pr.warn) + '</div>';
+        html += '<button type="button" class="slip-load-btn" onclick="loadAutoSlip(\\'' + pr.key + '\\')">Load into My Slip</button>';
+      }
+      html += '</div>';
+    });
+
+    grid.innerHTML = html;
+  }
+
+  function syncSlipButtons() {
+    document.querySelectorAll('.slip-add-btn').forEach(function(btn) {
+      var mid = btn.dataset.slipMatch;
+      var pkey = btn.dataset.slipKey;
+      var active = Boolean(mySlip[mid] && mySlip[mid] === pkey);
+      btn.classList.toggle('in-slip', active);
+    });
+  }
+
+  function renderMySlip() {
+    var panel = document.getElementById('my-slip-panel');
+    var countEl = document.getElementById('my-slip-count');
+    var summaryEl = document.getElementById('my-slip-summary');
+    var legsEl = document.getElementById('my-slip-legs');
+    var caveatEl = document.getElementById('my-slip-caveat');
+    if (!panel || !countEl || !summaryEl || !legsEl) return;
+
+    var ids = Object.keys(mySlip);
+    var count = ids.length;
+    countEl.textContent = count + (count === 1 ? ' leg' : ' legs');
+    countEl.classList.toggle('empty', count === 0);
+    panel.classList.toggle('open', state.slipOpen);
+
+    if (count === 0) {
+      summaryEl.innerHTML = '<span>Tap <strong>+ Slip</strong> inside any match or load an Auto-Slip</span>';
+      legsEl.innerHTML = '<li class="slip-preset-empty">Your slip is empty. Expand any match row and tap a pick (+ Slip), or click "Load into My Slip" above.</li>';
+      if (caveatEl) caveatEl.textContent = 'Max 1 leg per match. Probabilities are independent statistical estimates, not betting advice.';
+      syncSlipButtons();
+      return;
+    }
+
+    var joint = 1.0;
+    var hasOverconf = false;
+    var hasUnval = false;
+    var hasNoOdds = false;
+    var html = '';
+
+    ids.forEach(function(mid) {
+      var m = matchData[mid];
+      var pkey = mySlip[mid];
+      if (!m || !m.picks || !m.picks[pkey]) return;
+      var p = m.picks[pkey];
+      joint *= p.prob;
+      if (p.cal_tag === '~7pp Overconfident') hasOverconf = true;
+      if (p.unvalidated) hasUnval = true;
+      if (!m.has_odds) hasNoOdds = true;
+
+      var bookTxt = p.book_odds ? (' · Book ~' + p.book_odds.toFixed(2) + 'x') : '';
+      html += '<li class="my-slip-leg">' +
+        '<div class="my-slip-leg-info">' +
+        '<div class="my-slip-leg-top">' +
+        '<span class="mkt-chip ' + mktChipClass(p.market) + '">' + escHtml(p.market) + '</span>' +
+        '<strong>' + escHtml(p.selection) + '</strong>' +
+        '<span class="cal-tag ' + escHtml(p.cal_cls) + '">' + escHtml(p.cal_tag) + '</span>' +
+        '</div>' +
+        '<div class="my-slip-leg-match tnum">' + escHtml(m.home + ' vs ' + m.away) + ' · ' + escHtml(m.league) + ' · ' + escHtml(m.date) + bookTxt + '</div>' +
+        '</div>' +
+        '<div class="my-slip-leg-right tnum">' +
+        '<strong>' + (p.prob * 100).toFixed(1) + '%</strong>' +
+        '<button type="button" class="my-slip-remove" aria-label="Remove leg" onclick="removeSlipLeg(\\'' + mid + '\\')">&times;</button>' +
+        '</div>' +
+        '</li>';
+    });
+
+    legsEl.innerHTML = html;
+    summaryEl.innerHTML =
+      '<span>Win prob: <strong>' + (joint * 100).toFixed(1) + '%</strong></span>' +
+      '<span>Fair odds: <strong>' + fmtFairOdds(joint) + '</strong></span>';
+
+    if (caveatEl) {
+      var notes = [];
+      if (count >= 2) notes.push('Multi-leg combos compound bookmaker vig and lose long-term in 8-season backtests.');
+      if (hasOverconf) notes.push('Contains secondary markets (~7pp overconfident).');
+      if (hasUnval) notes.push('Contains unvalidated BTTS.');
+      if (hasNoOdds) notes.push('Some legs have no bookmaker odds (2-source model only).');
+      if (!notes.length) notes.push('All legs are calibrated 1X2 picks (still trails Pinnacle CLV by -2.4% to -3.5% in backtests).');
+      caveatEl.textContent = notes.join(' ');
+    }
+    syncSlipButtons();
+  }
+
+  window.setSlipMode = function(modeKey) {
+    state.slipMode = modeKey;
+    renderAutoSlips();
+  };
+
+  window.toggleSlipBtts = function(checked) {
+    state.includeBtts = Boolean(checked);
+    renderAutoSlips();
+  };
+
+  window.loadAutoSlip = function(presetKey) {
+    var legs = lastAutoPresets[presetKey];
+    if (!legs || !legs.length) return;
+    mySlip = {};
+    legs.forEach(function(item) { mySlip[item.matchId] = item.pickKey; });
+    state.slipOpen = true;
+    renderMySlip();
+  };
+
+  window.toggleSlipLeg = function(matchId, pickKey, ev) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    if (mySlip[matchId] === pickKey) {
+      delete mySlip[matchId];
+    } else {
+      mySlip[matchId] = pickKey;
+    }
+    renderMySlip();
+  };
+
+  window.removeSlipLeg = function(matchId) {
+    delete mySlip[matchId];
+    renderMySlip();
+  };
+
+  window.clearSlip = function() {
+    mySlip = {};
+    renderMySlip();
+  };
+
+  window.toggleSlipDrawer = function() {
+    state.slipOpen = !state.slipOpen;
+    renderMySlip();
+  };
+
   function applyFilters() {
     document.querySelectorAll('.date-tab').forEach(function(t) {
       t.classList.toggle('active', t.dataset.date === state.date);
@@ -1683,6 +2299,8 @@ _HTML_JS = """\
         item.style.display = (matchDate && matchLeague) ? '' : 'none';
       });
     });
+
+    renderAutoSlips();
   }
 
   window.switchDate = function(dateKey) {
@@ -1751,12 +2369,16 @@ _HTML_JS = """\
   }
 
   document.addEventListener('DOMContentLoaded', function() {
+    loadMatchData();
     var first = document.querySelector('.date-tab');
     if (first) {
       state.date = first.dataset.date;
       rebuildLeaguePills();
       applyFilters();
+    } else {
+      renderAutoSlips();
     }
+    renderMySlip();
     hydrateArchiveNav();
   });
 })();
@@ -1780,6 +2402,132 @@ def _consensus_vec(m):
     if not valid:
         return np.array([np.nan, np.nan, np.nan])
     return np.mean(valid, axis=0)
+
+
+def _build_match_slip_payload(predictions):
+    """Build JSON-serializable per-match pick metadata keyed by match _uid for client-side Slip Builder."""
+    payload = {}
+    for m in predictions:
+        uid = m["_uid"]
+        no_mkt = bool(m["consensus"].get("no_market", False))
+        con_vec = _consensus_vec(m)
+        mkt_vec = m["probs"]["Market"]
+        has_mkt = (not no_mkt) and (not np.any(np.isnan(mkt_vec)))
+        ht = str(m["home_team"])
+        at = str(m["away_team"])
+        cal_1x2_tag = "Well-Calibrated 1X2" if has_mkt else "No Market Odds"
+        cal_1x2_cls = "cal-good" if has_mkt else "cal-warn"
+
+        picks = {}
+        if not np.any(np.isnan(con_vec)):
+            for idx, (code, sel) in enumerate([
+                ("H", f"{ht} to win"),
+                ("D", "Draw"),
+                ("A", f"{at} to win"),
+            ]):
+                p_val = float(con_vec[idx])
+                b_odds = round(1.0 / float(mkt_vec[idx]), 2) if (has_mkt and mkt_vec[idx] > 0) else None
+                picks[f"1x2_{code}"] = {
+                    "market": "1X2",
+                    "code": code,
+                    "selection": sel,
+                    "prob": round(p_val, 4),
+                    "book_odds": b_odds,
+                    "cal_tag": cal_1x2_tag,
+                    "cal_cls": cal_1x2_cls,
+                    "unvalidated": False,
+                }
+
+        if "over_under" in m:
+            ou = m["over_under"]
+            ou_mkt = ou.get("market") or {}
+            picks["ou_over"] = {
+                "market": "O/U",
+                "selection": "Over 2.5 goals",
+                "prob": round(float(ou["model_over"]), 4),
+                "book_odds": round(1.0 / float(ou_mkt["over"]), 2) if ou_mkt.get("over") else None,
+                "cal_tag": "~7pp Overconfident",
+                "cal_cls": "cal-warn",
+                "unvalidated": False,
+            }
+            picks["ou_under"] = {
+                "market": "O/U",
+                "selection": "Under 2.5 goals",
+                "prob": round(float(ou["model_under"]), 4),
+                "book_odds": round(1.0 / float(ou_mkt["under"]), 2) if ou_mkt.get("under") else None,
+                "cal_tag": "~7pp Overconfident",
+                "cal_cls": "cal-warn",
+                "unvalidated": False,
+            }
+
+        if "asian_handicap" in m:
+            ah = m["asian_handicap"]
+            line = ah["line"]
+            line_str = f"{line:+.2g}" if line != 0 else "0"
+            ah_mkt = ah.get("market") or {}
+            picks["ah_home"] = {
+                "market": "AH",
+                "selection": f"{ht} covers AH {line_str}",
+                "prob": round(float(ah["home_cover"]), 4),
+                "book_odds": round(1.0 / float(ah_mkt["home_cover"]), 2) if ah_mkt.get("home_cover") else None,
+                "cal_tag": "~7pp Overconfident",
+                "cal_cls": "cal-warn",
+                "unvalidated": False,
+            }
+            picks["ah_away"] = {
+                "market": "AH",
+                "selection": f"{at} covers AH {line_str}",
+                "prob": round(float(ah["home_lose"]), 4),
+                "book_odds": round(1.0 / float(ah_mkt["away_cover"]), 2) if ah_mkt.get("away_cover") else None,
+                "cal_tag": "~7pp Overconfident",
+                "cal_cls": "cal-warn",
+                "unvalidated": False,
+            }
+
+        if "btts" in m:
+            b = m["btts"]
+            picks["btts_yes"] = {
+                "market": "BTTS",
+                "selection": "Both teams to score",
+                "prob": round(float(b["yes"]), 4),
+                "book_odds": None,
+                "cal_tag": "Unvalidated BTTS",
+                "cal_cls": "cal-unval",
+                "unvalidated": True,
+            }
+            picks["btts_no"] = {
+                "market": "BTTS",
+                "selection": "One or both teams kept clean",
+                "prob": round(float(b["no"]), 4),
+                "book_odds": None,
+                "cal_tag": "Unvalidated BTTS",
+                "cal_cls": "cal-unval",
+                "unvalidated": True,
+            }
+
+        best_1x2_key = f"1x2_{m['consensus']['pick']}"
+        if best_1x2_key not in picks:
+            best_1x2_key = next((k for k in picks if k.startswith("1x2_")), None)
+
+        all_keys = list(picks.keys())
+        non_btts_keys = [k for k in all_keys if not picks[k]["unvalidated"]]
+        best_all_key = max(all_keys, key=lambda k: picks[k]["prob"]) if all_keys else None
+        best_all_no_btts_key = max(non_btts_keys, key=lambda k: picks[k]["prob"]) if non_btts_keys else best_all_key
+
+        payload[uid] = {
+            "id": uid,
+            "date": m["date"].strftime("%Y-%m-%d"),
+            "kickoff": m["date"].strftime("%H:%M"),
+            "league": str(m["league"]),
+            "home": ht,
+            "away": at,
+            "has_odds": has_mkt,
+            "picks": picks,
+            "best_1x2_key": best_1x2_key,
+            "best_all_key": best_all_key,
+            "best_all_no_btts_key": best_all_no_btts_key,
+        }
+    return payload
 
 
 def _render_match_detail(m, body):
@@ -1847,6 +2595,20 @@ def _render_match_detail(m, body):
             f'{_fmt_edge_pp(edge[0])}{_fmt_edge_pp(edge[1])}{_fmt_edge_pp(edge[2])}</tr>'
         )
     body.append('</tbody></table>')
+    uid_esc = html_mod.escape(m.get("_uid", ""))
+    if not np.any(np.isnan(con_vec)):
+        ht_esc = html_mod.escape(m["home_team"])
+        at_esc = html_mod.escape(m["away_team"])
+        body.append(
+            f'<div class="slip-pick-row tnum">'
+            f'<button type="button" class="slip-add-btn" data-slip-match="{uid_esc}" data-slip-key="1x2_H" '
+            f'onclick="toggleSlipLeg(\'{uid_esc}\',\'1x2_H\',event)">+ Slip {ht_esc} ({con_vec[0]*100:.0f}%)</button>'
+            f'<button type="button" class="slip-add-btn" data-slip-match="{uid_esc}" data-slip-key="1x2_D" '
+            f'onclick="toggleSlipLeg(\'{uid_esc}\',\'1x2_D\',event)">+ Slip Draw ({con_vec[1]*100:.0f}%)</button>'
+            f'<button type="button" class="slip-add-btn" data-slip-match="{uid_esc}" data-slip-key="1x2_A" '
+            f'onclick="toggleSlipLeg(\'{uid_esc}\',\'1x2_A\',event)">+ Slip {at_esc} ({con_vec[2]*100:.0f}%)</button>'
+            f'</div>'
+        )
     body.append('</div>')  # Block 1
 
     # ── Block 2: Derived Markets (Dixon-Coles) ──
@@ -1872,6 +2634,12 @@ def _render_match_detail(m, body):
                 f'<div class="pseg seg-under" style="width:{w_u:.1f}%">U {p_u*100:.0f}%</div>'
                 f'</div>'
                 f'<div class="derived-sub tnum">{mkt_txt}</div>'
+                f'<div class="derived-slip-row tnum">'
+                f'<button type="button" class="slip-add-btn" data-slip-match="{uid_esc}" data-slip-key="ou_over" '
+                f'onclick="toggleSlipLeg(\'{uid_esc}\',\'ou_over\',event)">+ Slip Over 2.5</button>'
+                f'<button type="button" class="slip-add-btn" data-slip-match="{uid_esc}" data-slip-key="ou_under" '
+                f'onclick="toggleSlipLeg(\'{uid_esc}\',\'ou_under\',event)">+ Slip Under 2.5</button>'
+                f'</div>'
                 f'</div>'
             )
 
@@ -1887,6 +2655,12 @@ def _render_match_detail(m, body):
                 f'<div class="pseg seg-no" style="width:{w_n:.1f}%">No {b["no"]*100:.0f}%</div>'
                 f'</div>'
                 f'<div class="derived-sub tnum">Yes {b["yes"]*100:.1f}% / No {b["no"]*100:.1f}%</div>'
+                f'<div class="derived-slip-row tnum">'
+                f'<button type="button" class="slip-add-btn" data-slip-match="{uid_esc}" data-slip-key="btts_yes" '
+                f'onclick="toggleSlipLeg(\'{uid_esc}\',\'btts_yes\',event)">+ Slip BTTS Yes</button>'
+                f'<button type="button" class="slip-add-btn" data-slip-match="{uid_esc}" data-slip-key="btts_no" '
+                f'onclick="toggleSlipLeg(\'{uid_esc}\',\'btts_no\',event)">+ Slip BTTS No</button>'
+                f'</div>'
                 f'</div>'
             )
 
@@ -1910,6 +2684,12 @@ def _render_match_detail(m, body):
                 f'<div class="derived-hdr"><span class="derived-name">Asian Handicap ({html_mod.escape(line_str)})</span></div>'
                 f'<div class="two-bar tnum">{segs}</div>'
                 f'<div class="derived-sub tnum">{mkt_txt}</div>'
+                f'<div class="derived-slip-row tnum">'
+                f'<button type="button" class="slip-add-btn" data-slip-match="{uid_esc}" data-slip-key="ah_home" '
+                f'onclick="toggleSlipLeg(\'{uid_esc}\',\'ah_home\',event)">+ Slip Home AH</button>'
+                f'<button type="button" class="slip-add-btn" data-slip-match="{uid_esc}" data-slip-key="ah_away" '
+                f'onclick="toggleSlipLeg(\'{uid_esc}\',\'ah_away\',event)">+ Slip Away AH</button>'
+                f'</div>'
                 f'</div>'
             )
 
@@ -2165,6 +2945,24 @@ def render_html(predictions, demo_mode, as_of_date, archive_nav=None, output_pat
         )
     body.append('</ul></section>')
 
+    # ── Second-Opinion Slip Generator (Dynamic Auto-Slips per Date & League) ──
+    body.append(
+        '<section class="slip-gen-card" id="slip-gen-card" aria-label="Second-Opinion Slip Generator">'
+        '<div class="slip-gen-hdr">'
+        '<div class="slip-gen-title">Second-Opinion Slip Generator</div>'
+        '<span class="slip-gen-sub tnum" id="slip-gen-sub"></span>'
+        '</div>'
+        '<div class="slip-gen-controls">'
+        '<button type="button" class="slip-mode-btn active" data-slip-mode="1x2" onclick="setSlipMode(\'1x2\')">Calibrated 1X2 Only (Recommended)</button>'
+        '<button type="button" class="slip-mode-btn warn-mode" data-slip-mode="all_markets" onclick="setSlipMode(\'all_markets\')">All Markets (~7pp overconfident)</button>'
+        '<label class="slip-btts-toggle" id="slip-btts-toggle">'
+        '<input type="checkbox" onchange="toggleSlipBtts(this.checked)"> Include unvalidated BTTS'
+        '</label>'
+        '</div>'
+        '<div class="slip-presets-grid" id="slip-presets-grid"></div>'
+        '</section>'
+    )
+
     # ── Fixture Groups by Date → League ──
     for ds in sorted_dates:
         day_matches = sorted(by_date[ds], key=lambda x: (x["league"], x["date"]))
@@ -2254,6 +3052,35 @@ def render_html(predictions, demo_mode, as_of_date, archive_nav=None, output_pat
 
     body.append('</main>')
 
+    # ── Sticky Bottom My Slip Bar & Drawer ──
+    body.append(
+        '<div class="my-slip-shell" id="my-slip-shell">'
+        '<div class="my-slip-inner">'
+        '<section class="my-slip-panel" id="my-slip-panel" aria-label="My Slip">'
+        '<div class="my-slip-bar" role="button" tabindex="0" onclick="toggleSlipDrawer()" '
+        'onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleSlipDrawer();}">'
+        '<div class="my-slip-bar-left">'
+        '<span class="my-slip-title">My Slip</span>'
+        '<span class="my-slip-count empty tnum" id="my-slip-count">0 legs</span>'
+        '<div class="my-slip-summary tnum" id="my-slip-summary"></div>'
+        '</div>'
+        '<svg class="my-slip-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
+        '<path d="M5.5 12.5L10 8L14.5 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        '</div>'
+        '<div class="my-slip-drawer" id="my-slip-drawer">'
+        '<ul class="my-slip-legs" id="my-slip-legs"></ul>'
+        '<div class="my-slip-footer">'
+        '<span class="my-slip-caveat" id="my-slip-caveat"></span>'
+        '<button type="button" class="my-slip-clear" onclick="clearSlip()">Clear All</button>'
+        '</div>'
+        '</div>'
+        '</section>'
+        '</div>'
+        '</div>'
+    )
+
+    slip_json = json.dumps(_build_match_slip_payload(predictions), separators=(",", ":")).replace("</", "<\\/")
+
     html_content = (
         "<!DOCTYPE html>\n<html lang='en'>\n<head>\n"
         "<meta charset='utf-8'>\n"
@@ -2262,6 +3089,7 @@ def render_html(predictions, demo_mode, as_of_date, archive_nav=None, output_pat
         f"<style>{_HTML_CSS}</style>\n"
         "</head>\n<body>\n"
         + "\n".join(body)
+        + f"\n<script type='application/json' id='match-picks-data'>{slip_json}</script>"
         + f"\n<script>{_HTML_JS}</script>\n"
         "</body>\n</html>\n"
     )

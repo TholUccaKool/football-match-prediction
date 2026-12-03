@@ -1,14 +1,21 @@
 """Unit tests for 7-day TheSportsDB gap-fill, fixture deduplication, and team mappings."""
 
+import json
+import re
+import subprocess
+import tempfile
 import unittest
 from datetime import date
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from src.predict.backfill_archive import parse_archive_html
 from src.predict.predict_fixtures import (
     compute_tsdb_missing_league_dates,
     merge_fixtures_prefer_fd,
+    render_html,
 )
 from src.predict.team_mapping import _TSDB_TO_FD, _map_tsdb_team
 
@@ -123,6 +130,93 @@ class TestFixtureGapFillAndMapping(unittest.TestCase):
         epl_row = merged[merged["league"] == "EPL"].iloc[0]
         self.assertTrue(epl_row["_from_tsdb"])
         self.assertEqual(epl_row["home_team"], "Arsenal")
+
+    def test_render_html_slip_generator_my_slip_and_js_valid(self):
+        preds = []
+        for idx, (ht, at, p_h, p_d, p_a, p_o, p_b) in enumerate([
+            ("Arsenal", "Chelsea", 0.62, 0.22, 0.16, 0.68, 0.61),
+            ("Liverpool", "Everton", 0.70, 0.18, 0.12, 0.71, 0.55),
+            ("Man City", "Leeds", 0.74, 0.16, 0.10, 0.75, 0.52),
+            ("Alaves", "Espanol", 0.48, 0.28, 0.24, 0.41, 0.45),
+        ]):
+            vec = np.array([p_h, p_d, p_a])
+            preds.append({
+                "home_team": ht,
+                "away_team": at,
+                "date": pd.Timestamp("2026-12-05 15:00:00"),
+                "league": "EPL" if idx < 3 else "La Liga",
+                "probs": {"Market": vec, "Elo": vec, "Dixon-Coles": vec, "XGBoost": vec},
+                "consensus": {
+                    "pick": "H",
+                    "avg_pct": p_h,
+                    "unanimous": True,
+                    "n_sources": 4,
+                    "no_market": False,
+                },
+                "over_under": {
+                    "model_over": p_o,
+                    "model_under": 1.0 - p_o,
+                    "market": {"over": p_o, "under": 1.0 - p_o},
+                },
+                "btts": {"yes": p_b, "no": 1.0 - p_b},
+                "correct_score": [("2-1", 0.11), ("2-0", 0.10)],
+                "asian_handicap": {
+                    "line": -0.5,
+                    "home_cover": p_h,
+                    "push": 0.0,
+                    "home_lose": 1.0 - p_h,
+                    "market": {"home_cover": p_h, "away_cover": 1.0 - p_h},
+                },
+            })
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out_path = Path(tmp) / "predictions-2026-12-05.html"
+            render_html(preds, demo_mode=False, as_of_date="2026-12-05", output_path=out_path)
+            html_txt = out_path.read_text(encoding="utf-8")
+
+            # Slip Generator & Auto-Slip presets
+            self.assertIn('id="slip-gen-card"', html_txt)
+            self.assertIn("Second-Opinion Slip Generator", html_txt)
+            self.assertIn("Calibrated 1X2 Only (Recommended)", html_txt)
+            self.assertIn("All Markets (~7pp overconfident)", html_txt)
+            self.assertIn("Include unvalidated BTTS", html_txt)
+            self.assertIn("Recommended Single", html_txt)
+            self.assertIn("2-Leg Double", html_txt)
+            self.assertIn("Load into My Slip", html_txt)
+
+            # My Slip drawer + tap buttons + caveats + 18+ footer + backfill marker
+            self.assertIn('id="my-slip-shell"', html_txt)
+            self.assertIn('id="my-slip-drawer"', html_txt)
+            self.assertIn("toggleSlipLeg(", html_txt)
+            self.assertIn("Calibration &amp; Market Reality", html_txt)
+            self.assertIn("Informational &amp; Statistical Research Only", html_txt)
+            self.assertIn("<!-- FORWARD_TEST_START -->", html_txt)
+
+            # Embedded JSON payload valid & complete
+            m_json = re.search(
+                r"<script type='application/json' id='match-picks-data'>(.*?)</script>",
+                html_txt,
+                flags=re.DOTALL,
+            )
+            self.assertIsNotNone(m_json)
+            data = json.loads(m_json.group(1))
+            self.assertEqual(len(data), 4)
+            self.assertEqual(data["match-0"]["best_1x2_key"], "1x2_H")
+            self.assertTrue(data["match-0"]["picks"]["btts_yes"]["unvalidated"])
+
+            # Validate JS syntax with node --check
+            js_blocks = re.findall(r"<script>(.*?)</script>", html_txt, flags=re.DOTALL)
+            self.assertTrue(js_blocks)
+            js_file = Path(tmp) / "check.js"
+            js_file.write_text("\n".join(js_blocks), encoding="utf-8")
+            proc = subprocess.run(["node", "--check", str(js_file)], capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, f"node --check failed: {proc.stderr}")
+
+            # Backfill archive parser compatibility
+            parsed = parse_archive_html(out_path)
+            self.assertEqual(len(parsed["matches"]), 4)
+            self.assertEqual(parsed["matches"][0]["home_team"], "Arsenal")
+            self.assertEqual(parsed["matches"][3]["home_team"], "Alaves")
 
 
 if __name__ == "__main__":
