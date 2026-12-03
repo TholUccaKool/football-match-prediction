@@ -23,7 +23,11 @@ import numpy as np
 import pandas as pd
 import requests
 
-from src.data._soccerdata_patch import _BROWSER_UA
+_BROWSER_UA = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/120.0.0.0 Safari/537.36"
+)
 from src.features.elo import EloRatingSystem
 from src.features.engineer import _rolling_team_stats
 from src.models.elo_baseline import fit_elo_calibrator
@@ -54,82 +58,7 @@ SOURCE_LABELS = ["Market", "Elo", "Dixon-Coles", "XGBoost"]
 OUTCOME_MAP = {0: "H", 1: "D", 2: "A"}
 OUTCOME_WORDS = {"H": "Home win", "D": "Draw", "A": "Away win"}
 
-# ── TheSportsDB fallback ────────────────────────────────────────────────
-TSDB_LEAGUE_IDS = {
-    "EPL": 4328, "La Liga": 4335, "Serie A": 4332,
-    "Bundesliga": 4331, "Ligue 1": 4334,
-    "Championship": 4329, "Segunda Division": 4400,
-    "Eredivisie": 4337, "Primeira Liga": 4344,
-}
-# TheSportsDB team name → football-data.co.uk canonical name (matches.parquet)
-_TSDB_TO_FD = {
-    # La Liga
-    "Deportivo Alavés": "Alaves", "Athletic Bilbao": "Ath Bilbao",
-    "Atlético Madrid": "Ath Madrid", "Celta Vigo": "Celta",
-    "Real Betis": "Betis", "Rayo Vallecano": "Vallecano",
-    "Real Sociedad": "Sociedad", "Deportivo de A Coruña": "La Coruna",
-    "Racing de Santander": "Santander", "Málaga": "Malaga",
-    # EPL
-    "Manchester City": "Man City", "Manchester United": "Man United",
-    "Newcastle United": "Newcastle", "Nottingham Forest": "Nott'm Forest",
-    "Leeds United": "Leeds", "Leicester City": "Leicester",
-    "Wolverhampton Wanderers": "Wolves", "West Bromwich Albion": "West Brom",
-    "West Ham United": "West Ham", "Brighton and Hove Albion": "Brighton",
-    "Ipswich Town": "Ipswich", "Coventry City": "Coventry",
-    "Sheffield United": "Sheffield United", "Hull City": "Hull",
-    "Sunderland AFC": "Sunderland", "AFC Bournemouth": "Bournemouth",
-    # Serie A
-    "Inter Milan": "Inter", "AC Milan": "Milan",
-    "Hellas Verona": "Verona",
-    # Bundesliga
-    "Borussia Dortmund": "Dortmund", "Eintracht Frankfurt": "Ein Frankfurt",
-    "Borussia Mönchengladbach": "M'gladbach", "Bayer Leverkusen": "Leverkusen",
-    "FC Cologne": "FC Koln", "SC Freiburg": "Freiburg",
-    "TSG Hoffenheim": "Hoffenheim", "VfL Wolfsburg": "Wolfsburg",
-    "Werder Bremen": "Werder Bremen", "FC Augsburg": "Augsburg",
-    "Hertha Berlin": "Hertha", "Schalke 04": "Schalke 04",
-    "SC Paderborn 07": "Paderborn", "Holstein Kiel": "Holstein Kiel",
-    "FC St. Pauli": "St Pauli", "Mainz 05": "Mainz",
-    "VfB Stuttgart": "Stuttgart", "Hamburger SV": "Hamburg",
-    # Ligue 1
-    "Paris Saint-Germain": "Paris SG", "AS Monaco": "Monaco",
-    "Saint-Étienne": "St Etienne", "Stade Rennais": "Rennes",
-    "Stade Brestois 29": "Brest", "Montpellier HSC": "Montpellier",
-    "RC Lens": "Lens", "OGC Nice": "Nice",
-    "Olympique Lyonnais": "Lyon", "Olympique de Marseille": "Marseille",
-    "FC Nantes": "Nantes", "Stade de Reims": "Reims",
-    "Clermont Foot": "Clermont", "Angers SCO": "Angers",
-    # Eredivisie
-    "NEC Nijmegen": "Nijmegen", "ADO Den Haag": "Den Haag",
-    "Fortuna Sittard": "For Sittard", "RKC Waalwijk": "Waalwijk",
-    "FC Twente": "Twente", "FC Utrecht": "Utrecht",
-    "FC Groningen": "Groningen", "SC Heerenveen": "Heerenveen",
-    "PEC Zwolle": "Zwolle", "SC Cambuur": "Cambuur",
-    # Primeira Liga
-    "Sporting CP": "Sp Lisbon", "Sporting Braga": "Sp Braga",
-    "Vitória de Guimarães": "Guimaraes", "Marítimo": "Maritimo",
-    "Estoril Praia": "Estoril", "Estrela Amadora": "Estrela",
-    "Académico de Viseu": "Vizela", "Paços de Ferreira": "Pacos Ferreira",
-    # La Liga (accent variant)
-    "Espanyol": "Espanol",
-    # Championship
-    "Blackburn Rovers": "Blackburn", "Bolton Wanderers": "Bolton",
-    "Preston North End": "Preston", "Norwich City": "Norwich",
-    "Lincoln City": "Lincoln", "Queens Park Rangers": "QPR",
-    "Swansea City": "Swansea", "Sheffield Wednesday": "Sheffield Weds",
-    "Stoke City": "Stoke", "Cardiff City": "Cardiff",
-    "Derby County": "Derby", "Huddersfield Town": "Huddersfield",
-    "Plymouth Argyle": "Plymouth", "Wigan Athletic": "Wigan",
-    "Peterborough United": "Peterboro", "Oxford United": "Oxford",
-    "Portsmouth FC": "Portsmouth", "Luton Town": "Luton",
-    # Segunda Division
-    "Sporting de Gijón": "Sp Gijon", "Real Zaragoza": "Zaragoza",
-    "CD Tenerife": "Tenerife", "Gimnàstic de Tarragona": "Gimnastic",
-    "Real Sociedad B": "Sociedad B", "Castellón": "Castellon",
-    "Real Oviedo": "Oviedo", "Cádiz": "Cadiz",
-    "Celta Fortuna": "Celta Fortuna",  # new team, no historical data
-    "Real Valladolid": "Valladolid", "FC Andorra": "Andorra",
-}
+# ── TheSportsDB fallback (league IDs & team mappings imported from src.predict.team_mapping) ──
 
 
 # ── Data loading ─────────────────────────────────────────────────────────
@@ -209,11 +138,6 @@ def fetch_fixtures() -> pd.DataFrame:
     return df[[c for c in keep if c in df.columns]].reset_index(drop=True)
 
 
-def _map_tsdb_team(name: str) -> str:
-    """Map a TheSportsDB team name to its football-data.co.uk canonical name."""
-    return _TSDB_TO_FD.get(name, name)
-
-
 TSDB_API_KEY = os.getenv("TSDB_API_KEY", "").strip() or "123"
 TSDB_REQUEST_DELAY = 4.2 if TSDB_API_KEY == "123" else 1.0  # seconds between requests
 TSDB_RETRY_WAITS = (15, 30, 60)   # backoff on HTTP 429 / 5xx, seconds
@@ -263,8 +187,91 @@ def _tsdb_get(url: str) -> dict | None:
     return None
 
 
-def fetch_tsdb_fixtures(leagues: list[str]) -> pd.DataFrame:
-    """Fetch upcoming fixtures from TheSportsDB for the given league names.
+def compute_tsdb_missing_league_dates(
+    fd_fixtures: pd.DataFrame,
+    leagues=None,
+    today=None,
+    window_days: int = 7,
+) -> dict:
+    """Return {league: [date, ...]} for dates in the 7-day window not covered by fixtures.csv.
+
+    - If a league has NO rows in fixtures.csv, all ``window_days`` dates are queried.
+    - If a league has near-term/midweek rows in fixtures.csv (up to ``max_fd_date``),
+      all later dates in the 7-day window strictly after ``max_fd_date`` are queried
+      so weekend slates are never hidden by an earlier midweek match.
+    """
+    target_leagues = sorted(leagues if leagues is not None else LEAGUE_NAMES)
+    ref_today = today or datetime.now().date()
+    window_dates = [ref_today + timedelta(days=offset) for offset in range(window_days)]
+
+    missing: dict = {}
+    has_fd = fd_fixtures is not None and not fd_fixtures.empty
+    for league in target_leagues:
+        if league not in TSDB_LEAGUE_IDS:
+            continue
+        if has_fd:
+            sub = fd_fixtures[fd_fixtures["league"] == league]
+        else:
+            sub = pd.DataFrame()
+
+        if sub.empty:
+            dates_to_query = list(window_dates)
+        else:
+            max_fd_date = pd.to_datetime(sub["date"]).dt.date.max()
+            dates_to_query = [d for d in window_dates if d > max_fd_date]
+
+        if dates_to_query:
+            missing[league] = dates_to_query
+    return missing
+
+
+def merge_fixtures_prefer_fd(
+    fd_fixtures: pd.DataFrame,
+    tsdb_fixtures: pd.DataFrame,
+) -> pd.DataFrame:
+    """Concatenate football-data.co.uk and TheSportsDB fixtures, deduplicating by
+    normalized ``(date, home_team, away_team)`` so ``fixtures.csv`` rows with
+    bookmaker odds always take priority over ``NO ODDS`` TSDB rows.
+    """
+    from src.predict.backfill_archive import normalize_team_key
+
+    frames = []
+    if fd_fixtures is not None and not fd_fixtures.empty:
+        f = fd_fixtures.copy()
+        if "_from_tsdb" not in f.columns:
+            f["_from_tsdb"] = False
+        frames.append(f)
+    if tsdb_fixtures is not None and not tsdb_fixtures.empty:
+        t = tsdb_fixtures.copy()
+        t["_from_tsdb"] = True
+        frames.append(t)
+
+    if not frames:
+        return pd.DataFrame()
+
+    combined = pd.concat(frames, ignore_index=True)
+    combined["_from_tsdb"] = combined["_from_tsdb"].fillna(False).astype(bool)
+    combined["_dedup_date"] = pd.to_datetime(combined["date"]).dt.date
+    combined["_dedup_home"] = combined["home_team"].map(normalize_team_key)
+    combined["_dedup_away"] = combined["away_team"].map(normalize_team_key)
+
+    # Sort False (fixtures.csv with odds) before True (TSDB no odds) so keep="first"
+    # always retains bookmaker-odds rows over NO ODDS TSDB duplicates.
+    combined = combined.sort_values(
+        by=["_from_tsdb", "date"], ascending=[True, True], kind="mergesort"
+    )
+    combined = combined.drop_duplicates(
+        subset=["_dedup_date", "_dedup_home", "_dedup_away"], keep="first"
+    )
+    combined = combined.drop(columns=["_dedup_date", "_dedup_home", "_dedup_away"])
+    return combined.sort_values("date").reset_index(drop=True)
+
+
+def fetch_tsdb_fixtures(
+    leagues: list[str] | None = None,
+    league_dates: dict | None = None,
+) -> pd.DataFrame:
+    """Fetch upcoming fixtures from TheSportsDB for the given leagues or (league -> dates) map.
 
     Uses the eventsday endpoint across the next 7 days (the free key caps
     eventsnextleague at a single event per league, so per-day queries are the
@@ -272,18 +279,27 @@ def fetch_tsdb_fixtures(leagues: list[str]) -> pd.DataFrame:
     backoff via _tsdb_get so the free-tier rate limit is never exceeded.
     Returns a DataFrame with the same columns as fetch_fixtures but odds set to NaN.
     """
-    if not leagues:
+    today = datetime.now().date()
+    if league_dates is None:
+        if not leagues:
+            return pd.DataFrame()
+        league_dates = {
+            lg: [today + timedelta(days=d) for d in range(7)]
+            for lg in leagues
+            if lg in TSDB_LEAGUE_IDS
+        }
+    if not league_dates:
         return pd.DataFrame()
 
-    today = datetime.now().date()
     rows = []
     n_failed = 0
-    for league in leagues:
+    total_queries = 0
+    for league, days in sorted(league_dates.items()):
         tsdb_id = TSDB_LEAGUE_IDS.get(league)
         if tsdb_id is None:
             continue
-        for day_offset in range(7):
-            day = today + timedelta(days=day_offset)
+        for day in days:
+            total_queries += 1
             url = (f"https://www.thesportsdb.com/api/v1/json/{TSDB_API_KEY}/"
                    f"eventsday.php?d={day.isoformat()}&l={tsdb_id}")
             data = _tsdb_get(url)
@@ -313,7 +329,7 @@ def fetch_tsdb_fixtures(leagues: list[str]) -> pd.DataFrame:
                 })
     if n_failed:
         logger.warning("  TheSportsDB: %d of %d day-queries failed after retries",
-                       n_failed, 7 * len([l for l in leagues if l in TSDB_LEAGUE_IDS]))
+                       n_failed, total_queries)
     if not rows:
         return pd.DataFrame()
     df = pd.DataFrame(rows)
@@ -2407,20 +2423,23 @@ def main():
         if "_from_tsdb" not in fixtures.columns and not fixtures.empty:
             fixtures["_from_tsdb"] = False
 
-        # Check which leagues are missing from football-data.co.uk
-        fd_leagues = set(fixtures["league"].unique()) if not fixtures.empty else set()
-        missing_leagues = sorted(set(LEAGUE_NAMES) - fd_leagues)
+        # Query TheSportsDB for leagues missing from football-data.co.uk AND for any later
+        # dates in the 7-day window not covered by near-term/midweek fixtures.csv rows.
+        tsdb_league_dates = compute_tsdb_missing_league_dates(fixtures, LEAGUE_NAMES)
 
-        if missing_leagues:
-            print(f"  football-data.co.uk missing: {', '.join(missing_leagues)}")
-            print(f"  Checking TheSportsDB backup for {len(missing_leagues)} league(s)...")
-            tsdb_fx = fetch_tsdb_fixtures(missing_leagues)
+        if tsdb_league_dates:
+            n_day_queries = sum(len(ds) for ds in tsdb_league_dates.values())
+            print(
+                f"  Checking TheSportsDB backup for {len(tsdb_league_dates)} league(s) "
+                f"({n_day_queries} uncovered day-queries): {', '.join(sorted(tsdb_league_dates))}"
+            )
+            tsdb_fx = fetch_tsdb_fixtures(league_dates=tsdb_league_dates)
             if not tsdb_fx.empty:
                 print(f"  TheSportsDB found {len(tsdb_fx)} fixture(s) across: "
                       f"{', '.join(sorted(tsdb_fx['league'].unique()))}")
-                fixtures = pd.concat([fixtures, tsdb_fx], ignore_index=True)
+                fixtures = merge_fixtures_prefer_fd(fixtures, tsdb_fx)
             else:
-                print("  TheSportsDB returned no upcoming fixtures either.")
+                print("  TheSportsDB returned no additional upcoming fixtures.")
 
         if fixtures.empty:
             run_status.record("no_live_fixtures",

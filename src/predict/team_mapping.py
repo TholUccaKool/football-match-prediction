@@ -10,11 +10,13 @@ TSDB_LEAGUE_IDS = {
 # TheSportsDB team name -> football-data.co.uk canonical name (matches.parquet)
 _TSDB_TO_FD = {
     # La Liga
-    "Deportivo Alavés": "Alaves", "Athletic Bilbao": "Ath Bilbao",
-    "Atlético Madrid": "Ath Madrid", "Celta Vigo": "Celta",
+    "Deportivo Alavés": "Alaves", "Deportivo Alaves": "Alaves",
+    "Athletic Bilbao": "Ath Bilbao",
+    "Atlético Madrid": "Ath Madrid", "Atletico Madrid": "Ath Madrid",
+    "Celta Vigo": "Celta",
     "Real Betis": "Betis", "Rayo Vallecano": "Vallecano",
     "Real Sociedad": "Sociedad", "Deportivo de A Coruña": "La Coruna",
-    "Racing de Santander": "Santander", "Málaga": "Malaga",
+    "Racing de Santander": "Santander", "Málaga": "Malaga", "Malaga": "Malaga",
     # EPL
     "Manchester City": "Man City", "Manchester United": "Man United",
     "Newcastle United": "Newcastle", "Nottingham Forest": "Nott'm Forest",
@@ -80,4 +82,11 @@ _TSDB_TO_FD = {
 
 def _map_tsdb_team(name: str) -> str:
     """Map a TheSportsDB team name to its football-data.co.uk canonical name."""
-    return _TSDB_TO_FD.get(name, name)
+    s = str(name).strip()
+    if s in _TSDB_TO_FD:
+        return _TSDB_TO_FD[s]
+    import unicodedata
+    ascii_s = "".join(
+        ch for ch in unicodedata.normalize("NFKD", s) if not unicodedata.combining(ch)
+    )
+    return _TSDB_TO_FD.get(ascii_s, s)
