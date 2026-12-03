@@ -1,0 +1,214 @@
+{
+  "round_date": "2026-09-29",
+  "template": "legacy",
+  "matches": [
+    {
+      "uid": "legacy-0",
+      "date": "2026-10-02",
+      "kickoff": "2026-10-02T18:30:00",
+      "league": "Segunda Division",
+      "home_team": "Eldense",
+      "away_team": "Oviedo",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Oviedo to win",
+        "prob": 0.432
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.752
+      },
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-1",
+      "date": "2026-10-03",
+      "kickoff": "2026-10-03T12:00:00",
+      "league": "Segunda Division",
+      "home_team": "Albacete",
+      "away_team": "Eibar",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Eibar to win",
+        "prob": 0.457
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.627
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-2",
+      "date": "2026-10-03",
+      "kickoff": "2026-10-03T14:15:00",
+      "league": "Segunda Division",
+      "home_team": "Almer\u00eda",
+      "away_team": "Burgos",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Burgos to win",
+        "prob": 0.373
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Burgos to win",
+        "prob": 0.373
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-3",
+      "date": "2026-10-03",
+      "kickoff": "2026-10-03T16:30:00",
+      "league": "Segunda Division",
+      "home_team": "Cadiz",
+      "away_team": "Legan\u00e9s",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Legan\u00e9s to win",
+        "prob": 0.472
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Legan\u00e9s to win",
+        "prob": 0.472
+      },
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-4",
+      "date": "2026-10-04",
+      "kickoff": "2026-10-04T16:30:00",
+      "league": "Segunda Division",
+      "home_team": "Las Palmas",
+      "away_team": "Valladolid",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Las Palmas to win",
+        "prob": 0.605
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Las Palmas to win",
+        "prob": 0.605
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-5",
+      "date": "2026-10-04",
+      "kickoff": "2026-10-04T19:00:00",
+      "league": "Segunda Division",
+      "home_team": "Girona",
+      "away_team": "Mallorca",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Girona to win",
+        "prob": 0.425
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.622
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-6",
+      "date": "2026-10-04",
+      "kickoff": "2026-10-04T14:15:00",
+      "league": "Segunda Division",
+      "home_team": "Sp Gijon",
+      "away_team": "Celta Fortuna",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Sp Gijon to win",
+        "prob": 0.397
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Sp Gijon to win",
+        "prob": 0.397
+      },
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-7",
+      "date": "2026-10-05",
+      "kickoff": "2026-10-05T18:30:00",
+      "league": "Segunda Division",
+      "home_team": "C\u00f3rdoba",
+      "away_team": "Tenerife",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "C\u00f3rdoba to win",
+        "prob": 0.547
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "C\u00f3rdoba to win",
+        "prob": 0.547
+      },
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    }
+  ]
+}

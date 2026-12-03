@@ -1,0 +1,110 @@
+{
+  "round_date": "2026-11-23",
+  "template": "legacy",
+  "matches": [
+    {
+      "uid": "legacy-0",
+      "date": "2026-11-23",
+      "kickoff": "2026-11-23T20:00:00",
+      "league": "EPL",
+      "home_team": "Brentford",
+      "away_team": "Everton",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Brentford to win",
+        "prob": 0.449
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.566
+      },
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-1",
+      "date": "2026-11-23",
+      "kickoff": "2026-11-23T20:00:00",
+      "league": "La Liga",
+      "home_team": "Levante",
+      "away_team": "Elche",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Levante to win",
+        "prob": 0.438
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.574
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-2",
+      "date": "2026-11-23",
+      "kickoff": "2026-11-23T19:30:00",
+      "league": "Segunda Division",
+      "home_team": "Ceuta",
+      "away_team": "Almeria",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Almeria to win",
+        "prob": 0.541
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Almeria covers AH +0.5",
+        "prob": 0.674
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-3",
+      "date": "2026-11-23",
+      "kickoff": "2026-11-23T19:45:00",
+      "league": "Serie A",
+      "home_team": "Monza",
+      "away_team": "Fiorentina",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Fiorentina to win",
+        "prob": 0.497
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.716
+      },
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    }
+  ]
+}

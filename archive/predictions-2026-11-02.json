@@ -1,0 +1,188 @@
+{
+  "round_date": "2026-11-02",
+  "template": "legacy",
+  "matches": [
+    {
+      "uid": "legacy-0",
+      "date": "2026-11-02",
+      "kickoff": "2026-11-02T20:00:00",
+      "league": "EPL",
+      "home_team": "Newcastle",
+      "away_team": "Everton",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Newcastle to win",
+        "prob": 0.424
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.535
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-1",
+      "date": "2026-11-02",
+      "kickoff": "2026-11-02T20:00:00",
+      "league": "La Liga",
+      "home_team": "La Coruna",
+      "away_team": "Osasuna",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "La Coruna to win",
+        "prob": 0.438
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.558
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-2",
+      "date": "2026-11-02",
+      "kickoff": "2026-11-02T19:45:00",
+      "league": "Ligue 1",
+      "home_team": "Lorient",
+      "away_team": "Brest",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Lorient to win",
+        "prob": 0.419
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.528
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-3",
+      "date": "2026-11-02",
+      "kickoff": "2026-11-02T20:15:00",
+      "league": "Primeira Liga",
+      "home_team": "Benfica",
+      "away_team": "Alverca",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Benfica to win",
+        "prob": 0.824
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Benfica to win",
+        "prob": 0.824
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-4",
+      "date": "2026-11-02",
+      "kickoff": "2026-11-02T20:15:00",
+      "league": "Primeira Liga",
+      "home_team": "Gil Vicente",
+      "away_team": "Guimaraes",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Gil Vicente to win",
+        "prob": 0.384
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.672
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-5",
+      "date": "2026-11-02",
+      "kickoff": "2026-11-02T20:00:00",
+      "league": "Segunda Division",
+      "home_team": "Mallorca",
+      "away_team": "Cadiz",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Mallorca to win",
+        "prob": 0.643
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Mallorca to win",
+        "prob": 0.643
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-6",
+      "date": "2026-11-02",
+      "kickoff": "2026-11-02T19:45:00",
+      "league": "Serie A",
+      "home_team": "Atalanta",
+      "away_team": "Parma",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Atalanta to win",
+        "prob": 0.633
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Atalanta to win",
+        "prob": 0.633
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    }
+  ]
+}

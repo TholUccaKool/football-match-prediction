@@ -1,0 +1,32 @@
+{
+  "round_date": "2026-11-16",
+  "template": "legacy",
+  "matches": [
+    {
+      "uid": "legacy-0",
+      "date": "2026-11-16",
+      "kickoff": "2026-11-16T19:30:00",
+      "league": "Segunda Division",
+      "home_team": "Albacete",
+      "away_team": "Celta B",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Albacete to win",
+        "prob": 0.51
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.692
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    }
+  ]
+}

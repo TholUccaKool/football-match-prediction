@@ -1,0 +1,2112 @@
+{
+  "round_date": "2026-10-16",
+  "template": "legacy",
+  "matches": [
+    {
+      "uid": "legacy-0",
+      "date": "2026-10-16",
+      "kickoff": "2026-10-16T19:30:00",
+      "league": "Bundesliga",
+      "home_team": "Ein Frankfurt",
+      "away_team": "FC Koln",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Ein Frankfurt to win",
+        "prob": 0.537
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.745
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-1",
+      "date": "2026-10-16",
+      "kickoff": "2026-10-16T20:00:00",
+      "league": "Championship",
+      "home_team": "Burnley",
+      "away_team": "Wolves",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Wolves to win",
+        "prob": 0.373
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.556
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-2",
+      "date": "2026-10-16",
+      "kickoff": "2026-10-16T19:00:00",
+      "league": "Eredivisie",
+      "home_team": "Heerenveen",
+      "away_team": "Excelsior",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Heerenveen to win",
+        "prob": 0.556
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.587
+      },
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-3",
+      "date": "2026-10-16",
+      "kickoff": "2026-10-16T20:00:00",
+      "league": "La Liga",
+      "home_team": "La Coruna",
+      "away_team": "Levante",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "La Coruna to win",
+        "prob": 0.431
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Levante covers AH -0.5",
+        "prob": 0.625
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-4",
+      "date": "2026-10-16",
+      "kickoff": "2026-10-16T19:45:00",
+      "league": "Ligue 1",
+      "home_team": "Le Mans",
+      "away_team": "Toulouse",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Le Mans to win",
+        "prob": 0.376
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.698
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-5",
+      "date": "2026-10-16",
+      "kickoff": "2026-10-16T19:30:00",
+      "league": "Segunda Division",
+      "home_team": "Leganes",
+      "away_team": "Cordoba",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Leganes to win",
+        "prob": 0.395
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.553
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-6",
+      "date": "2026-10-16",
+      "kickoff": "2026-10-16T19:45:00",
+      "league": "Serie A",
+      "home_team": "Frosinone",
+      "away_team": "Sassuolo",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Frosinone to win",
+        "prob": 0.421
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.557
+      },
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 2,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-7",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T14:30:00",
+      "league": "Bundesliga",
+      "home_team": "Elversberg",
+      "away_team": "Augsburg",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Elversberg to win",
+        "prob": 0.419
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.613
+      },
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 3,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-8",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T14:30:00",
+      "league": "Bundesliga",
+      "home_team": "Hamburg",
+      "away_team": "Stuttgart",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Stuttgart to win",
+        "prob": 0.517
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.628
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-9",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T14:30:00",
+      "league": "Bundesliga",
+      "home_team": "Schalke 04",
+      "away_team": "Mainz",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Mainz to win",
+        "prob": 0.405
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.691
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-10",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T14:30:00",
+      "league": "Bundesliga",
+      "home_team": "Union Berlin",
+      "away_team": "Dortmund",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Dortmund to win",
+        "prob": 0.622
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Dortmund to win",
+        "prob": 0.622
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-11",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T14:30:00",
+      "league": "Bundesliga",
+      "home_team": "Werder Bremen",
+      "away_team": "Paderborn",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Werder Bremen to win",
+        "prob": 0.535
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.739
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-12",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T17:30:00",
+      "league": "Bundesliga",
+      "home_team": "Bayern Munich",
+      "away_team": "RB Leipzig",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Bayern Munich to win",
+        "prob": 0.745
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.799
+      },
+      "actual": {
+        "home_goals": 6,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-13",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T12:30:00",
+      "league": "Championship",
+      "home_team": "Middlesbrough",
+      "away_team": "Cardiff",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Middlesbrough to win",
+        "prob": 0.629
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.665
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-14",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T12:30:00",
+      "league": "Championship",
+      "home_team": "Millwall",
+      "away_team": "Lincoln",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Millwall to win",
+        "prob": 0.586
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "One or both teams kept clean",
+        "prob": 0.644
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-15",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T12:30:00",
+      "league": "Championship",
+      "home_team": "Watford",
+      "away_team": "Charlton",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Watford to win",
+        "prob": 0.371
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.656
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-16",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T15:00:00",
+      "league": "Championship",
+      "home_team": "Birmingham",
+      "away_team": "QPR",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Birmingham to win",
+        "prob": 0.474
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.52
+      },
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-17",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T15:00:00",
+      "league": "Championship",
+      "home_team": "Bristol City",
+      "away_team": "Sheffield United",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Bristol City to win",
+        "prob": 0.437
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Sheffield United covers AH -0.5",
+        "prob": 0.613
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-18",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T15:00:00",
+      "league": "Championship",
+      "home_team": "Derby",
+      "away_team": "Stoke",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Derby to win",
+        "prob": 0.379
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Derby covers AH +0.25",
+        "prob": 0.559
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-19",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T15:00:00",
+      "league": "Championship",
+      "home_team": "Norwich",
+      "away_team": "Portsmouth",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Norwich to win",
+        "prob": 0.512
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.583
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-20",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T15:00:00",
+      "league": "Championship",
+      "home_team": "Southampton",
+      "away_team": "Bolton",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Southampton to win",
+        "prob": 0.659
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.738
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-21",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T15:00:00",
+      "league": "Championship",
+      "home_team": "Swansea",
+      "away_team": "West Ham",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "West Ham to win",
+        "prob": 0.429
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.578
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-22",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T15:00:00",
+      "league": "Championship",
+      "home_team": "West Brom",
+      "away_team": "Blackburn",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "West Brom to win",
+        "prob": 0.463
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.693
+      },
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-23",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T15:00:00",
+      "league": "Championship",
+      "home_team": "Wrexham",
+      "away_team": "Preston",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Wrexham to win",
+        "prob": 0.578
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Wrexham to win",
+        "prob": 0.578
+      },
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-24",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T12:30:00",
+      "league": "EPL",
+      "home_team": "Everton",
+      "away_team": "Chelsea",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Chelsea to win",
+        "prob": 0.384
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.579
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-25",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T15:00:00",
+      "league": "EPL",
+      "home_team": "Brentford",
+      "away_team": "Liverpool",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Brentford to win",
+        "prob": 0.398
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.594
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-26",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T15:00:00",
+      "league": "EPL",
+      "home_team": "Fulham",
+      "away_team": "Hull",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Fulham to win",
+        "prob": 0.545
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.555
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-27",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T15:00:00",
+      "league": "EPL",
+      "home_team": "Man City",
+      "away_team": "Ipswich",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Man City to win",
+        "prob": 0.786
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Man City to win",
+        "prob": 0.786
+      },
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-28",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T17:30:00",
+      "league": "EPL",
+      "home_team": "Newcastle",
+      "away_team": "Aston Villa",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Newcastle to win",
+        "prob": 0.413
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.647
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-29",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T15:30:00",
+      "league": "Eredivisie",
+      "home_team": "Den Haag",
+      "away_team": "PSV Eindhoven",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "PSV Eindhoven to win",
+        "prob": 0.797
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.855
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-30",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T19:00:00",
+      "league": "Eredivisie",
+      "home_team": "Telstar",
+      "away_team": "Feyenoord",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Feyenoord to win",
+        "prob": 0.675
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Feyenoord to win",
+        "prob": 0.675
+      },
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 4,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-31",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T20:00:00",
+      "league": "Eredivisie",
+      "home_team": "Sparta Rotterdam",
+      "away_team": "Willem II",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Sparta Rotterdam to win",
+        "prob": 0.612
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.619
+      },
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-32",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T13:00:00",
+      "league": "La Liga",
+      "home_team": "Espanol",
+      "away_team": "Ath Madrid",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Ath Madrid to win",
+        "prob": 0.555
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Ath Madrid to win",
+        "prob": 0.555
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-33",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T15:15:00",
+      "league": "La Liga",
+      "home_team": "Villarreal",
+      "away_team": "Elche",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Villarreal to win",
+        "prob": 0.631
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.663
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-34",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T17:30:00",
+      "league": "La Liga",
+      "home_team": "Betis",
+      "away_team": "Barcelona",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Barcelona to win",
+        "prob": 0.631
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.704
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 5,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-35",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T20:00:00",
+      "league": "La Liga",
+      "home_team": "Valencia",
+      "away_team": "Ath Bilbao",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Ath Bilbao to win",
+        "prob": 0.39
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.594
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-36",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T16:15:00",
+      "league": "Ligue 1",
+      "home_team": "Strasbourg",
+      "away_team": "Paris SG",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Paris SG to win",
+        "prob": 0.62
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.669
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-37",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T19:45:00",
+      "league": "Ligue 1",
+      "home_team": "Lille",
+      "away_team": "Brest",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Lille to win",
+        "prob": 0.555
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Lille covers AH -0.5",
+        "prob": 0.573
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-38",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T19:45:00",
+      "league": "Ligue 1",
+      "home_team": "Troyes",
+      "away_team": "Lens",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Lens to win",
+        "prob": 0.612
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Lens covers AH +0.5",
+        "prob": 0.786
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-39",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T13:00:00",
+      "league": "Segunda Division",
+      "home_team": "Sociedad B",
+      "away_team": "Almeria",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Almeria to win",
+        "prob": 0.499
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.632
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 4,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-40",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T15:15:00",
+      "league": "Segunda Division",
+      "home_team": "Eibar",
+      "away_team": "Mallorca",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Eibar to win",
+        "prob": 0.378
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.663
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-41",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T17:30:00",
+      "league": "Segunda Division",
+      "home_team": "Sp Gijon",
+      "away_team": "Albacete",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Sp Gijon to win",
+        "prob": 0.514
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Sp Gijon covers AH -0.5",
+        "prob": 0.557
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-42",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T20:00:00",
+      "league": "Segunda Division",
+      "home_team": "Las Palmas",
+      "away_team": "Castellon",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Castellon to win",
+        "prob": 0.417
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Las Palmas covers AH +0.5",
+        "prob": 0.596
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-43",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T14:00:00",
+      "league": "Serie A",
+      "home_team": "Venezia",
+      "away_team": "Napoli",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Napoli to win",
+        "prob": 0.643
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Napoli covers AH +0.75",
+        "prob": 0.647
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-44",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T17:00:00",
+      "league": "Serie A",
+      "home_team": "Bologna",
+      "away_team": "Inter",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Inter to win",
+        "prob": 0.592
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.631
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-45",
+      "date": "2026-10-17",
+      "kickoff": "2026-10-17T19:45:00",
+      "league": "Serie A",
+      "home_team": "Roma",
+      "away_team": "Genoa",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Roma to win",
+        "prob": 0.692
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Roma to win",
+        "prob": 0.692
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-46",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T14:30:00",
+      "league": "Bundesliga",
+      "home_team": "Leverkusen",
+      "away_team": "Freiburg",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Leverkusen to win",
+        "prob": 0.562
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.702
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-47",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T16:30:00",
+      "league": "Bundesliga",
+      "home_team": "M'gladbach",
+      "away_team": "Hoffenheim",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Hoffenheim to win",
+        "prob": 0.429
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.712
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-48",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T14:00:00",
+      "league": "EPL",
+      "home_team": "Bournemouth",
+      "away_team": "Sunderland",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Bournemouth to win",
+        "prob": 0.499
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Bournemouth covers AH -0.5",
+        "prob": 0.535
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-49",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T14:00:00",
+      "league": "EPL",
+      "home_team": "Brighton",
+      "away_team": "Crystal Palace",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Brighton to win",
+        "prob": 0.603
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.605
+      },
+      "actual": {
+        "home_goals": 5,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-50",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T14:00:00",
+      "league": "EPL",
+      "home_team": "Leeds",
+      "away_team": "Man United",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Leeds to win",
+        "prob": 0.397
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.548
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-51",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T16:30:00",
+      "league": "EPL",
+      "home_team": "Nott'm Forest",
+      "away_team": "Arsenal",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Arsenal to win",
+        "prob": 0.578
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.623
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-52",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T11:15:00",
+      "league": "Eredivisie",
+      "home_team": "Zwolle",
+      "away_team": "Go Ahead Eagles",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Go Ahead Eagles to win",
+        "prob": 0.476
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.677
+      },
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-53",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T13:30:00",
+      "league": "Eredivisie",
+      "home_team": "Cambuur",
+      "away_team": "AZ Alkmaar",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "AZ Alkmaar to win",
+        "prob": 0.651
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.685
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-54",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T15:45:00",
+      "league": "Eredivisie",
+      "home_team": "Groningen",
+      "away_team": "Ajax",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Ajax to win",
+        "prob": 0.478
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.617
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 5,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-55",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T19:00:00",
+      "league": "Eredivisie",
+      "home_team": "Nijmegen",
+      "away_team": "For Sittard",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Nijmegen to win",
+        "prob": 0.575
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.687
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-56",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T19:00:00",
+      "league": "Eredivisie",
+      "home_team": "Twente",
+      "away_team": "Utrecht",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Twente to win",
+        "prob": 0.637
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Twente to win",
+        "prob": 0.637
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-57",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T13:00:00",
+      "league": "La Liga",
+      "home_team": "Osasuna",
+      "away_team": "Santander",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Osasuna to win",
+        "prob": 0.47
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.742
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-58",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T15:15:00",
+      "league": "La Liga",
+      "home_team": "Celta",
+      "away_team": "Alaves",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Celta to win",
+        "prob": 0.456
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.593
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-59",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T17:30:00",
+      "league": "La Liga",
+      "home_team": "Malaga",
+      "away_team": "Sociedad",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Sociedad to win",
+        "prob": 0.427
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.637
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 5,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-60",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T20:00:00",
+      "league": "La Liga",
+      "home_team": "Real Madrid",
+      "away_team": "Sevilla",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Real Madrid to win",
+        "prob": 0.752
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Real Madrid to win",
+        "prob": 0.752
+      },
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-61",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T14:00:00",
+      "league": "Ligue 1",
+      "home_team": "Angers",
+      "away_team": "Marseille",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Marseille to win",
+        "prob": 0.488
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Marseille covers AH +0.5",
+        "prob": 0.539
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 5,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-62",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T16:15:00",
+      "league": "Ligue 1",
+      "home_team": "Le Havre",
+      "away_team": "Auxerre",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Le Havre to win",
+        "prob": 0.393
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.61
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-63",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T16:15:00",
+      "league": "Ligue 1",
+      "home_team": "Lorient",
+      "away_team": "Monaco",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Monaco to win",
+        "prob": 0.453
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Lorient covers AH +0.5",
+        "prob": 0.601
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-64",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T16:15:00",
+      "league": "Ligue 1",
+      "home_team": "Paris FC",
+      "away_team": "Rennes",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Paris FC to win",
+        "prob": 0.401
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.598
+      },
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 3,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-65",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T19:45:00",
+      "league": "Ligue 1",
+      "home_team": "Lyon",
+      "away_team": "Nice",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Lyon to win",
+        "prob": 0.594
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Lyon to win",
+        "prob": 0.594
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-66",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T13:00:00",
+      "league": "Segunda Division",
+      "home_team": "Ceuta",
+      "away_team": "Oviedo",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Oviedo to win",
+        "prob": 0.402
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.559
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-67",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T15:15:00",
+      "league": "Segunda Division",
+      "home_team": "Granada",
+      "away_team": "Cadiz",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Granada to win",
+        "prob": 0.517
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Granada to win",
+        "prob": 0.517
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-68",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T17:30:00",
+      "league": "Segunda Division",
+      "home_team": "Girona",
+      "away_team": "Andorra",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Girona to win",
+        "prob": 0.543
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Girona to win",
+        "prob": 0.543
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-69",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T17:30:00",
+      "league": "Segunda Division",
+      "home_team": "Valladolid",
+      "away_team": "Eldense",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Valladolid to win",
+        "prob": 0.441
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Eldense covers AH -0.5",
+        "prob": 0.615
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-70",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T20:00:00",
+      "league": "Segunda Division",
+      "home_team": "Burgos",
+      "away_team": "Sabadell",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Burgos to win",
+        "prob": 0.363
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.85
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-71",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T11:30:00",
+      "league": "Serie A",
+      "home_team": "Udinese",
+      "away_team": "Lecce",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Udinese to win",
+        "prob": 0.512
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.572
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-72",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T14:00:00",
+      "league": "Serie A",
+      "home_team": "Fiorentina",
+      "away_team": "Como",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Como to win",
+        "prob": 0.476
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Como covers AH +0.5",
+        "prob": 0.564
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-73",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T17:00:00",
+      "league": "Serie A",
+      "home_team": "Milan",
+      "away_team": "Atalanta",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Milan to win",
+        "prob": 0.492
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.605
+      },
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-74",
+      "date": "2026-10-18",
+      "kickoff": "2026-10-18T19:45:00",
+      "league": "Serie A",
+      "home_team": "Juventus",
+      "away_team": "Lazio",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Juventus to win",
+        "prob": 0.53
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.613
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-75",
+      "date": "2026-10-19",
+      "kickoff": "2026-10-19T20:00:00",
+      "league": "EPL",
+      "home_team": "Tottenham",
+      "away_team": "Coventry",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Tottenham to win",
+        "prob": 0.503
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Coventry covers AH -1.2",
+        "prob": 0.715
+      },
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-76",
+      "date": "2026-10-19",
+      "kickoff": "2026-10-19T20:00:00",
+      "league": "La Liga",
+      "home_team": "Getafe",
+      "away_team": "Vallecano",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Vallecano to win",
+        "prob": 0.354
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.783
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-77",
+      "date": "2026-10-19",
+      "kickoff": "2026-10-19T20:15:00",
+      "league": "Primeira Liga",
+      "home_team": "Sp Braga",
+      "away_team": "Gil Vicente",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Sp Braga to win",
+        "prob": 0.577
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.602
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-78",
+      "date": "2026-10-19",
+      "kickoff": "2026-10-19T19:30:00",
+      "league": "Segunda Division",
+      "home_team": "Celta B",
+      "away_team": "Tenerife",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Celta B to win",
+        "prob": 0.441
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.609
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-79",
+      "date": "2026-10-19",
+      "kickoff": "2026-10-19T17:30:00",
+      "league": "Serie A",
+      "home_team": "Monza",
+      "away_team": "Cagliari",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Cagliari to win",
+        "prob": 0.4
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Cagliari covers AH -0.25",
+        "prob": 0.603
+      },
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-80",
+      "date": "2026-10-19",
+      "kickoff": "2026-10-19T19:45:00",
+      "league": "Serie A",
+      "home_team": "Parma",
+      "away_team": "Torino",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Torino to win",
+        "prob": 0.362
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.656
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "round_date": "2026-11-03",
+  "template": "legacy",
+  "matches": [
+    {
+      "uid": "legacy-0",
+      "date": "2026-11-03",
+      "kickoff": "2026-11-03T19:45:00",
+      "league": "Championship",
+      "home_team": "Blackburn",
+      "away_team": "Stoke",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Blackburn to win",
+        "prob": 0.386
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.602
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-1",
+      "date": "2026-11-03",
+      "kickoff": "2026-11-03T19:45:00",
+      "league": "Championship",
+      "home_team": "Charlton",
+      "away_team": "Bolton",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Charlton to win",
+        "prob": 0.425
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.551
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-2",
+      "date": "2026-11-03",
+      "kickoff": "2026-11-03T19:45:00",
+      "league": "Championship",
+      "home_team": "Derby",
+      "away_team": "Norwich",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Norwich to win",
+        "prob": 0.425
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.607
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 4,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-3",
+      "date": "2026-11-03",
+      "kickoff": "2026-11-03T19:45:00",
+      "league": "Championship",
+      "home_team": "Portsmouth",
+      "away_team": "Swansea",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Swansea to win",
+        "prob": 0.359
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.591
+      },
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-4",
+      "date": "2026-11-03",
+      "kickoff": "2026-11-03T19:45:00",
+      "league": "Championship",
+      "home_team": "Preston",
+      "away_team": "Sheffield Utd",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Sheffield Utd to win",
+        "prob": 0.486
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Sheffield Utd to win",
+        "prob": 0.486
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-5",
+      "date": "2026-11-03",
+      "kickoff": "2026-11-03T19:45:00",
+      "league": "Championship",
+      "home_team": "QPR",
+      "away_team": "Burnley",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "QPR to win",
+        "prob": 0.454
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.608
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-6",
+      "date": "2026-11-03",
+      "kickoff": "2026-11-03T19:45:00",
+      "league": "Championship",
+      "home_team": "Watford",
+      "away_team": "Lincoln",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Watford to win",
+        "prob": 0.367
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.532
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-7",
+      "date": "2026-11-03",
+      "kickoff": "2026-11-03T20:00:00",
+      "league": "Championship",
+      "home_team": "Birmingham",
+      "away_team": "Millwall",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Birmingham to win",
+        "prob": 0.456
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Millwall covers AH -0.5",
+        "prob": 0.548
+      },
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-8",
+      "date": "2026-11-03",
+      "kickoff": "2026-11-03T20:00:00",
+      "league": "Championship",
+      "home_team": "West Brom",
+      "away_team": "Southampton",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Southampton to win",
+        "prob": 0.387
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.529
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-9",
+      "date": "2026-11-04",
+      "kickoff": "2026-11-04T19:45:00",
+      "league": "Championship",
+      "home_team": "Cardiff",
+      "away_team": "West Ham",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "West Ham to win",
+        "prob": 0.517
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.696
+      },
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 3,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-10",
+      "date": "2026-11-04",
+      "kickoff": "2026-11-04T19:45:00",
+      "league": "Championship",
+      "home_team": "Wrexham",
+      "away_team": "Middlesbrough",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Middlesbrough to win",
+        "prob": 0.472
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.617
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-11",
+      "date": "2026-11-04",
+      "kickoff": "2026-11-04T20:00:00",
+      "league": "Championship",
+      "home_team": "Bristol City",
+      "away_team": "Wolves",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Wolves to win",
+        "prob": 0.414
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Bristol City covers AH +0.5",
+        "prob": 0.596
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    }
+  ]
+}

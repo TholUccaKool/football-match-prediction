@@ -1,0 +1,58 @@
+{
+  "round_date": "2026-10-20",
+  "template": "legacy",
+  "matches": [
+    {
+      "uid": "legacy-0",
+      "date": "2026-10-20",
+      "kickoff": "2026-10-20T19:45:00",
+      "league": "Championship",
+      "home_team": "Wolves",
+      "away_team": "Portsmouth",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Wolves to win",
+        "prob": 0.567
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Wolves to win",
+        "prob": 0.567
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-1",
+      "date": "2026-10-21",
+      "kickoff": "2026-10-21T19:00:00",
+      "league": "La Liga",
+      "home_team": "Levante",
+      "away_team": "Ath Bilbao",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Ath Bilbao to win",
+        "prob": 0.385
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.533
+      },
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    }
+  ]
+}

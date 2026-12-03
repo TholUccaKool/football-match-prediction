@@ -30,6 +30,7 @@ from src.models.elo_baseline import fit_elo_calibrator
 from src.models.dixon_coles import DixonColesModel
 from src.models.gbm_classifier import GBMClassifier, FEATURES_MARKET_BLEND
 from src.models.market_derivations import over_under, btts, correct_score_top_n, asian_handicap
+from src.predict.team_mapping import TSDB_LEAGUE_IDS, _TSDB_TO_FD, _map_tsdb_team
 from src.utils.io import load_config, get_processed_dir, get_raw_dir
 from src.utils import run_status
 
@@ -1424,6 +1425,76 @@ body {
 }
 .actual-strip strong { color: var(--text); }
 
+/* ── Archive Backfill & Forward-Test Tracker ── */
+.ft-score {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #86EFAC;
+  background: var(--accent-soft);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  border-radius: 6px;
+  padding: 2px 7px;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.outcome-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.outcome-hit {
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ADE80;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+.outcome-miss {
+  background: rgba(239, 68, 68, 0.18);
+  color: #F87171;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+.outcome-push {
+  background: rgba(148, 163, 184, 0.18);
+  color: #CBD5E1;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+.forward-test-banner {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin: 0 0 14px 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.ft-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.ft-banner-title { font-weight: 700; font-size: 0.84rem; color: var(--text); }
+.ft-banner-count { font-size: 0.74rem; color: var(--text-sec); }
+.ft-banner-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 0.79rem;
+  color: #E4E4E7;
+  margin-bottom: 5px;
+}
+.ft-banner-caveat { font-size: 0.72rem; color: var(--text-sec); }
+
 /* ── Full-Weight Calibration & Market Reality Card ── */
 .calibration-card {
   margin-top: 24px;
@@ -2004,8 +2075,9 @@ def render_html(predictions, demo_mode, as_of_date, archive_nav=None, output_pat
 
     body.append('<main class="container">')
 
-    # Archive banner placeholder (filled when archived)
+    # Archive banner + forward-test tally placeholders (filled when archived/backfilled)
     body.append(_render_archive_banner(archive_nav))
+    body.append('<!-- FORWARD_TEST_START --><!-- FORWARD_TEST_END -->')
 
     # Demo banner
     if demo_mode:
@@ -2182,8 +2254,9 @@ def render_html(predictions, demo_mode, as_of_date, archive_nav=None, output_pat
     return out_path
 
 
-def build_archive(html_path):
-    """Copy current HTML into archive/, update index.json, and inject nav into all pages.
+def build_archive(html_path, predictions=None):
+    """Copy current HTML into archive/, save structured JSON snapshot, update index.json,
+    and inject nav into all pages.
 
     Returns the archive directory path.
     """
@@ -2201,6 +2274,15 @@ def build_archive(html_path):
     archive_file = archive_dir / f"predictions-{current_date}.html"
     shutil.copy2(html_path, archive_file)
     logger.info("Archived: %s", archive_file)
+
+    # Save structured JSON snapshot alongside the archived HTML page
+    if predictions is not None:
+        from src.predict.backfill_archive import build_snapshot_from_predictions
+
+        snap = build_snapshot_from_predictions(current_date, predictions)
+        json_file = archive_dir / f"predictions-{current_date}.json"
+        json_file.write_text(json.dumps(snap, indent=2) + "\n", encoding="utf-8")
+        logger.info("Archived snapshot: %s (%d matches)", json_file, len(snap["matches"]))
 
     # Build/update index.json — sorted list of all archived dates
     index_path = archive_dir / "index.json"
@@ -2397,7 +2479,7 @@ def main():
         print(f"\nHTML report written to: {html_path}")
 
         if args.archive:
-            archive_dir = build_archive(html_path)
+            archive_dir = build_archive(html_path, predictions=predictions)
             print(f"Archive updated: {archive_dir}")
 
 

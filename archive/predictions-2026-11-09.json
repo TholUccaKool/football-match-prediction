@@ -1,0 +1,32 @@
+{
+  "round_date": "2026-11-09",
+  "template": "legacy",
+  "matches": [
+    {
+      "uid": "legacy-0",
+      "date": "2026-11-09",
+      "kickoff": "2026-11-09T19:30:00",
+      "league": "Segunda Division",
+      "home_team": "Sabadell",
+      "away_team": "Sociedad B",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Sabadell to win",
+        "prob": 0.537
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.662
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    }
+  ]
+}

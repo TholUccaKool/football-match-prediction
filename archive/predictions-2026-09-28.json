@@ -1,0 +1,32 @@
+{
+  "round_date": "2026-09-28",
+  "template": "legacy",
+  "matches": [
+    {
+      "uid": "legacy-0",
+      "date": "2026-09-28",
+      "kickoff": "2026-09-28T19:30:00",
+      "league": "Segunda Division",
+      "home_team": "Leganes",
+      "away_team": "Castellon",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Castellon to win",
+        "prob": 0.418
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.577
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    }
+  ]
+}

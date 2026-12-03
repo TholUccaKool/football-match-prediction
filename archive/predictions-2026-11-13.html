@@ -116,6 +116,60 @@ h1 { font-size: 1.4rem; margin-bottom: 4px; }
 .archive-banner { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px;
                   padding: 8px 12px; margin-bottom: 14px; font-size: 0.85rem; text-align: center; }
 .archive-banner a { color: #4338ca; font-weight: 600; }
+
+/* <!-- BACKFILL_CSS_START --> */
+.ft-score {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  border-radius: 4px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+.outcome-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.outcome-hit { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.outcome-miss { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.outcome-push { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+.forward-test-banner {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #16a34a;
+  color: #1a1a1a;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.ft-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+.ft-banner-title { font-weight: 700; font-size: 0.86rem; }
+.ft-banner-count { font-size: 0.76rem; color: #555; }
+.ft-banner-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 5px;
+}
+.ft-banner-caveat { font-size: 0.73rem; color: #666; }
+/* <!-- BACKFILL_CSS_END --> */
 </style>
 </head>
 <body>
@@ -125,6 +179,7 @@ h1 { font-size: 1.4rem; margin-bottom: 4px; }
 <a class="archive-nav-link" href="predictions-2026-11-16.html">&rarr; Nov 16</a>
 </div>
 <div class="archive-banner">Archived prediction round from Nov 13 &mdash; <a href="../index.html">view latest predictions</a></div>
+<!-- FORWARD_TEST_START --><section class="forward-test-banner tnum" aria-label="Forward-Test Tally"><div class="ft-banner-top"><span class="ft-banner-title">Forward-Test Tally (Verified Final Scores)</span><span class="ft-banner-count">10 / 10 matches verified</span></div><div class="ft-banner-stats"><span><strong>1X2 Best-Calibrated:</strong> 6/10 (60.0% actual vs 47.7% stated)</span><span><strong>All Markets:</strong> 4/10 (40.0% actual vs 62.5% stated)</span></div><div class="ft-banner-caveat">Honest caveat: forward-test hit rates track calibration only &mdash; models trail Pinnacle closing lines by -2.4% to -3.5% CLV in 8-season backtests, secondary markets run ~7pp overconfident, and BTTS is unvalidated against odds.</div></section><!-- FORWARD_TEST_END -->
 <h1>Match Predictions</h1>
 <p class="meta">Generated 2026-11-13 21:18 &middot; 10 matches across 3 day(s)</p>
 <div class="about-box"><strong>What is this?</strong> Automated football match predictions for the top European leagues, built from three statistical models (Elo ratings, Dixon-Coles, and XGBoost) trained on eight seasons of historical data. Updates Mon/Tue/Fri. Click any match to expand full detail. <strong>Important:</strong> these are model estimates, not betting advice. None of these models consistently beat the market.</div>
@@ -170,10 +225,11 @@ h1 { font-size: 1.4rem; margin-bottom: 4px; }
 <div class="match-summary" onclick="toggleCard(this)">
 <div class="match-teams">Valladolid v Castellon</div>
 <div class="match-pick"><strong>48%</strong> Castellon to win</div>
-<div class="match-time">13:00</div>
+<div class="match-time"><span class="ft-score">FT 0 - 1</span></div>
 <div class="expand-icon">&#9660;</div>
 </div>
 <div class="match-detail">
+<!-- LEGACY_OUTCOME_START --><div class="result-line">Full-Time: <strong>FT 0 - 1</strong> &middot; 1X2: <span class="outcome-badge outcome-hit">HIT</span> &middot; Best All-Markets (BTTS): <span class="outcome-badge outcome-miss">MISS</span></div><!-- LEGACY_OUTCOME_END -->
 <div class="consensus-badge">Model favors: <strong>Castellon to win</strong> &mdash; 47.7% avg <span class="agree-tag">(all sources agree)</span></div>
 <div class="source-row">
 <div class="source-label">Market</div>
@@ -216,10 +272,11 @@ h1 { font-size: 1.4rem; margin-bottom: 4px; }
 <div class="match-summary" onclick="toggleCard(this)">
 <div class="match-teams">Sociedad B v Sp Gijon</div>
 <div class="match-pick"><strong>36%</strong> Sp Gijon to win</div>
-<div class="match-time">15:15</div>
+<div class="match-time"><span class="ft-score">FT 2 - 2</span></div>
 <div class="expand-icon">&#9660;</div>
 </div>
 <div class="match-detail">
+<!-- LEGACY_OUTCOME_START --><div class="result-line">Full-Time: <strong>FT 2 - 2</strong> &middot; 1X2: <span class="outcome-badge outcome-miss">MISS</span> &middot; Best All-Markets (BTTS): <span class="outcome-badge outcome-hit">HIT</span></div><!-- LEGACY_OUTCOME_END -->
 <div class="consensus-badge">Model favors: <strong>Sp Gijon to win</strong> &mdash; 36.1% avg <span class="agree-tag">(sources split: 2 Home, 2 Away)</span></div>
 <div class="source-row">
 <div class="source-label">Market</div>
@@ -262,10 +319,11 @@ h1 { font-size: 1.4rem; margin-bottom: 4px; }
 <div class="match-summary" onclick="toggleCard(this)">
 <div class="match-teams">Almeria v Andorra</div>
 <div class="match-pick"><strong>61%</strong> Almeria to win</div>
-<div class="match-time">17:30</div>
+<div class="match-time"><span class="ft-score">FT 2 - 1</span></div>
 <div class="expand-icon">&#9660;</div>
 </div>
 <div class="match-detail">
+<!-- LEGACY_OUTCOME_START --><div class="result-line">Full-Time: <strong>FT 2 - 1</strong> &middot; 1X2: <span class="outcome-badge outcome-hit">HIT</span> &middot; Best All-Markets (O/U): <span class="outcome-badge outcome-hit">HIT</span></div><!-- LEGACY_OUTCOME_END -->
 <div class="consensus-badge">Model favors: <strong>Almeria to win</strong> &mdash; 60.8% avg <span class="agree-tag">(all sources agree)</span></div>
 <div class="source-row">
 <div class="source-label">Market</div>
@@ -308,10 +366,11 @@ h1 { font-size: 1.4rem; margin-bottom: 4px; }
 <div class="match-summary" onclick="toggleCard(this)">
 <div class="match-teams">Mallorca v Cordoba</div>
 <div class="match-pick"><strong>54%</strong> Mallorca to win</div>
-<div class="match-time">17:30</div>
+<div class="match-time"><span class="ft-score">FT 3 - 3</span></div>
 <div class="expand-icon">&#9660;</div>
 </div>
 <div class="match-detail">
+<!-- LEGACY_OUTCOME_START --><div class="result-line">Full-Time: <strong>FT 3 - 3</strong> &middot; 1X2: <span class="outcome-badge outcome-miss">MISS</span> &middot; Best All-Markets (AH): <span class="outcome-badge outcome-miss">MISS</span></div><!-- LEGACY_OUTCOME_END -->
 <div class="consensus-badge">Model favors: <strong>Mallorca to win</strong> &mdash; 53.8% avg <span class="agree-tag">(all sources agree)</span></div>
 <div class="source-row">
 <div class="source-label">Market</div>
@@ -354,10 +413,11 @@ h1 { font-size: 1.4rem; margin-bottom: 4px; }
 <div class="match-summary" onclick="toggleCard(this)">
 <div class="match-teams">Oviedo v Girona</div>
 <div class="match-pick"><strong>37%</strong> Oviedo to win</div>
-<div class="match-time">20:00</div>
+<div class="match-time"><span class="ft-score">FT 1 - 2</span></div>
 <div class="expand-icon">&#9660;</div>
 </div>
 <div class="match-detail">
+<!-- LEGACY_OUTCOME_START --><div class="result-line">Full-Time: <strong>FT 1 - 2</strong> &middot; 1X2: <span class="outcome-badge outcome-miss">MISS</span> &middot; Best All-Markets (O/U): <span class="outcome-badge outcome-miss">MISS</span></div><!-- LEGACY_OUTCOME_END -->
 <div class="consensus-badge">Model favors: <strong>Oviedo to win</strong> &mdash; 37.0% avg <span class="agree-tag">(sources split: 3 Home, 1 Away)</span></div>
 <div class="source-row">
 <div class="source-label">Market</div>
@@ -405,10 +465,11 @@ h1 { font-size: 1.4rem; margin-bottom: 4px; }
 <div class="match-summary" onclick="toggleCard(this)">
 <div class="match-teams">Tenerife v Ceuta</div>
 <div class="match-pick"><strong>50%</strong> Tenerife to win</div>
-<div class="match-time">13:00</div>
+<div class="match-time"><span class="ft-score">FT 2 - 0</span></div>
 <div class="expand-icon">&#9660;</div>
 </div>
 <div class="match-detail">
+<!-- LEGACY_OUTCOME_START --><div class="result-line">Full-Time: <strong>FT 2 - 0</strong> &middot; 1X2: <span class="outcome-badge outcome-hit">HIT</span> &middot; Best All-Markets (AH): <span class="outcome-badge outcome-hit">HIT</span></div><!-- LEGACY_OUTCOME_END -->
 <div class="consensus-badge">Model favors: <strong>Tenerife to win</strong> &mdash; 49.7% avg <span class="agree-tag">(all sources agree)</span></div>
 <div class="source-row">
 <div class="source-label">Market</div>
@@ -451,10 +512,11 @@ h1 { font-size: 1.4rem; margin-bottom: 4px; }
 <div class="match-summary" onclick="toggleCard(this)">
 <div class="match-teams">Granada v Las Palmas</div>
 <div class="match-pick"><strong>45%</strong> Granada to win</div>
-<div class="match-time">15:15</div>
+<div class="match-time"><span class="ft-score">FT 1 - 0</span></div>
 <div class="expand-icon">&#9660;</div>
 </div>
 <div class="match-detail">
+<!-- LEGACY_OUTCOME_START --><div class="result-line">Full-Time: <strong>FT 1 - 0</strong> &middot; 1X2: <span class="outcome-badge outcome-hit">HIT</span> &middot; Best All-Markets (AH): <span class="outcome-badge outcome-miss">MISS</span></div><!-- LEGACY_OUTCOME_END -->
 <div class="consensus-badge">Model favors: <strong>Granada to win</strong> &mdash; 45.3% avg <span class="agree-tag">(all sources agree)</span></div>
 <div class="source-row">
 <div class="source-label">Market</div>
@@ -497,10 +559,11 @@ h1 { font-size: 1.4rem; margin-bottom: 4px; }
 <div class="match-summary" onclick="toggleCard(this)">
 <div class="match-teams">Eibar v Cadiz</div>
 <div class="match-pick"><strong>61%</strong> Eibar to win</div>
-<div class="match-time">17:30</div>
+<div class="match-time"><span class="ft-score">FT 1 - 1</span></div>
 <div class="expand-icon">&#9660;</div>
 </div>
 <div class="match-detail">
+<!-- LEGACY_OUTCOME_START --><div class="result-line">Full-Time: <strong>FT 1 - 1</strong> &middot; 1X2: <span class="outcome-badge outcome-miss">MISS</span> &middot; Best All-Markets (1X2): <span class="outcome-badge outcome-miss">MISS</span></div><!-- LEGACY_OUTCOME_END -->
 <div class="consensus-badge">Model favors: <strong>Eibar to win</strong> &mdash; 60.7% avg <span class="agree-tag">(all sources agree)</span></div>
 <div class="source-row">
 <div class="source-label">Market</div>
@@ -543,10 +606,11 @@ h1 { font-size: 1.4rem; margin-bottom: 4px; }
 <div class="match-summary" onclick="toggleCard(this)">
 <div class="match-teams">Eldense v Sabadell</div>
 <div class="match-pick"><strong>35%</strong> Eldense to win</div>
-<div class="match-time">17:30</div>
+<div class="match-time"><span class="ft-score">FT 2 - 0</span></div>
 <div class="expand-icon">&#9660;</div>
 </div>
 <div class="match-detail">
+<!-- LEGACY_OUTCOME_START --><div class="result-line">Full-Time: <strong>FT 2 - 0</strong> &middot; 1X2: <span class="outcome-badge outcome-hit">HIT</span> &middot; Best All-Markets (O/U): <span class="outcome-badge outcome-hit">HIT</span></div><!-- LEGACY_OUTCOME_END -->
 <div class="consensus-badge">Model favors: <strong>Eldense to win</strong> &mdash; 35.1% avg <span class="agree-tag">(sources split: 2 Home, 2 Away)</span></div>
 <div class="source-row">
 <div class="source-label">Market</div>
@@ -594,10 +658,11 @@ h1 { font-size: 1.4rem; margin-bottom: 4px; }
 <div class="match-summary" onclick="toggleCard(this)">
 <div class="match-teams">Albacete v Celta B</div>
 <div class="match-pick"><strong>51%</strong> Albacete to win</div>
-<div class="match-time">19:30</div>
+<div class="match-time"><span class="ft-score">FT 1 - 0</span></div>
 <div class="expand-icon">&#9660;</div>
 </div>
 <div class="match-detail">
+<!-- LEGACY_OUTCOME_START --><div class="result-line">Full-Time: <strong>FT 1 - 0</strong> &middot; 1X2: <span class="outcome-badge outcome-hit">HIT</span> &middot; Best All-Markets (O/U): <span class="outcome-badge outcome-miss">MISS</span></div><!-- LEGACY_OUTCOME_END -->
 <div class="consensus-badge">Model favors: <strong>Albacete to win</strong> &mdash; 51.0% avg <span class="agree-tag">(all sources agree)</span></div>
 <div class="source-row">
 <div class="source-label">Market</div>

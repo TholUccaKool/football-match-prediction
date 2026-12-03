@@ -1,0 +1,84 @@
+{
+  "round_date": "2026-11-30",
+  "template": "legacy",
+  "matches": [
+    {
+      "uid": "legacy-0",
+      "date": "2026-11-30",
+      "kickoff": "2026-11-30T20:00:00",
+      "league": "La Liga",
+      "home_team": "Espanol",
+      "away_team": "Getafe",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Espanol to win",
+        "prob": 0.444
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.785
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-1",
+      "date": "2026-11-30",
+      "kickoff": "2026-11-30T20:15:00",
+      "league": "Primeira Liga",
+      "home_team": "Benfica",
+      "away_team": "Famalicao",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Benfica to win",
+        "prob": 0.765
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Benfica to win",
+        "prob": 0.765
+      },
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-2",
+      "date": "2026-11-30",
+      "kickoff": "2026-11-30T20:15:00",
+      "league": "Primeira Liga",
+      "home_team": "Casa Pia",
+      "away_team": "Sp Braga",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Sp Braga to win",
+        "prob": 0.627
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Sp Braga to win",
+        "prob": 0.627
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    }
+  ]
+}

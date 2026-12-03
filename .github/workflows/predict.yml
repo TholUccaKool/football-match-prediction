@@ -1,4 +1,4 @@
-name: Predict & Deploy to Vercel
+name: Predict & Deploy
 
 on:
   schedule:
@@ -8,9 +8,9 @@ on:
     - cron: "0 7 * * 2"
     # Friday 07:00 UTC — weekend predictions
     - cron: "0 7 * * 5"
-    # Friday 15:00 UTC — safety net. GitHub delays the 07:00 cron to ~12:00-13:30 UTC in
-    # practice, and football-data.co.uk publishes the weekend fixtures.csv around 13:00 GMT,
-    # so the morning run often misses it and deploys odds-less TheSportsDB fixtures instead.
+    # Friday 14:00 UTC — post football-data.co.uk/fixtures.csv (~13:00 GMT) refresh
+    - cron: "0 14 * * 5"
+    # Friday 15:00 UTC — safety net in case GitHub delays or upstream refresh is late
     - cron: "0 15 * * 5"
   workflow_dispatch: {}
 
@@ -108,6 +108,13 @@ jobs:
             echo "demo_fallback=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Backfill archive final scores & forward-test tracker
+        id: backfill
+        continue-on-error: true
+        env:
+          TSDB_API_KEY: ${{ secrets.TSDB_API_KEY }}
+        run: python -m src.predict.backfill_archive
+
       # Sends a Gmail SMTP alert ONLY if a real failure condition was recorded this run
       # (TheSportsDB 429s/failures, football-data.co.uk fetch errors, ingest circuit breaker,
       # zero live fixtures / demo fallback, crashed steps). Silent on healthy runs.
@@ -135,24 +142,34 @@ jobs:
           git commit -m "Archive prediction round $(date -u +%Y-%m-%d)"
           git push
 
-      - name: Prepare Vercel prebuilt output
+      - name: Assemble dist/ static bundle
         run: |
           LATEST=$(ls -t output/predictions_*.html 2>/dev/null | head -1)
           if [ -z "$LATEST" ]; then
             echo "::error::No predictions HTML found"
             exit 1
           fi
-          mkdir -p .vercel/output/static
-          cp "$LATEST" .vercel/output/static/index.html
-          # Include archive directory in the deploy
+          rm -rf dist
+          mkdir -p dist
+          cp "$LATEST" dist/index.html
           if [ -d archive ]; then
-            cp -r archive .vercel/output/static/archive
-            echo "Archive included: $(ls archive/*.html 2>/dev/null | wc -l) pages"
+            cp -r archive dist/archive
+            echo "Archive included in dist/: $(ls dist/archive/*.html 2>/dev/null | wc -l) pages"
           fi
+          echo "Assembled dist/ from: $LATEST"
+
+      - name: Prepare Vercel prebuilt output
+        if: env.VERCEL_TOKEN != ''
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          rm -rf .vercel/output/static
+          mkdir -p .vercel/output/static
+          cp -r dist/. .vercel/output/static/
           echo '{"version":3}' > .vercel/output/config.json
-          echo "Deploying: $LATEST"
 
       - name: Deploy to Vercel
+        if: env.VERCEL_TOKEN != ''
         run: |
           npm i -g vercel
           echo "{\"projectId\":\"$VERCEL_PROJECT_ID\",\"orgId\":\"$VERCEL_ORG_ID\"}" > .vercel/project.json
@@ -161,3 +178,12 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - name: Deploy to Cloudflare Pages
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PROJECT_NAME: ${{ secrets.CLOUDFLARE_PROJECT_NAME }}
+        run: |
+          npx --yes wrangler@4 pages deploy dist --project-name="${CLOUDFLARE_PROJECT_NAME:-football-predictions}" --branch=main

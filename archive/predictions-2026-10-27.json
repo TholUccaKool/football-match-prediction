@@ -1,0 +1,266 @@
+{
+  "round_date": "2026-10-27",
+  "template": "legacy",
+  "matches": [
+    {
+      "uid": "legacy-0",
+      "date": "2026-10-27",
+      "kickoff": "2026-10-27T17:30:00",
+      "league": "Serie A",
+      "home_team": "Sassuolo",
+      "away_team": "Lazio",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Lazio to win",
+        "prob": 0.457
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Sassuolo covers AH +0.5",
+        "prob": 0.576
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 6,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-1",
+      "date": "2026-10-27",
+      "kickoff": "2026-10-27T19:45:00",
+      "league": "Serie A",
+      "home_team": "Roma",
+      "away_team": "Cagliari",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Roma to win",
+        "prob": 0.729
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Roma to win",
+        "prob": 0.729
+      },
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 2,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-2",
+      "date": "2026-10-27",
+      "kickoff": "2026-10-27T19:45:00",
+      "league": "Serie A",
+      "home_team": "Torino",
+      "away_team": "Como",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Como to win",
+        "prob": 0.536
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Como to win",
+        "prob": 0.536
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-3",
+      "date": "2026-10-28",
+      "kickoff": "2026-10-28T17:30:00",
+      "league": "Serie A",
+      "home_team": "Milan",
+      "away_team": "Bologna",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Milan to win",
+        "prob": 0.573
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Milan to win",
+        "prob": 0.573
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 4,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-4",
+      "date": "2026-10-28",
+      "kickoff": "2026-10-28T17:30:00",
+      "league": "Serie A",
+      "home_team": "Parma",
+      "away_team": "Udinese",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Udinese to win",
+        "prob": 0.358
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.663
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-5",
+      "date": "2026-10-28",
+      "kickoff": "2026-10-28T17:30:00",
+      "league": "Serie A",
+      "home_team": "Venezia",
+      "away_team": "Inter",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Inter to win",
+        "prob": 0.756
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Inter to win",
+        "prob": 0.756
+      },
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-6",
+      "date": "2026-10-28",
+      "kickoff": "2026-10-28T19:45:00",
+      "league": "Serie A",
+      "home_team": "Genoa",
+      "away_team": "Juventus",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Juventus to win",
+        "prob": 0.549
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.623
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-7",
+      "date": "2026-10-28",
+      "kickoff": "2026-10-28T19:45:00",
+      "league": "Serie A",
+      "home_team": "Monza",
+      "away_team": "Napoli",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Napoli to win",
+        "prob": 0.6
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.705
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 4,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-8",
+      "date": "2026-10-29",
+      "kickoff": "2026-10-29T17:30:00",
+      "league": "Serie A",
+      "home_team": "Frosinone",
+      "away_team": "Lecce",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Frosinone to win",
+        "prob": 0.579
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.721
+      },
+      "actual": {
+        "home_goals": 5,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-9",
+      "date": "2026-10-29",
+      "kickoff": "2026-10-29T19:45:00",
+      "league": "Serie A",
+      "home_team": "Fiorentina",
+      "away_team": "Atalanta",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Fiorentina to win",
+        "prob": 0.369
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Atalanta covers AH -0.25",
+        "prob": 0.579
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "round_date": "2026-10-26",
+  "template": "legacy",
+  "matches": [
+    {
+      "uid": "legacy-0",
+      "date": "2026-10-26",
+      "kickoff": "2026-10-26T20:00:00",
+      "league": "La Liga",
+      "home_team": "Sevilla",
+      "away_team": "Osasuna",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Sevilla to win",
+        "prob": 0.482
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.566
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
+    },
+    {
+      "uid": "legacy-1",
+      "date": "2026-10-26",
+      "kickoff": "2026-10-26T19:30:00",
+      "league": "Ligue 1",
+      "home_team": "Paris SG",
+      "away_team": "Lyon",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Paris SG to win",
+        "prob": 0.626
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Paris SG to win",
+        "prob": 0.626
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-2",
+      "date": "2026-10-26",
+      "kickoff": "2026-10-26T18:45:00",
+      "league": "Primeira Liga",
+      "home_team": "Santa Clara",
+      "away_team": "Benfica",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Benfica to win",
+        "prob": 0.66
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Benfica to win",
+        "prob": 0.66
+      },
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
+    },
+    {
+      "uid": "legacy-3",
+      "date": "2026-10-26",
+      "kickoff": "2026-10-26T19:30:00",
+      "league": "Segunda Division",
+      "home_team": "Andorra",
+      "away_team": "Burgos",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Andorra to win",
+        "prob": 0.398
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Burgos covers AH -0.5",
+        "prob": 0.67
+      },
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
+    }
+  ]
+}
