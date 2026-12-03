@@ -22,6 +22,30 @@ class TestFixtureGapFillAndMapping(unittest.TestCase):
         self.assertEqual(_map_tsdb_team("Deportivo Alavés"), "Alaves")
         self.assertEqual(_map_tsdb_team("Espanyol"), "Espanol")
 
+    def test_2026_27_promoted_and_tsdb_aliases(self):
+        expected = {
+            "Hull City": "Hull",
+            "Coventry City": "Coventry",
+            "SC Paderborn 07": "Paderborn",
+            "SV Elversberg": "Elversberg",
+            "Paris FC": "Paris FC",
+            "Le Mans FC": "Le Mans",
+            "Racing Santander": "Santander",
+            "Racing de Santander": "Santander",
+            "SC Telstar": "Telstar",
+            "Birmingham City": "Birmingham",
+            "Tottenham Hotspur": "Tottenham",
+            "Almería": "Almeria",
+            "Córdoba": "Cordoba",
+            "Leganés": "Leganes",
+            "Académico de Viseu": "Academico Viseu",
+            "Celta Fortuna": "Celta B",
+            "Nacional de Madeira": "Nacional",
+            "Braga": "Sp Braga",
+        }
+        for tsdb_name, canonical in expected.items():
+            self.assertEqual(_map_tsdb_team(tsdb_name), canonical)
+
     def test_midweek_fd_still_queries_later_weekend_dates(self):
         today = date(2026, 12, 3)
         fd = pd.DataFrame([
