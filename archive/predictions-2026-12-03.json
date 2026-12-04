@@ -52,7 +52,14 @@
         "prob": 0.6895,
         "tag": "(unvalidated)"
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-2",
@@ -74,7 +81,14 @@
         "prob": 0.8382,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-3",
@@ -96,7 +110,14 @@
         "prob": 0.6019,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "result": "A",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-4",
