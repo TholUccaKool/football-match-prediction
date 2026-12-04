@@ -19,7 +19,14 @@
         "pick_text": "Over 2.5 goals",
         "prob": 0.719
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-1",
@@ -38,7 +45,14 @@
         "pick_text": "Hull covers AH +0.5",
         "prob": 0.607
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-2",
@@ -83,7 +97,14 @@
         "pick_text": "Man City to win",
         "prob": 0.578
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-4",
@@ -102,7 +123,14 @@
         "pick_text": "Everton covers AH -0.5",
         "prob": 0.524
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-5",
@@ -147,7 +175,14 @@
         "pick_text": "Under 2.5 goals",
         "prob": 0.6
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-7",
@@ -244,7 +279,14 @@
         "pick_text": "Under 2.5 goals",
         "prob": 0.66
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-11",
