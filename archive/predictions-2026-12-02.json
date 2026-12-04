@@ -331,7 +331,14 @@
         "pick_text": "Both teams to score",
         "prob": 0.631
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-22",
@@ -421,7 +428,14 @@
         "pick_text": "Roma to win",
         "prob": 0.534
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-12",
