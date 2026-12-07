@@ -409,7 +409,14 @@
         "pick_text": "Sp Lisbon to win",
         "prob": 0.902
       },
-      "actual": null
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-52",
@@ -454,7 +461,14 @@
         "pick_text": "Over 2.5 goals",
         "prob": 0.649
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-13",
@@ -473,7 +487,14 @@
         "pick_text": "Over 2.5 goals",
         "prob": 0.751
       },
-      "actual": null
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-14",
@@ -492,7 +513,14 @@
         "pick_text": "Both teams to score",
         "prob": 0.677
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-23",
@@ -511,7 +539,14 @@
         "pick_text": "Feyenoord to win",
         "prob": 0.796
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-24",
@@ -530,7 +565,14 @@
         "pick_text": "Over 2.5 goals",
         "prob": 0.723
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "result": "A",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-25",
@@ -549,7 +591,14 @@
         "pick_text": "Both teams to score",
         "prob": 0.552
       },
-      "actual": null
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "result": "D",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-30",
@@ -568,7 +617,14 @@
         "pick_text": "Lille to win",
         "prob": 0.639
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-31",
@@ -587,7 +643,14 @@
         "pick_text": "Monaco to win",
         "prob": 0.745
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-32",
@@ -606,7 +669,14 @@
         "pick_text": "Both teams to score",
         "prob": 0.525
       },
-      "actual": null
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "result": "A",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-38",
@@ -625,7 +695,14 @@
         "pick_text": "Benfica to win",
         "prob": 0.754
       },
-      "actual": null
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 4,
+        "result": "A",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-39",
@@ -644,7 +721,14 @@
         "pick_text": "Under 2.5 goals",
         "prob": 0.698
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "result": "D",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-37",
@@ -663,7 +747,14 @@
         "pick_text": "Arouca to win",
         "prob": 0.36
       },
-      "actual": null
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-46",
@@ -682,7 +773,14 @@
         "pick_text": "Legan\u00e9s to win",
         "prob": 0.457
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-45",
@@ -701,7 +799,14 @@
         "pick_text": "Both teams to score",
         "prob": 0.59
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-44",
@@ -720,7 +825,14 @@
         "pick_text": "Under 2.5 goals",
         "prob": 0.568
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-55",
@@ -739,7 +851,14 @@
         "pick_text": "Como to win",
         "prob": 0.707
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-54",
@@ -758,7 +877,14 @@
         "pick_text": "Over 2.5 goals",
         "prob": 0.87
       },
-      "actual": null
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 4,
+        "result": "D",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-53",
@@ -777,7 +903,14 @@
         "pick_text": "Napoli to win",
         "prob": 0.724
       },
-      "actual": null
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "result": "A",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-15",
@@ -796,7 +929,14 @@
         "pick_text": "One or both teams kept clean",
         "prob": 0.758
       },
-      "actual": null
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "result": "A",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-16",
@@ -815,7 +955,14 @@
         "pick_text": "Over 2.5 goals",
         "prob": 0.728
       },
-      "actual": null
+      "actual": {
+        "home_goals": 5,
+        "away_goals": 2,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-18",
@@ -834,7 +981,14 @@
         "pick_text": "Both teams to score",
         "prob": 0.579
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-28",
@@ -910,7 +1064,14 @@
         "pick_text": "Lyon to win",
         "prob": 0.591
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "result": "A",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-34",
@@ -929,7 +1090,14 @@
         "pick_text": "Over 2.5 goals",
         "prob": 0.696
       },
-      "actual": null
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 3,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-33",
@@ -948,7 +1116,14 @@
         "pick_text": "Over 2.5 goals",
         "prob": 0.684
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-40",
@@ -967,7 +1142,14 @@
         "pick_text": "Under 2.5 goals",
         "prob": 0.626
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "result": "D",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-41",
@@ -986,7 +1168,14 @@
         "pick_text": "Both teams to score",
         "prob": 0.542
       },
-      "actual": null
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "result": "D",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-42",
@@ -1024,7 +1213,14 @@
         "pick_text": "Castellon to win",
         "prob": 0.57
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-48",
@@ -1043,7 +1239,14 @@
         "pick_text": "Under 2.5 goals",
         "prob": 0.547
       },
-      "actual": null
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "result": "D",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-47",
@@ -1062,7 +1265,14 @@
         "pick_text": "Girona to win",
         "prob": 0.619
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-58",
@@ -1081,7 +1291,14 @@
         "pick_text": "Under 2.5 goals",
         "prob": 0.577
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "result": "D",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-56",
@@ -1100,7 +1317,14 @@
         "pick_text": "Both teams to score",
         "prob": 0.562
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "result": "D",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-57",
@@ -1119,7 +1343,14 @@
         "pick_text": "Milan to win",
         "prob": 0.732
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-43",
@@ -1157,7 +1388,14 @@
         "pick_text": "Under 2.5 goals",
         "prob": 0.642
       },
-      "actual": null
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 3,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-50",
@@ -1176,7 +1414,14 @@
         "pick_text": "C\u00f3rdoba to win",
         "prob": 0.372
       },
-      "actual": null
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-60",
@@ -1195,7 +1440,14 @@
         "pick_text": "Under 2.5 goals",
         "prob": 0.6
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-59",
