@@ -1007,7 +1007,14 @@
         "pick_text": "Over 2.5 goals",
         "prob": 0.797
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-26",
@@ -1026,7 +1033,14 @@
         "pick_text": "Over 2.5 goals",
         "prob": 0.735
       },
-      "actual": null
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-27",
@@ -1369,7 +1383,14 @@
         "pick_text": "Under 2.5 goals",
         "prob": 0.562
       },
-      "actual": null
+      "actual": {
+        "home_goals": 4,
+        "away_goals": 2,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-51",
@@ -1466,7 +1487,14 @@
         "pick_text": "Under 2.5 goals",
         "prob": 0.602
       },
-      "actual": null
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-21",
