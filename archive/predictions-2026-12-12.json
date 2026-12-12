@@ -1,6 +1,6 @@
 {
   "round_date": "2026-12-12",
-  "generated_at": "2026-12-12T07:17:52",
+  "generated_at": "2026-12-12T07:38:18",
   "template": "fotmob",
   "matches": [
     {
@@ -86,7 +86,7 @@
       "best_all": {
         "market": "BTTS",
         "pick_text": "Both teams to score",
-        "prob": 0.5611,
+        "prob": 0.561,
         "tag": "(unvalidated)"
       },
       "actual": null
@@ -130,7 +130,7 @@
       "best_all": {
         "market": "O/U",
         "pick_text": "Under 2.5 goals",
-        "prob": 0.7079,
+        "prob": 0.7078,
         "tag": ""
       },
       "actual": null
@@ -167,14 +167,14 @@
       "best_1x2": {
         "pick": "A",
         "pick_text": "RB Leipzig to win",
-        "prob": 0.5221,
+        "prob": 0.522,
         "unanimous": true,
         "no_market": false
       },
       "best_all": {
         "market": "O/U",
         "pick_text": "Over 2.5 goals",
-        "prob": 0.6716,
+        "prob": 0.6715,
         "tag": ""
       },
       "actual": null
@@ -218,7 +218,7 @@
       "best_all": {
         "market": "O/U",
         "pick_text": "Over 2.5 goals",
-        "prob": 0.6793,
+        "prob": 0.6792,
         "tag": ""
       },
       "actual": null
@@ -262,7 +262,7 @@
       "best_all": {
         "market": "BTTS",
         "pick_text": "Both teams to score",
-        "prob": 0.5891,
+        "prob": 0.589,
         "tag": "(unvalidated)"
       },
       "actual": null
@@ -284,7 +284,7 @@
       "best_all": {
         "market": "O/U",
         "pick_text": "Under 2.5 goals",
-        "prob": 0.5755,
+        "prob": 0.5754,
         "tag": ""
       },
       "actual": null
@@ -321,7 +321,7 @@
       "best_1x2": {
         "pick": "A",
         "pick_text": "Brentford to win",
-        "prob": 0.4109,
+        "prob": 0.4108,
         "unanimous": true,
         "no_market": false
       },
@@ -372,7 +372,7 @@
       "best_all": {
         "market": "AH",
         "pick_text": "Leeds covers AH -0.5",
-        "prob": 0.5531,
+        "prob": 0.553,
         "tag": ""
       },
       "actual": null
@@ -387,7 +387,7 @@
       "best_1x2": {
         "pick": "A",
         "pick_text": "Newcastle to win",
-        "prob": 0.4461,
+        "prob": 0.446,
         "unanimous": true,
         "no_market": false
       },
@@ -438,7 +438,7 @@
       "best_all": {
         "market": "O/U",
         "pick_text": "Over 2.5 goals",
-        "prob": 0.7235,
+        "prob": 0.7236,
         "tag": ""
       },
       "actual": null
@@ -460,7 +460,7 @@
       "best_all": {
         "market": "O/U",
         "pick_text": "Under 2.5 goals",
-        "prob": 0.7796,
+        "prob": 0.7795,
         "tag": ""
       },
       "actual": null
@@ -504,7 +504,7 @@
       "best_all": {
         "market": "BTTS",
         "pick_text": "Both teams to score",
-        "prob": 0.6522,
+        "prob": 0.6521,
         "tag": "(unvalidated)"
       },
       "actual": null
@@ -526,7 +526,7 @@
       "best_all": {
         "market": "O/U",
         "pick_text": "Under 2.5 goals",
-        "prob": 0.563,
+        "prob": 0.5631,
         "tag": ""
       },
       "actual": null
@@ -570,7 +570,7 @@
       "best_all": {
         "market": "O/U",
         "pick_text": "Under 2.5 goals",
-        "prob": 0.5346,
+        "prob": 0.5345,
         "tag": ""
       },
       "actual": null
@@ -629,7 +629,7 @@
       "best_1x2": {
         "pick": "A",
         "pick_text": "Barcelona to win",
-        "prob": 0.8345,
+        "prob": 0.8344,
         "unanimous": true,
         "no_market": false
       },
@@ -651,14 +651,14 @@
       "best_1x2": {
         "pick": "H",
         "pick_text": "Oviedo to win",
-        "prob": 0.5165,
+        "prob": 0.5164,
         "unanimous": true,
         "no_market": false
       },
       "best_all": {
         "market": "AH",
         "pick_text": "Oviedo covers AH -0.5",
-        "prob": 0.5401,
+        "prob": 0.5399,
         "tag": ""
       },
       "actual": null
@@ -673,14 +673,14 @@
       "best_1x2": {
         "pick": "H",
         "pick_text": "Heerenveen to win",
-        "prob": 0.5658,
+        "prob": 0.5659,
         "unanimous": true,
         "no_market": false
       },
       "best_all": {
         "market": "O/U",
         "pick_text": "Over 2.5 goals",
-        "prob": 0.6785,
+        "prob": 0.6786,
         "tag": ""
       },
       "actual": null
@@ -805,14 +805,14 @@
       "best_1x2": {
         "pick": "H",
         "pick_text": "Como to win",
-        "prob": 0.5599,
+        "prob": 0.56,
         "unanimous": true,
         "no_market": false
       },
       "best_all": {
         "market": "O/U",
         "pick_text": "Under 2.5 goals",
-        "prob": 0.6148,
+        "prob": 0.6147,
         "tag": ""
       },
       "actual": null
@@ -849,7 +849,7 @@
       "best_1x2": {
         "pick": "H",
         "pick_text": "Betis to win",
-        "prob": 0.6587,
+        "prob": 0.6586,
         "unanimous": true,
         "no_market": false
       },
@@ -878,7 +878,7 @@
       "best_all": {
         "market": "O/U",
         "pick_text": "Over 2.5 goals",
-        "prob": 0.6528,
+        "prob": 0.6529,
         "tag": ""
       },
       "actual": null
@@ -1032,101 +1032,13 @@
       "best_all": {
         "market": "BTTS",
         "pick_text": "Both teams to score",
-        "prob": 0.6177,
+        "prob": 0.6178,
         "tag": "(unvalidated)"
       },
       "actual": null
     },
     {
       "uid": "match-47",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00",
-      "league": "Serie A",
-      "home_team": "Inter",
-      "away_team": "Torino",
-      "best_1x2": {
-        "pick": "H",
-        "pick_text": "Inter to win",
-        "prob": 0.7876,
-        "unanimous": true,
-        "no_market": false
-      },
-      "best_all": {
-        "market": "O/U",
-        "pick_text": "Over 2.5 goals",
-        "prob": 0.7981,
-        "tag": ""
-      },
-      "actual": null
-    },
-    {
-      "uid": "match-48",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00",
-      "league": "Championship",
-      "home_team": "Lincoln",
-      "away_team": "Norwich",
-      "best_1x2": {
-        "pick": "A",
-        "pick_text": "Norwich to win",
-        "prob": 0.4569,
-        "unanimous": false,
-        "no_market": false
-      },
-      "best_all": {
-        "market": "O/U",
-        "pick_text": "Over 2.5 goals",
-        "prob": 0.5691,
-        "tag": ""
-      },
-      "actual": null
-    },
-    {
-      "uid": "match-49",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00",
-      "league": "Ligue 1",
-      "home_team": "Lorient",
-      "away_team": "Lille",
-      "best_1x2": {
-        "pick": "A",
-        "pick_text": "Lille to win",
-        "prob": 0.3796,
-        "unanimous": false,
-        "no_market": false
-      },
-      "best_all": {
-        "market": "O/U",
-        "pick_text": "Under 2.5 goals",
-        "prob": 0.7677,
-        "tag": ""
-      },
-      "actual": null
-    },
-    {
-      "uid": "match-50",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00",
-      "league": "EPL",
-      "home_team": "Brighton",
-      "away_team": "Everton",
-      "best_1x2": {
-        "pick": "H",
-        "pick_text": "Brighton to win",
-        "prob": 0.5562,
-        "unanimous": true,
-        "no_market": false
-      },
-      "best_all": {
-        "market": "BTTS",
-        "pick_text": "One or both teams kept clean",
-        "prob": 0.5731,
-        "tag": "(unvalidated)"
-      },
-      "actual": null
-    },
-    {
-      "uid": "match-51",
       "date": "2026-12-13",
       "kickoff": "2026-12-13T14:00:00",
       "league": "EPL",
@@ -1148,7 +1060,29 @@
       "actual": null
     },
     {
-      "uid": "match-52",
+      "uid": "match-48",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00",
+      "league": "EPL",
+      "home_team": "Brighton",
+      "away_team": "Everton",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Brighton to win",
+        "prob": 0.5562,
+        "unanimous": true,
+        "no_market": false
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "One or both teams kept clean",
+        "prob": 0.5731,
+        "tag": "(unvalidated)"
+      },
+      "actual": null
+    },
+    {
+      "uid": "match-49",
       "date": "2026-12-13",
       "kickoff": "2026-12-13T14:00:00",
       "league": "EPL",
@@ -1157,7 +1091,7 @@
       "best_1x2": {
         "pick": "A",
         "pick_text": "Nott'm Forest to win",
-        "prob": 0.3978,
+        "prob": 0.3977,
         "unanimous": false,
         "no_market": false
       },
@@ -1165,6 +1099,72 @@
         "market": "O/U",
         "pick_text": "Under 2.5 goals",
         "prob": 0.689,
+        "tag": ""
+      },
+      "actual": null
+    },
+    {
+      "uid": "match-50",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00",
+      "league": "Championship",
+      "home_team": "Lincoln",
+      "away_team": "Norwich",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Norwich to win",
+        "prob": 0.4569,
+        "unanimous": false,
+        "no_market": false
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.569,
+        "tag": ""
+      },
+      "actual": null
+    },
+    {
+      "uid": "match-51",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00",
+      "league": "Ligue 1",
+      "home_team": "Lorient",
+      "away_team": "Lille",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Lille to win",
+        "prob": 0.3796,
+        "unanimous": false,
+        "no_market": false
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.7678,
+        "tag": ""
+      },
+      "actual": null
+    },
+    {
+      "uid": "match-52",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00",
+      "league": "Serie A",
+      "home_team": "Inter",
+      "away_team": "Torino",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Inter to win",
+        "prob": 0.7876,
+        "unanimous": true,
+        "no_market": false
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.7981,
         "tag": ""
       },
       "actual": null
@@ -1201,14 +1201,14 @@
       "best_1x2": {
         "pick": "A",
         "pick_text": "Ath Bilbao to win",
-        "prob": 0.4162,
+        "prob": 0.4161,
         "unanimous": false,
         "no_market": false
       },
       "best_all": {
         "market": "O/U",
         "pick_text": "Under 2.5 goals",
-        "prob": 0.5425,
+        "prob": 0.5426,
         "tag": ""
       },
       "actual": null
@@ -1340,7 +1340,7 @@
       "best_all": {
         "market": "O/U",
         "pick_text": "Over 2.5 goals",
-        "prob": 0.774,
+        "prob": 0.7738,
         "tag": ""
       },
       "actual": null
@@ -1355,14 +1355,14 @@
       "best_1x2": {
         "pick": "A",
         "pick_text": "Aston Villa to win",
-        "prob": 0.4616,
+        "prob": 0.4615,
         "unanimous": true,
         "no_market": false
       },
       "best_all": {
         "market": "BTTS",
         "pick_text": "Both teams to score",
-        "prob": 0.667,
+        "prob": 0.6671,
         "tag": "(unvalidated)"
       },
       "actual": null
@@ -1384,57 +1384,13 @@
       "best_all": {
         "market": "O/U",
         "pick_text": "Under 2.5 goals",
-        "prob": 0.6304,
+        "prob": 0.6303,
         "tag": ""
       },
       "actual": null
     },
     {
       "uid": "match-63",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T17:30:00",
-      "league": "La Liga",
-      "home_team": "Sociedad",
-      "away_team": "Getafe",
-      "best_1x2": {
-        "pick": "H",
-        "pick_text": "Sociedad to win",
-        "prob": 0.5567,
-        "unanimous": true,
-        "no_market": false
-      },
-      "best_all": {
-        "market": "O/U",
-        "pick_text": "Under 2.5 goals",
-        "prob": 0.5717,
-        "tag": ""
-      },
-      "actual": null
-    },
-    {
-      "uid": "match-64",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T17:30:00",
-      "league": "Segunda Division",
-      "home_team": "Cordoba",
-      "away_team": "Castellon",
-      "best_1x2": {
-        "pick": "A",
-        "pick_text": "Castellon to win",
-        "prob": 0.4162,
-        "unanimous": false,
-        "no_market": false
-      },
-      "best_all": {
-        "market": "BTTS",
-        "pick_text": "Both teams to score",
-        "prob": 0.5818,
-        "tag": "(unvalidated)"
-      },
-      "actual": null
-    },
-    {
-      "uid": "match-65",
       "date": "2026-12-13",
       "kickoff": "2026-12-13T17:30:00",
       "league": "Segunda Division",
@@ -1451,6 +1407,50 @@
         "market": "O/U",
         "pick_text": "Under 2.5 goals",
         "prob": 0.7028,
+        "tag": ""
+      },
+      "actual": null
+    },
+    {
+      "uid": "match-64",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T17:30:00",
+      "league": "Segunda Division",
+      "home_team": "Cordoba",
+      "away_team": "Castellon",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Castellon to win",
+        "prob": 0.4163,
+        "unanimous": false,
+        "no_market": false
+      },
+      "best_all": {
+        "market": "BTTS",
+        "pick_text": "Both teams to score",
+        "prob": 0.5818,
+        "tag": "(unvalidated)"
+      },
+      "actual": null
+    },
+    {
+      "uid": "match-65",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T17:30:00",
+      "league": "La Liga",
+      "home_team": "Sociedad",
+      "away_team": "Getafe",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Sociedad to win",
+        "prob": 0.5567,
+        "unanimous": true,
+        "no_market": false
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Under 2.5 goals",
+        "prob": 0.5715,
         "tag": ""
       },
       "actual": null
@@ -1494,7 +1494,7 @@
       "best_all": {
         "market": "O/U",
         "pick_text": "Over 2.5 goals",
-        "prob": 0.6856,
+        "prob": 0.6855,
         "tag": ""
       },
       "actual": null
@@ -1509,7 +1509,7 @@
       "best_1x2": {
         "pick": "A",
         "pick_text": "Man United to win",
-        "prob": 0.4353,
+        "prob": 0.4352,
         "unanimous": true,
         "no_market": false
       },
@@ -1538,7 +1538,7 @@
       "best_all": {
         "market": "O/U",
         "pick_text": "Over 2.5 goals",
-        "prob": 0.7982,
+        "prob": 0.7983,
         "tag": ""
       },
       "actual": null
@@ -1560,7 +1560,7 @@
       "best_all": {
         "market": "BTTS",
         "pick_text": "Both teams to score",
-        "prob": 0.5929,
+        "prob": 0.5928,
         "tag": "(unvalidated)"
       },
       "actual": null
@@ -1591,28 +1591,6 @@
       "uid": "match-72",
       "date": "2026-12-13",
       "kickoff": "2026-12-13T20:00:00",
-      "league": "Segunda Division",
-      "home_team": "Valladolid",
-      "away_team": "Tenerife",
-      "best_1x2": {
-        "pick": "H",
-        "pick_text": "Valladolid to win",
-        "prob": 0.4541,
-        "unanimous": true,
-        "no_market": false
-      },
-      "best_all": {
-        "market": "AH",
-        "pick_text": "Tenerife covers AH -0.5",
-        "prob": 0.5824,
-        "tag": ""
-      },
-      "actual": null
-    },
-    {
-      "uid": "match-73",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T20:00:00",
       "league": "La Liga",
       "home_team": "Real Madrid",
       "away_team": "Osasuna",
@@ -1627,6 +1605,28 @@
         "market": "1X2",
         "pick_text": "Real Madrid to win",
         "prob": 0.819,
+        "tag": ""
+      },
+      "actual": null
+    },
+    {
+      "uid": "match-73",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T20:00:00",
+      "league": "Segunda Division",
+      "home_team": "Valladolid",
+      "away_team": "Tenerife",
+      "best_1x2": {
+        "pick": "H",
+        "pick_text": "Valladolid to win",
+        "prob": 0.4541,
+        "unanimous": true,
+        "no_market": false
+      },
+      "best_all": {
+        "market": "AH",
+        "pick_text": "Tenerife covers AH -0.5",
+        "prob": 0.5824,
         "tag": ""
       },
       "actual": null
@@ -1736,7 +1736,7 @@
       "best_all": {
         "market": "AH",
         "pick_text": "Hull covers AH +0.75",
-        "prob": 0.6543,
+        "prob": 0.6544,
         "tag": ""
       },
       "actual": null
@@ -1788,6 +1788,28 @@
     {
       "uid": "match-81",
       "date": "2026-12-18",
+      "kickoff": "2026-12-18T17:30:00",
+      "league": "Serie A",
+      "home_team": "Frosinone",
+      "away_team": "Lazio",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Lazio to win",
+        "prob": 0.4757,
+        "unanimous": false,
+        "no_market": true
+      },
+      "best_all": {
+        "market": "O/U",
+        "pick_text": "Over 2.5 goals",
+        "prob": 0.7719,
+        "tag": ""
+      },
+      "actual": null
+    },
+    {
+      "uid": "match-82",
+      "date": "2026-12-18",
       "kickoff": "2026-12-18T19:00:00",
       "league": "Eredivisie",
       "home_team": "Telstar",
@@ -1808,7 +1830,7 @@
       "actual": null
     },
     {
-      "uid": "match-82",
+      "uid": "match-83",
       "date": "2026-12-18",
       "kickoff": "2026-12-18T19:30:00",
       "league": "Bundesliga",
@@ -1830,7 +1852,29 @@
       "actual": null
     },
     {
-      "uid": "match-83",
+      "uid": "match-84",
+      "date": "2026-12-18",
+      "kickoff": "2026-12-18T19:45:00",
+      "league": "Serie A",
+      "home_team": "Lecce",
+      "away_team": "Inter",
+      "best_1x2": {
+        "pick": "A",
+        "pick_text": "Inter to win",
+        "prob": 0.7457,
+        "unanimous": true,
+        "no_market": true
+      },
+      "best_all": {
+        "market": "1X2",
+        "pick_text": "Inter to win",
+        "prob": 0.7457,
+        "tag": ""
+      },
+      "actual": null
+    },
+    {
+      "uid": "match-85",
       "date": "2026-12-18",
       "kickoff": "2026-12-18T20:00:00",
       "league": "Championship",
@@ -1846,7 +1890,7 @@
       "best_all": {
         "market": "O/U",
         "pick_text": "Under 2.5 goals",
-        "prob": 0.5526,
+        "prob": 0.5525,
         "tag": ""
       },
       "actual": null
