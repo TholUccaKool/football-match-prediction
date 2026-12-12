@@ -1901,7 +1901,14 @@
         "prob": 0.5636,
         "tag": "(unvalidated)"
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-66",
@@ -1923,7 +1930,14 @@
         "prob": 0.626,
         "tag": "(unvalidated)"
       },
-      "actual": null
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-67",
@@ -1945,7 +1959,14 @@
         "prob": 0.6274,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 3,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-68",
@@ -1967,7 +1988,14 @@
         "prob": 0.5477,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-69",
@@ -1989,7 +2017,14 @@
         "prob": 0.6155,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-70",
@@ -2011,7 +2046,14 @@
         "prob": 0.5233,
         "tag": "(unvalidated)"
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     }
   ]
 }

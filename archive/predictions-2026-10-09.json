@@ -721,7 +721,14 @@
         "pick_text": "Under 2.5 goals",
         "prob": 0.583
       },
-      "actual": null
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 5,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "legacy-28",

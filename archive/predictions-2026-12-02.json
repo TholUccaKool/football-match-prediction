@@ -1513,7 +1513,14 @@
         "pick_text": "Both teams to score",
         "prob": 0.564
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-19",
@@ -1532,7 +1539,14 @@
         "pick_text": "Both teams to score",
         "prob": 0.626
       },
-      "actual": null
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-20",
@@ -1551,7 +1565,14 @@
         "pick_text": "Birmingham City to win",
         "prob": 0.621
       },
-      "actual": null
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 3,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     }
   ]
 }

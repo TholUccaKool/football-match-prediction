@@ -23,7 +23,14 @@
         "prob": 0.5839,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-1",
@@ -45,7 +52,14 @@
         "prob": 0.5603,
         "tag": "(unvalidated)"
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-2",
@@ -67,7 +81,14 @@
         "prob": 0.5319,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-3",
@@ -89,7 +110,14 @@
         "prob": 0.7196,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-4",
@@ -111,7 +139,14 @@
         "prob": 0.6568,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-5",
@@ -133,7 +168,14 @@
         "prob": 0.5866,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-6",
@@ -155,7 +197,14 @@
         "prob": 0.6488,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 3,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-7",
@@ -177,7 +226,14 @@
         "prob": 0.6111,
         "tag": "(unvalidated)"
       },
-      "actual": null
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-8",
@@ -221,7 +277,14 @@
         "prob": 0.5949,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-10",
@@ -243,7 +306,14 @@
         "prob": 0.546,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-11",
@@ -265,7 +335,14 @@
         "prob": 0.5925,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-12",
@@ -287,7 +364,14 @@
         "prob": 0.6477,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-13",
@@ -309,7 +393,14 @@
         "prob": 0.6324,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-14",
@@ -331,7 +422,14 @@
         "prob": 0.6335,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "result": "H",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-15",
@@ -353,7 +451,14 @@
         "prob": 0.5692,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "result": "A",
+        "source": "matches.parquet",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-16",
@@ -375,7 +480,14 @@
         "prob": 0.7392,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "result": "A",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-17",
@@ -397,7 +509,14 @@
         "prob": 0.785,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "result": "A",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "hit",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-18",
@@ -419,7 +538,14 @@
         "prob": 0.5298,
         "tag": "(unvalidated)"
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-19",
@@ -441,7 +567,14 @@
         "prob": 0.657,
         "tag": "(unvalidated)"
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "result": "H",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-20",
@@ -463,7 +596,14 @@
         "prob": 0.6013,
         "tag": "(unvalidated)"
       },
-      "actual": null
+      "actual": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "result": "D",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "miss"
+      }
     },
     {
       "uid": "match-21",
@@ -485,7 +625,14 @@
         "prob": 0.5435,
         "tag": ""
       },
-      "actual": null
+      "actual": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "result": "D",
+        "source": "thesportsdb",
+        "best_1x2_outcome": "miss",
+        "best_all_outcome": "hit"
+      }
     },
     {
       "uid": "match-22",
