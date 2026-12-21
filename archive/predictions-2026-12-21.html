@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>The Second Opinion &middot; Predictions 2026-12-21</title>
+<style>:root {
+  --bg: #09090B;
+  --card: #161618;
+  --surface: #1C1C20;
+  --surface-hover: #222227;
+  --border: #262629;
+  --border-strong: #323238;
+  --text: #F4F4F5;
+  --text-sec: #A1A1AA;
+  --text-muted: #71717A;
+  --accent: #22C55E;
+  --accent-soft: rgba(34, 197, 94, 0.14);
+  --blue: #3B82F6;
+  --slate: #64748B;
+  --rose: #EF4444;
+  --amber: #F59E0B;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --indigo: #818CF8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); color: var(--text); }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.45;
+  min-height: 100vh;
+}
+.tnum { font-variant-numeric: tabular-nums; }
+.container { max-width: 860px; margin: 0 auto; padding: 0 14px 96px 14px; }
+
+/* ── Sticky Header ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(9, 9, 11, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.header-inner { max-width: 860px; margin: 0 auto; padding: 12px 14px 8px 14px; }
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand-block { display: flex; flex-direction: column; gap: 2px; }
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-dot {
+  width: 8px; height: 8px; border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+  display: inline-block;
+}
+.brand-meta { font-size: 0.74rem; color: var(--text-muted); }
+
+/* ── Archive Nav ── */
+.archive-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+.archive-nav-link {
+  color: var(--text-sec);
+  text-decoration: none;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-weight: 500;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.archive-nav-link:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface); }
+.archive-nav-link.disabled { opacity: 0.35; pointer-events: none; }
+.archive-nav-current {
+  color: var(--text);
+  font-weight: 600;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.archive-banner {
+  background: var(--amber-soft);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  color: #FDE68A;
+  border-radius: 10px;
+  padding: 9px 14px;
+  margin: 0 0 14px 0;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.archive-banner a { color: #FBBF24; font-weight: 600; text-decoration: none; }
+.archive-banner a:hover { text-decoration: underline; }
+
+/* ── Date Tabs ── */
+.date-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 0 4px 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.date-tabs::-webkit-scrollbar { display: none; }
+.date-tab {
+  flex-shrink: 0;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-sec);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.date-tab:hover { border-color: var(--border-strong); color: var(--text); }
+.date-tab.active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+  font-weight: 600;
+}
+.date-tab .tab-cnt { opacity: 0.65; margin-left: 3px; font-size: 0.74rem; }
+
+/* ── Demo Banner ── */
+.demo-banner {
+  background: var(--amber-soft);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #FDE68A;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 0.83rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.demo-pill {
+  background: var(--amber);
+  color: #09090B;
+  font-weight: 700;
+  font-size: 0.68rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+/* ── Filter Bar ── */
+.filter-bar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.pill-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  align-items: center;
+  padding-bottom: 2px;
+}
+.pill-row::-webkit-scrollbar { display: none; }
+.filter-pill {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-sec);
+  font-size: 0.77rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.filter-pill:hover { border-color: var(--border-strong); color: var(--text); }
+.filter-pill.active {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--accent);
+}
+.mode-pill.active {
+  background: var(--accent-soft);
+  color: #86EFAC;
+  border-color: rgba(34, 197, 94, 0.45);
+}
+.overconf-badge {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #FCD34D;
+  background: var(--amber-soft);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.overconf-badge.visible { display: inline-flex; }
+
+/* ── Mode Summary Strip (shown for 1X2 / All Markets mode) ── */
+.mode-panel {
+  display: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+.mode-panel.visible { display: block; }
+.mode-panel-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.mode-panel-title { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+.mode-panel-note { font-size: 0.75rem; color: var(--text-sec); margin-bottom: 10px; line-height: 1.45; }
+.pick-strip-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.pick-strip-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.pick-strip-item:hover { border-color: var(--border-strong); }
+.pick-strip-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pick-strip-match { color: var(--text-muted); font-size: 0.74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pick-strip-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; font-weight: 600; }
+.mkt-chip {
+  font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+  letter-spacing: 0.03em; flex-shrink: 0;
+}
+.mkt-1x2 { background: rgba(59, 130, 246, 0.2); color: #93C5FD; }
+.mkt-ou { background: rgba(245, 158, 11, 0.2); color: #FCD34D; }
+.mkt-btts { background: rgba(34, 197, 94, 0.2); color: #86EFAC; }
+.mkt-ah { background: rgba(129, 140, 248, 0.2); color: #C7D2FE; }
+
+/* ── Date Groups & League Cards ── */
+.date-group { display: none; }
+.date-group.active { display: block; }
+.league-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.league-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #121214;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-sec);
+  letter-spacing: 0.01em;
+}
+.league-cnt { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
+
+/* ── Zero-Clutter Match Row ── */
+.match-row-wrap { border-bottom: 1px solid var(--border); }
+.match-row-wrap:last-child { border-bottom: none; }
+.match-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr 20px;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.14s;
+}
+.match-row:hover { background: var(--surface-hover); }
+.match-row-wrap.open .match-row { background: var(--surface); }
+.team-side {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.team-side.home { justify-content: flex-end; text-align: right; }
+.team-side.away { justify-content: flex-start; text-align: left; }
+.team-name {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.team-shield { flex-shrink: 0; display: block; }
+.kickoff-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+}
+.kickoff-time {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-sec);
+}
+.day-offset-badge {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 4px;
+  margin-top: 2px;
+}
+.chevron {
+  width: 16px; height: 16px;
+  color: var(--text-muted);
+  transition: transform 0.2s ease, color 0.15s;
+  justify-self: end;
+}
+.match-row-wrap.open .chevron { transform: rotate(180deg); color: var(--text); }
+
+/* ── Click-to-Reveal Probability Drawer ── */
+.match-drawer {
+  display: none;
+  background: #111113;
+  border-top: 1px solid var(--border);
+  padding: 16px 14px 18px 14px;
+}
+.match-row-wrap.open .match-drawer { display: block; }
+.drawer-grid { display: flex; flex-direction: column; gap: 14px; }
+.drawer-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 13px;
+}
+.block-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.block-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-sec);
+}
+.no-odds-pill {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #FCD34D;
+  background: var(--amber-soft);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.agree-pill {
+  font-size: 0.7rem;
+  color: var(--text-sec);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* Block 1: 1X2 Bar + Table */
+.prob-bar-3 {
+  display: flex;
+  height: 26px;
+  border-radius: 6px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+.pseg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #fff;
+  min-width: 34px;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+.pseg-h { background: #2563EB; }
+.pseg-d { background: #52525B; }
+.pseg-a { background: #DC2626; }
+.prob-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+.prob-table th {
+  text-align: right;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  padding: 4px 6px 6px 6px;
+  border-bottom: 1px solid var(--border);
+}
+.prob-table th:first-child, .prob-table td:first-child { text-align: left; padding-left: 2px; }
+.prob-table td {
+  text-align: right;
+  padding: 5px 6px;
+  color: var(--text-sec);
+  border-bottom: 1px solid rgba(38, 38, 41, 0.6);
+}
+.prob-table tr:last-child td { border-bottom: none; }
+.prob-table tr.row-consensus td { color: var(--text); font-weight: 600; background: rgba(255,255,255,0.03); }
+.prob-table tr.row-edge td { font-weight: 600; }
+.edge-pos { color: #4ADE80 !important; }
+.edge-neg { color: #F87171 !important; }
+.edge-flat { color: var(--text-muted) !important; }
+
+/* Block 2: Derived Markets */
+.derived-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.derived-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+.derived-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.derived-name { font-size: 0.75rem; font-weight: 600; color: var(--text); }
+.unval-tag {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #FCD34D;
+  background: var(--amber-soft);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.two-bar {
+  display: flex;
+  height: 20px;
+  border-radius: 5px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 5px;
+}
+.two-bar .pseg { font-size: 0.68rem; min-width: 28px; }
+.seg-over { background: #D97706; }
+.seg-under { background: #4F46E5; }
+.seg-yes { background: #16A34A; }
+.seg-no { background: #DC2626; }
+.seg-cover { background: #2563EB; }
+.seg-push { background: #52525B; }
+.seg-lose { background: #DC2626; }
+.derived-sub { font-size: 0.71rem; color: var(--text-muted); }
+
+/* Block 3: Top 5 Correct Scorelines */
+.score-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+.score-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.score-pill strong { color: var(--text); font-weight: 700; }
+.score-pill span { color: var(--text-sec); font-size: 0.74rem; }
+
+/* Block 4: Second-Opinion Pick Comparison */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.compare-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.compare-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.compare-pick { font-size: 0.88rem; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.compare-meta { font-size: 0.73rem; color: var(--text-sec); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.actual-strip {
+  margin-top: 10px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-sec);
+}
+.actual-strip strong { color: var(--text); }
+
+/* ── Archive Backfill & Forward-Test Tracker ── */
+.ft-score {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #86EFAC;
+  background: var(--accent-soft);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  border-radius: 6px;
+  padding: 2px 7px;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.outcome-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.outcome-hit {
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ADE80;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+.outcome-miss {
+  background: rgba(239, 68, 68, 0.18);
+  color: #F87171;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+.outcome-push {
+  background: rgba(148, 163, 184, 0.18);
+  color: #CBD5E1;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+.forward-test-banner {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin: 0 0 14px 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.ft-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.ft-banner-title { font-weight: 700; font-size: 0.84rem; color: var(--text); }
+.ft-banner-count { font-size: 0.74rem; color: var(--text-sec); }
+.ft-banner-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 0.79rem;
+  color: #E4E4E7;
+  margin-bottom: 5px;
+}
+.ft-banner-caveat { font-size: 0.72rem; color: var(--text-sec); }
+
+/* ── Full-Weight Calibration & Market Reality Card ── */
+.calibration-card {
+  margin-top: 24px;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--amber);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.calibration-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.calibration-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.cal-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.79rem;
+  color: var(--text-sec);
+  line-height: 1.45;
+}
+.cal-item strong { color: var(--text); display: block; margin-bottom: 2px; font-size: 0.8rem; }
+
+/* ── Commercial-Ready 18+ Footer ── */
+.site-footer {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.5;
+}
+.footer-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.age-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text);
+  border: 1.5px solid var(--text-sec);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+.footer-heading { font-weight: 600; color: var(--text-sec); }
+
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* ── Second-Opinion Slip Generator (Auto-Slips) ── */
+.slip-gen-card {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 13px 14px;
+  margin-bottom: 16px;
+}
+.slip-gen-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+.slip-gen-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.slip-gen-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.slip-gen-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 11px;
+}
+.slip-mode-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-sec);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.slip-mode-btn:hover { border-color: var(--border-strong); color: var(--text); }
+.slip-mode-btn.active {
+  background: var(--accent-soft);
+  color: #86EFAC;
+  border-color: rgba(34, 197, 94, 0.45);
+}
+.slip-mode-btn.active.warn-mode {
+  background: var(--amber-soft);
+  color: #FCD34D;
+  border-color: rgba(245, 158, 11, 0.45);
+}
+.slip-btts-toggle {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: var(--text-sec);
+  cursor: pointer;
+  margin-left: 4px;
+  user-select: none;
+}
+.slip-btts-toggle.visible { display: inline-flex; }
+.slip-btts-toggle input { accent-color: var(--amber); cursor: pointer; }
+.slip-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 10px;
+}
+.slip-preset {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.slip-preset-top { display: flex; flex-direction: column; gap: 3px; }
+.slip-preset-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #86EFAC;
+}
+.slip-preset-badge.warn { color: #FCD34D; }
+.slip-preset-badge.fun { color: #C7D2FE; }
+.slip-preset-name { font-size: 0.84rem; font-weight: 700; color: var(--text); }
+.slip-preset-legs {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 2px 0;
+}
+.slip-preset-leg {
+  font-size: 0.75rem;
+  color: var(--text);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(38, 38, 41, 0.7);
+}
+.slip-preset-leg:last-child { border-bottom: none; padding-bottom: 0; }
+.slip-preset-leg-meta { color: var(--text-muted); font-size: 0.7rem; display: block; }
+.slip-preset-metrics {
+  background: rgba(9, 9, 11, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 9px;
+  font-size: 0.74rem;
+  color: var(--text-sec);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.slip-preset-metrics strong { color: var(--text); }
+.slip-preset-warn {
+  font-size: 0.69rem;
+  color: #FCD34D;
+  line-height: 1.38;
+}
+.slip-preset-empty {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  padding: 8px 0;
+}
+.slip-load-btn {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  background: var(--accent-soft);
+  color: #86EFAC;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.slip-load-btn:hover { background: rgba(34, 197, 94, 0.24); color: #DCFCE7; }
+
+/* ── + Slip Tap Buttons inside Match Drawers ── */
+.slip-pick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(38, 38, 41, 0.7);
+}
+.slip-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-sec);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.slip-add-btn:hover { border-color: var(--accent); color: var(--text); }
+.slip-add-btn.in-slip {
+  background: var(--accent-soft);
+  border-color: rgba(34, 197, 94, 0.55);
+  color: #86EFAC;
+}
+.derived-slip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+/* ── Calibration Tags ── */
+.cal-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.cal-good { background: rgba(34, 197, 94, 0.16); color: #86EFAC; border: 1px solid rgba(34, 197, 94, 0.35); }
+.cal-warn { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.35); }
+.cal-unval { background: rgba(239, 68, 68, 0.16); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+/* ── Sticky Bottom My Slip Bar & Drawer ── */
+.my-slip-shell {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+.my-slip-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 14px 10px 14px;
+  pointer-events: auto;
+}
+.my-slip-panel {
+  background: rgba(22, 22, 24, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+.my-slip-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  user-select: none;
+}
+.my-slip-bar:hover { background: rgba(34, 34, 39, 0.7); }
+.my-slip-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.my-slip-title { font-size: 0.84rem; font-weight: 700; color: var(--text); }
+.my-slip-count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: #86EFAC;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.my-slip-count.empty {
+  background: var(--surface);
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+.my-slip-summary {
+  font-size: 0.76rem;
+  color: var(--text-sec);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.my-slip-summary strong { color: var(--text); }
+.my-slip-drawer {
+  display: none;
+  border-top: 1px solid var(--border);
+  padding: 11px 14px 13px 14px;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+.my-slip-panel.open .my-slip-drawer { display: block; }
+.my-slip-panel.open .my-slip-chev { transform: rotate(180deg); color: var(--text); }
+.my-slip-chev {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+.my-slip-legs {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.my-slip-leg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+}
+.my-slip-leg-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.my-slip-leg-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.my-slip-leg-match { font-size: 0.72rem; color: var(--text-muted); }
+.my-slip-leg-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.my-slip-remove {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  color: var(--text-sec);
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.my-slip-remove:hover { border-color: var(--rose); color: #FCA5A5; }
+.my-slip-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.my-slip-caveat { font-size: 0.71rem; color: var(--text-sec); max-width: 620px; line-height: 1.4; }
+.my-slip-clear {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.14);
+  color: #FCA5A5;
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.my-slip-clear:hover { background: rgba(239, 68, 68, 0.25); }
+
+@media (max-width: 540px) {
+  .match-row { padding: 12px 10px; gap: 7px; grid-template-columns: 1fr auto 1fr 16px; }
+  .team-name { font-size: 0.82rem; }
+  .team-shield { width: 21px; height: 23px; }
+  .kickoff-cell { min-width: 46px; }
+  .slip-presets-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<div class="header-top">
+<div class="brand-block"><div class="brand-title"><span class="brand-dot"></span>The Second Opinion</div><div class="brand-meta tnum">Generated 2026-12-21 16:46 &middot; 17 matches across 4 day(s)</div></div>
+<!-- ARCHIVE_NAV_START --><nav class="archive-nav" id="archive-nav" data-current-date="2026-12-21" data-is-archive="true"><a class="archive-nav-link tnum" href="predictions-2026-12-18.html">&larr; Dec 18</a><a class="archive-nav-link" href="../index.html">Latest</a><span class="archive-nav-link disabled">Next &rarr;</span></nav><!-- ARCHIVE_NAV_END -->
+</div>
+<div class="date-tabs" role="tablist">
+<button type="button" class="date-tab tnum" data-date="2026-12-21" onclick="switchDate('2026-12-21')">Today<span class="tab-cnt">(5)</span></button>
+<button type="button" class="date-tab tnum" data-date="2026-12-22" onclick="switchDate('2026-12-22')">Tomorrow<span class="tab-cnt">(2)</span></button>
+<button type="button" class="date-tab tnum" data-date="2026-12-26" onclick="switchDate('2026-12-26')">Sat 26 Dec<span class="tab-cnt">(6)</span></button>
+<button type="button" class="date-tab tnum" data-date="2026-12-27" onclick="switchDate('2026-12-27')">Sun 27 Dec<span class="tab-cnt">(4)</span></button>
+</div>
+</div></header>
+<main class="container">
+<!-- ARCHIVE_BANNER_START --><div class="archive-banner"><span>Archived prediction round from <strong>Dec 21, 2026</strong></span><a href="../index.html">View latest predictions &rarr;</a></div><!-- ARCHIVE_BANNER_END -->
+<!-- FORWARD_TEST_START --><!-- FORWARD_TEST_END -->
+<div class="filter-bar">
+<div class="pill-row" id="league-pills"></div>
+<div class="pill-row"><button type="button" class="filter-pill mode-pill active" data-mode="all" onclick="setMode('all')">All Fixtures</button><button type="button" class="filter-pill mode-pill" data-mode="1x2" onclick="setMode('1x2')">Best-Calibrated (1X2 Only)</button><button type="button" class="filter-pill mode-pill" data-mode="all_markets" onclick="setMode('all_markets')">Best Pick (All Markets)</button><span class="overconf-badge" id="overconf-badge">~7pp overconfident</span></div>
+</div>
+<section class="mode-panel" id="mode-panel-1x2">
+<div class="mode-panel-hdr"><span class="mode-panel-title">Best-Calibrated Picks (1X2 Only)</span></div>
+<p class="mode-panel-note">Well-calibrated 1X2 baseline (50.5% stated vs 51.3% actual in 8-season backtest). Click any row to jump to its full breakdown.</p>
+<ul class="pick-strip-list">
+<li class="pick-strip-item" data-date="2026-12-22" data-league="Primeira Liga" onclick="jumpToMatch('match-6')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Sp Lisbon to win</span><span class="pick-strip-match">(Sp Lisbon vs Estoril)</span></div><div class="pick-strip-right tnum">84.8%</div></li>
+<li class="pick-strip-item" data-date="2026-12-21" data-league="Primeira Liga" onclick="jumpToMatch('match-0')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Benfica to win</span><span class="pick-strip-match">(Rio Ave vs Benfica)</span></div><div class="pick-strip-right tnum">81.4%</div></li>
+<li class="pick-strip-item" data-date="2026-12-27" data-league="EPL" onclick="jumpToMatch('match-16')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Arsenal to win</span><span class="pick-strip-match">(Crystal Palace vs Arsenal)</span></div><div class="pick-strip-right tnum">68.9%</div></li>
+<li class="pick-strip-item" data-date="2026-12-21" data-league="Primeira Liga" onclick="jumpToMatch('match-4')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Porto to win</span><span class="pick-strip-match">(Famalicao vs Porto)</span></div><div class="pick-strip-right tnum">64.4%</div></li>
+<li class="pick-strip-item" data-date="2026-12-22" data-league="Primeira Liga" onclick="jumpToMatch('match-5')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Sp Braga to win</span><span class="pick-strip-match">(Sp Braga vs Academico Viseu)</span></div><div class="pick-strip-right tnum">58.4%</div></li>
+<li class="pick-strip-item" data-date="2026-12-27" data-league="Primeira Liga" onclick="jumpToMatch('match-14')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Santa Clara to win</span><span class="pick-strip-match">(Santa Clara vs Estrela)</span></div><div class="pick-strip-right tnum">56.4%</div></li>
+<li class="pick-strip-item" data-date="2026-12-26" data-league="Championship" onclick="jumpToMatch('match-11')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>West Ham to win</span><span class="pick-strip-match">(West Ham vs Norwich)</span></div><div class="pick-strip-right tnum">53.1%</div></li>
+<li class="pick-strip-item" data-date="2026-12-26" data-league="Championship" onclick="jumpToMatch('match-10')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Wolves to win</span><span class="pick-strip-match">(Wolves vs Swansea)</span></div><div class="pick-strip-right tnum">51.1%</div></li>
+<li class="pick-strip-item" data-date="2026-12-26" data-league="EPL" onclick="jumpToMatch('match-12')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Man City to win</span><span class="pick-strip-match">(Newcastle vs Man City)</span></div><div class="pick-strip-right tnum">50.0%</div></li>
+<li class="pick-strip-item" data-date="2026-12-26" data-league="EPL" onclick="jumpToMatch('match-7')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Everton to win</span><span class="pick-strip-match">(Everton vs Sunderland)</span></div><div class="pick-strip-right tnum">47.6%</div></li>
+<li class="pick-strip-item" data-date="2026-12-27" data-league="EPL" onclick="jumpToMatch('match-13')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Chelsea to win</span><span class="pick-strip-match">(Coventry vs Chelsea)</span></div><div class="pick-strip-right tnum">47.0%</div></li>
+<li class="pick-strip-item" data-date="2026-12-26" data-league="EPL" onclick="jumpToMatch('match-8')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Brighton to win</span><span class="pick-strip-match">(Fulham vs Brighton)</span></div><div class="pick-strip-right tnum">44.7%</div></li>
+<li class="pick-strip-item" data-date="2026-12-27" data-league="EPL" onclick="jumpToMatch('match-15')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Man United to win</span><span class="pick-strip-match">(Man United vs Nott&#x27;m Forest)</span></div><div class="pick-strip-right tnum">44.0%</div></li>
+<li class="pick-strip-item" data-date="2026-12-21" data-league="EPL" onclick="jumpToMatch('match-2')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Chelsea to win</span><span class="pick-strip-match">(Chelsea vs Aston Villa)</span></div><div class="pick-strip-right tnum">43.5%</div></li>
+<li class="pick-strip-item" data-date="2026-12-21" data-league="La Liga" onclick="jumpToMatch('match-3')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Ath Bilbao to win</span><span class="pick-strip-match">(Ath Bilbao vs Betis)</span></div><div class="pick-strip-right tnum">42.5%</div></li>
+<li class="pick-strip-item" data-date="2026-12-21" data-league="Segunda Division" onclick="jumpToMatch('match-1')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Celta B to win</span><span class="pick-strip-match">(Celta B vs Eldense)</span></div><div class="pick-strip-right tnum">40.5%</div></li>
+<li class="pick-strip-item" data-date="2026-12-26" data-league="Championship" onclick="jumpToMatch('match-9')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Millwall to win</span><span class="pick-strip-match">(Cardiff vs Millwall)</span></div><div class="pick-strip-right tnum">38.0%</div></li>
+</ul></section>
+<section class="mode-panel" id="mode-panel-all">
+<div class="mode-panel-hdr"><span class="mode-panel-title">Best Pick Every Match (All Markets)</span><span class="overconf-badge visible">~7pp overconfident</span></div>
+<p class="mode-panel-note">Secondary markets (O/U, BTTS, AH) come from a single Dixon-Coles grid and run ~7pp hot on average (stated ~65% vs ~58% actual). BTTS is unvalidated against bookmaker odds.</p>
+<ul class="pick-strip-list">
+<li class="pick-strip-item" data-date="2026-12-22" data-league="Primeira Liga" onclick="jumpToMatch('match-6')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Sp Lisbon to win</span><span class="pick-strip-match">(Sp Lisbon vs Estoril)</span></div><div class="pick-strip-right tnum">84.8%</div></li>
+<li class="pick-strip-item" data-date="2026-12-21" data-league="Primeira Liga" onclick="jumpToMatch('match-0')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Benfica to win</span><span class="pick-strip-match">(Rio Ave vs Benfica)</span></div><div class="pick-strip-right tnum">81.4%</div></li>
+<li class="pick-strip-item" data-date="2026-12-27" data-league="EPL" onclick="jumpToMatch('match-13')"><div class="pick-strip-left"><span class="mkt-chip mkt-ou">O/U</span><span>Over 2.5 goals</span><span class="pick-strip-match">(Coventry vs Chelsea)</span></div><div class="pick-strip-right tnum">73.8%</div></li>
+<li class="pick-strip-item" data-date="2026-12-21" data-league="EPL" onclick="jumpToMatch('match-2')"><div class="pick-strip-left"><span class="mkt-chip mkt-ou">O/U</span><span>Over 2.5 goals</span><span class="pick-strip-match">(Chelsea vs Aston Villa)</span></div><div class="pick-strip-right tnum">73.0%</div></li>
+<li class="pick-strip-item" data-date="2026-12-26" data-league="Championship" onclick="jumpToMatch('match-9')"><div class="pick-strip-left"><span class="mkt-chip mkt-btts">BTTS</span><span>Both teams to score</span><span class="pick-strip-match">(Cardiff vs Millwall)</span> <span class="unval-tag">unvalidated</span></div><div class="pick-strip-right tnum">70.1%</div></li>
+<li class="pick-strip-item" data-date="2026-12-27" data-league="EPL" onclick="jumpToMatch('match-16')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Arsenal to win</span><span class="pick-strip-match">(Crystal Palace vs Arsenal)</span></div><div class="pick-strip-right tnum">68.9%</div></li>
+<li class="pick-strip-item" data-date="2026-12-26" data-league="Championship" onclick="jumpToMatch('match-11')"><div class="pick-strip-left"><span class="mkt-chip mkt-ou">O/U</span><span>Over 2.5 goals</span><span class="pick-strip-match">(West Ham vs Norwich)</span></div><div class="pick-strip-right tnum">66.6%</div></li>
+<li class="pick-strip-item" data-date="2026-12-21" data-league="Primeira Liga" onclick="jumpToMatch('match-4')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Porto to win</span><span class="pick-strip-match">(Famalicao vs Porto)</span></div><div class="pick-strip-right tnum">64.4%</div></li>
+<li class="pick-strip-item" data-date="2026-12-26" data-league="EPL" onclick="jumpToMatch('match-7')"><div class="pick-strip-left"><span class="mkt-chip mkt-ou">O/U</span><span>Under 2.5 goals</span><span class="pick-strip-match">(Everton vs Sunderland)</span></div><div class="pick-strip-right tnum">64.3%</div></li>
+<li class="pick-strip-item" data-date="2026-12-26" data-league="EPL" onclick="jumpToMatch('match-8')"><div class="pick-strip-left"><span class="mkt-chip mkt-ou">O/U</span><span>Under 2.5 goals</span><span class="pick-strip-match">(Fulham vs Brighton)</span></div><div class="pick-strip-right tnum">63.7%</div></li>
+<li class="pick-strip-item" data-date="2026-12-21" data-league="Segunda Division" onclick="jumpToMatch('match-1')"><div class="pick-strip-left"><span class="mkt-chip mkt-btts">BTTS</span><span>Both teams to score</span><span class="pick-strip-match">(Celta B vs Eldense)</span> <span class="unval-tag">unvalidated</span></div><div class="pick-strip-right tnum">60.5%</div></li>
+<li class="pick-strip-item" data-date="2026-12-26" data-league="EPL" onclick="jumpToMatch('match-12')"><div class="pick-strip-left"><span class="mkt-chip mkt-btts">BTTS</span><span>Both teams to score</span><span class="pick-strip-match">(Newcastle vs Man City)</span> <span class="unval-tag">unvalidated</span></div><div class="pick-strip-right tnum">59.8%</div></li>
+<li class="pick-strip-item" data-date="2026-12-21" data-league="La Liga" onclick="jumpToMatch('match-3')"><div class="pick-strip-left"><span class="mkt-chip mkt-ah">AH</span><span>Betis covers AH -0.5</span><span class="pick-strip-match">(Ath Bilbao vs Betis)</span></div><div class="pick-strip-right tnum">59.0%</div></li>
+<li class="pick-strip-item" data-date="2026-12-22" data-league="Primeira Liga" onclick="jumpToMatch('match-5')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Sp Braga to win</span><span class="pick-strip-match">(Sp Braga vs Academico Viseu)</span></div><div class="pick-strip-right tnum">58.4%</div></li>
+<li class="pick-strip-item" data-date="2026-12-27" data-league="EPL" onclick="jumpToMatch('match-15')"><div class="pick-strip-left"><span class="mkt-chip mkt-btts">BTTS</span><span>Both teams to score</span><span class="pick-strip-match">(Man United vs Nott&#x27;m Forest)</span> <span class="unval-tag">unvalidated</span></div><div class="pick-strip-right tnum">58.4%</div></li>
+<li class="pick-strip-item" data-date="2026-12-27" data-league="Primeira Liga" onclick="jumpToMatch('match-14')"><div class="pick-strip-left"><span class="mkt-chip mkt-1x2">1X2</span><span>Santa Clara to win</span><span class="pick-strip-match">(Santa Clara vs Estrela)</span></div><div class="pick-strip-right tnum">56.4%</div></li>
+<li class="pick-strip-item" data-date="2026-12-26" data-league="Championship" onclick="jumpToMatch('match-10')"><div class="pick-strip-left"><span class="mkt-chip mkt-btts">BTTS</span><span>Both teams to score</span><span class="pick-strip-match">(Wolves vs Swansea)</span> <span class="unval-tag">unvalidated</span></div><div class="pick-strip-right tnum">51.6%</div></li>
+</ul></section>
+<section class="slip-gen-card" id="slip-gen-card" aria-label="Second-Opinion Slip Generator"><div class="slip-gen-hdr"><div class="slip-gen-title">Second-Opinion Slip Generator</div><span class="slip-gen-sub tnum" id="slip-gen-sub"></span></div><div class="slip-gen-controls"><button type="button" class="slip-mode-btn active" data-slip-mode="1x2" onclick="setSlipMode('1x2')">Calibrated 1X2 Only (Recommended)</button><button type="button" class="slip-mode-btn warn-mode" data-slip-mode="all_markets" onclick="setSlipMode('all_markets')">All Markets (~7pp overconfident)</button><label class="slip-btts-toggle" id="slip-btts-toggle"><input type="checkbox" onchange="toggleSlipBtts(this.checked)"> Include unvalidated BTTS</label></div><div class="slip-presets-grid" id="slip-presets-grid"></div></section>
+<div class="date-group" id="day-2026-12-21">
+<section class="league-card" data-league="EPL" data-league-short="EPL"><div class="league-hdr"><span>England - Premier League</span><span class="league-cnt tnum">1</span></div>
+<div class="match-row-wrap" id="match-2">
+<div class="match-row" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this);}"><div class="team-side home"><span class="team-name">Chelsea</span><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">CHE</text></svg></div><div class="kickoff-cell"><span class="kickoff-time tnum">20:00</span></div><div class="team-side away"><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#164e3b" stroke="#34d399" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">AVI</text></svg><span class="team-name">Aston Villa</span></div><svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="match-drawer">
+<div class="drawer-grid">
+<div class="drawer-block">
+<div class="block-hdr">
+<span class="block-title">1X2 Consensus vs Market</span>
+<span class="agree-pill">all sources agree</span>
+</div>
+<div class="prob-bar-3 tnum"><div class="pseg pseg-h" style="width:43.5%">H 43.5%</div><div class="pseg pseg-d" style="width:25.7%">D 25.7%</div><div class="pseg pseg-a" style="width:30.8%">A 30.8%</div></div>
+<table class="prob-table tnum"><thead><tr><th>Source</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>
+<tr><td>Elo</td><td>36.5%</td><td>28.0%</td><td>35.5%</td></tr>
+<tr><td>Dixon-Coles</td><td>43.7%</td><td>21.6%</td><td>34.7%</td></tr>
+<tr><td>XGBoost</td><td>46.2%</td><td>28.2%</td><td>25.6%</td></tr>
+<tr class="row-consensus"><td>Consensus</td><td>43.5%</td><td>25.7%</td><td>30.8%</td></tr>
+<tr><td>Book Fair</td><td>47.6%</td><td>24.8%</td><td>27.6%</td></tr>
+<tr class="row-edge"><td>Edge</td><td class="tnum edge-neg">-4.1pp</td><td class="tnum edge-pos">+0.9pp</td><td class="tnum edge-pos">+3.3pp</td></tr>
+</tbody></table>
+<div class="slip-pick-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-2" data-slip-key="1x2_H" onclick="toggleSlipLeg('match-2','1x2_H',event)">+ Slip Chelsea (43%)</button><button type="button" class="slip-add-btn" data-slip-match="match-2" data-slip-key="1x2_D" onclick="toggleSlipLeg('match-2','1x2_D',event)">+ Slip Draw (26%)</button><button type="button" class="slip-add-btn" data-slip-match="match-2" data-slip-key="1x2_A" onclick="toggleSlipLeg('match-2','1x2_A',event)">+ Slip Aston Villa (31%)</button></div>
+</div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>
+<div class="derived-grid">
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div><div class="two-bar tnum"><div class="pseg seg-over" style="width:73.0%">O 73%</div><div class="pseg seg-under" style="width:27.0%">U 27%</div></div><div class="derived-sub tnum">Book Fair: Over 60.9% / Under 39.1%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-2" data-slip-key="ou_over" onclick="toggleSlipLeg('match-2','ou_over',event)">+ Slip Over 2.5</button><button type="button" class="slip-add-btn" data-slip-match="match-2" data-slip-key="ou_under" onclick="toggleSlipLeg('match-2','ou_under',event)">+ Slip Under 2.5</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span><span class="unval-tag">No odds &middot; unvalidated</span></div><div class="two-bar tnum"><div class="pseg seg-yes" style="width:72.3%">Yes 72%</div><div class="pseg seg-no" style="width:27.7%">No 28%</div></div><div class="derived-sub tnum">Yes 72.3% / No 27.7%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-2" data-slip-key="btts_yes" onclick="toggleSlipLeg('match-2','btts_yes',event)">+ Slip BTTS Yes</button><button type="button" class="slip-add-btn" data-slip-match="match-2" data-slip-key="btts_no" onclick="toggleSlipLeg('match-2','btts_no',event)">+ Slip BTTS No</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Asian Handicap (-0.5)</span></div><div class="two-bar tnum"><div class="pseg seg-cover" style="width:43.7%">H 44%</div><div class="pseg seg-lose" style="width:56.3%">A 56%</div></div><div class="derived-sub tnum">Book Fair: Home 48.3% / Away 51.7%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-2" data-slip-key="ah_home" onclick="toggleSlipLeg('match-2','ah_home',event)">+ Slip Home AH</button><button type="button" class="slip-add-btn" data-slip-match="match-2" data-slip-key="ah_away" onclick="toggleSlipLeg('match-2','ah_away',event)">+ Slip Away AH</button></div></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>
+<div class="score-pills tnum">
+<div class="score-pill"><strong>1-1</strong><span>8.3%</span></div>
+<div class="score-pill"><strong>2-1</strong><span>8.1%</span></div>
+<div class="score-pill"><strong>2-2</strong><span>7.2%</span></div>
+<div class="score-pill"><strong>1-2</strong><span>7.2%</span></div>
+<div class="score-pill"><strong>3-1</strong><span>5.4%</span></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>
+<div class="compare-grid">
+<div class="compare-card"><div class="compare-label">Best-Calibrated Pick (1X2 Only)</div><div class="compare-pick">Chelsea to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>43.5%</strong> &middot; all sources agree</div></div>
+<div class="compare-card"><div class="compare-label">Best Pick (All Markets)</div><div class="compare-pick">Over 2.5 goals</div><div class="compare-meta tnum"><span class="mkt-chip mkt-ou">O/U</span><strong>73.0%</strong> &middot; ~7pp overconfident</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="league-card" data-league="La Liga" data-league-short="La Liga"><div class="league-hdr"><span>Spain - La Liga</span><span class="league-cnt tnum">1</span></div>
+<div class="match-row-wrap" id="match-3">
+<div class="match-row" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this);}"><div class="team-side home"><span class="team-name">Ath Bilbao</span><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#4c1d24" stroke="#f87171" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">ABI</text></svg></div><div class="kickoff-cell"><span class="kickoff-time tnum">20:00</span></div><div class="team-side away"><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#4a1d3f" stroke="#f472b6" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">BET</text></svg><span class="team-name">Betis</span></div><svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="match-drawer">
+<div class="drawer-grid">
+<div class="drawer-block">
+<div class="block-hdr">
+<span class="block-title">1X2 Consensus vs Market</span>
+<span class="agree-pill">sources split: 3 Home, 1 Away</span>
+</div>
+<div class="prob-bar-3 tnum"><div class="pseg pseg-h" style="width:42.5%">H 42.5%</div><div class="pseg pseg-d" style="width:26.4%">D 26.4%</div><div class="pseg pseg-a" style="width:31.1%">A 31.1%</div></div>
+<table class="prob-table tnum"><thead><tr><th>Source</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>
+<tr><td>Elo</td><td>31.1%</td><td>27.8%</td><td>41.1%</td></tr>
+<tr><td>Dixon-Coles</td><td>41.0%</td><td>25.5%</td><td>33.5%</td></tr>
+<tr><td>XGBoost</td><td>49.0%</td><td>27.1%</td><td>24.0%</td></tr>
+<tr class="row-consensus"><td>Consensus</td><td>42.5%</td><td>26.4%</td><td>31.1%</td></tr>
+<tr><td>Book Fair</td><td>49.1%</td><td>25.2%</td><td>25.7%</td></tr>
+<tr class="row-edge"><td>Edge</td><td class="tnum edge-neg">-6.6pp</td><td class="tnum edge-pos">+1.2pp</td><td class="tnum edge-pos">+5.4pp</td></tr>
+</tbody></table>
+<div class="slip-pick-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-3" data-slip-key="1x2_H" onclick="toggleSlipLeg('match-3','1x2_H',event)">+ Slip Ath Bilbao (43%)</button><button type="button" class="slip-add-btn" data-slip-match="match-3" data-slip-key="1x2_D" onclick="toggleSlipLeg('match-3','1x2_D',event)">+ Slip Draw (26%)</button><button type="button" class="slip-add-btn" data-slip-match="match-3" data-slip-key="1x2_A" onclick="toggleSlipLeg('match-3','1x2_A',event)">+ Slip Betis (31%)</button></div>
+</div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>
+<div class="derived-grid">
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div><div class="two-bar tnum"><div class="pseg seg-over" style="width:54.3%">O 54%</div><div class="pseg seg-under" style="width:45.7%">U 46%</div></div><div class="derived-sub tnum">Book Fair: Over 55.9% / Under 44.1%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-3" data-slip-key="ou_over" onclick="toggleSlipLeg('match-3','ou_over',event)">+ Slip Over 2.5</button><button type="button" class="slip-add-btn" data-slip-match="match-3" data-slip-key="ou_under" onclick="toggleSlipLeg('match-3','ou_under',event)">+ Slip Under 2.5</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span><span class="unval-tag">No odds &middot; unvalidated</span></div><div class="two-bar tnum"><div class="pseg seg-yes" style="width:57.9%">Yes 58%</div><div class="pseg seg-no" style="width:42.1%">No 42%</div></div><div class="derived-sub tnum">Yes 57.9% / No 42.1%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-3" data-slip-key="btts_yes" onclick="toggleSlipLeg('match-3','btts_yes',event)">+ Slip BTTS Yes</button><button type="button" class="slip-add-btn" data-slip-match="match-3" data-slip-key="btts_no" onclick="toggleSlipLeg('match-3','btts_no',event)">+ Slip BTTS No</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Asian Handicap (-0.5)</span></div><div class="two-bar tnum"><div class="pseg seg-cover" style="width:41.0%">H 41%</div><div class="pseg seg-lose" style="width:59.0%">A 59%</div></div><div class="derived-sub tnum">Book Fair: Home 49.9% / Away 50.1%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-3" data-slip-key="ah_home" onclick="toggleSlipLeg('match-3','ah_home',event)">+ Slip Home AH</button><button type="button" class="slip-add-btn" data-slip-match="match-3" data-slip-key="ah_away" onclick="toggleSlipLeg('match-3','ah_away',event)">+ Slip Away AH</button></div></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>
+<div class="score-pills tnum">
+<div class="score-pill"><strong>1-1</strong><span>12.0%</span></div>
+<div class="score-pill"><strong>2-1</strong><span>8.8%</span></div>
+<div class="score-pill"><strong>1-0</strong><span>8.4%</span></div>
+<div class="score-pill"><strong>1-2</strong><span>7.9%</span></div>
+<div class="score-pill"><strong>0-1</strong><span>7.4%</span></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>
+<div class="compare-grid">
+<div class="compare-card"><div class="compare-label">Best-Calibrated Pick (1X2 Only)</div><div class="compare-pick">Ath Bilbao to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>42.5%</strong> &middot; sources split: 3 Home, 1 Away</div></div>
+<div class="compare-card"><div class="compare-label">Best Pick (All Markets)</div><div class="compare-pick">Betis covers AH -0.5</div><div class="compare-meta tnum"><span class="mkt-chip mkt-ah">AH</span><strong>59.0%</strong> &middot; ~7pp overconfident</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="league-card" data-league="Primeira Liga" data-league-short="Primeira Liga"><div class="league-hdr"><span>Portugal - Primeira Liga</span><span class="league-cnt tnum">2</span></div>
+<div class="match-row-wrap" id="match-0">
+<div class="match-row" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this);}"><div class="team-side home"><span class="team-name">Rio Ave</span><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#5c2415" stroke="#fb923c" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">RAV</text></svg></div><div class="kickoff-cell"><span class="kickoff-time tnum">18:45</span></div><div class="team-side away"><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">BEN</text></svg><span class="team-name">Benfica</span></div><svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="match-drawer">
+<div class="drawer-grid">
+<div class="drawer-block">
+<div class="block-hdr">
+<span class="block-title">1X2 Consensus vs Market</span>
+<span class="agree-pill">all sources agree</span>
+</div>
+<div class="prob-bar-3 tnum"><div class="pseg pseg-h" style="width:6.6%">H 6.6%</div><div class="pseg pseg-d" style="width:12.0%">D 12.0%</div><div class="pseg pseg-a" style="width:81.4%">A 81.4%</div></div>
+<table class="prob-table tnum"><thead><tr><th>Source</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>
+<tr><td>Elo</td><td>5.2%</td><td>15.9%</td><td>78.8%</td></tr>
+<tr><td>Dixon-Coles</td><td>5.7%</td><td>11.3%</td><td>83.0%</td></tr>
+<tr><td>XGBoost</td><td>9.7%</td><td>10.0%</td><td>80.3%</td></tr>
+<tr class="row-consensus"><td>Consensus</td><td>6.6%</td><td>12.0%</td><td>81.4%</td></tr>
+<tr><td>Book Fair</td><td>5.8%</td><td>10.6%</td><td>83.5%</td></tr>
+<tr class="row-edge"><td>Edge</td><td class="tnum edge-pos">+0.8pp</td><td class="tnum edge-pos">+1.4pp</td><td class="tnum edge-neg">-2.2pp</td></tr>
+</tbody></table>
+<div class="slip-pick-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-0" data-slip-key="1x2_H" onclick="toggleSlipLeg('match-0','1x2_H',event)">+ Slip Rio Ave (7%)</button><button type="button" class="slip-add-btn" data-slip-match="match-0" data-slip-key="1x2_D" onclick="toggleSlipLeg('match-0','1x2_D',event)">+ Slip Draw (12%)</button><button type="button" class="slip-add-btn" data-slip-match="match-0" data-slip-key="1x2_A" onclick="toggleSlipLeg('match-0','1x2_A',event)">+ Slip Benfica (81%)</button></div>
+</div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>
+<div class="derived-grid">
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div><div class="two-bar tnum"><div class="pseg seg-over" style="width:72.5%">O 73%</div><div class="pseg seg-under" style="width:27.5%">U 27%</div></div><div class="derived-sub tnum">Book Fair: Over 74.3% / Under 25.7%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-0" data-slip-key="ou_over" onclick="toggleSlipLeg('match-0','ou_over',event)">+ Slip Over 2.5</button><button type="button" class="slip-add-btn" data-slip-match="match-0" data-slip-key="ou_under" onclick="toggleSlipLeg('match-0','ou_under',event)">+ Slip Under 2.5</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span><span class="unval-tag">No odds &middot; unvalidated</span></div><div class="two-bar tnum"><div class="pseg seg-yes" style="width:49.3%">Yes 49%</div><div class="pseg seg-no" style="width:50.7%">No 51%</div></div><div class="derived-sub tnum">Yes 49.3% / No 50.7%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-0" data-slip-key="btts_yes" onclick="toggleSlipLeg('match-0','btts_yes',event)">+ Slip BTTS Yes</button><button type="button" class="slip-add-btn" data-slip-match="match-0" data-slip-key="btts_no" onclick="toggleSlipLeg('match-0','btts_no',event)">+ Slip BTTS No</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Asian Handicap (+2.5)</span></div><div class="two-bar tnum"><div class="pseg seg-cover" style="width:56.6%">H 57%</div><div class="pseg seg-lose" style="width:43.4%">A 43%</div></div><div class="derived-sub tnum">Book Fair: Home 50.8% / Away 49.2%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-0" data-slip-key="ah_home" onclick="toggleSlipLeg('match-0','ah_home',event)">+ Slip Home AH</button><button type="button" class="slip-add-btn" data-slip-match="match-0" data-slip-key="ah_away" onclick="toggleSlipLeg('match-0','ah_away',event)">+ Slip Away AH</button></div></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>
+<div class="score-pills tnum">
+<div class="score-pill"><strong>0-3</strong><span>11.0%</span></div>
+<div class="score-pill"><strong>0-2</strong><span>10.8%</span></div>
+<div class="score-pill"><strong>0-4</strong><span>8.4%</span></div>
+<div class="score-pill"><strong>1-3</strong><span>8.0%</span></div>
+<div class="score-pill"><strong>1-2</strong><span>7.8%</span></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>
+<div class="compare-grid">
+<div class="compare-card"><div class="compare-label">Best-Calibrated Pick (1X2 Only)</div><div class="compare-pick">Benfica to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>81.4%</strong> &middot; all sources agree</div></div>
+<div class="compare-card"><div class="compare-label">Best Pick (All Markets)</div><div class="compare-pick">Benfica to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>81.4%</strong> &middot; Matches 1X2 baseline</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="match-row-wrap" id="match-4">
+<div class="match-row" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this);}"><div class="team-side home"><span class="team-name">Famalicao</span><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#4c1d24" stroke="#f87171" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">FAM</text></svg></div><div class="kickoff-cell"><span class="kickoff-time tnum">20:45</span></div><div class="team-side away"><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#4c1d24" stroke="#f87171" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">POR</text></svg><span class="team-name">Porto</span></div><svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="match-drawer">
+<div class="drawer-grid">
+<div class="drawer-block">
+<div class="block-hdr">
+<span class="block-title">1X2 Consensus vs Market</span>
+<span class="agree-pill">all sources agree</span>
+</div>
+<div class="prob-bar-3 tnum"><div class="pseg pseg-h" style="width:14.0%">H 14.0%</div><div class="pseg pseg-d" style="width:21.6%">D 21.6%</div><div class="pseg pseg-a" style="width:64.4%">A 64.4%</div></div>
+<table class="prob-table tnum"><thead><tr><th>Source</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>
+<tr><td>Elo</td><td>11.2%</td><td>21.5%</td><td>67.4%</td></tr>
+<tr><td>Dixon-Coles</td><td>17.8%</td><td>24.9%</td><td>57.3%</td></tr>
+<tr><td>XGBoost</td><td>12.9%</td><td>18.8%</td><td>68.3%</td></tr>
+<tr class="row-consensus"><td>Consensus</td><td>14.0%</td><td>21.6%</td><td>64.4%</td></tr>
+<tr><td>Book Fair</td><td>14.0%</td><td>21.2%</td><td>64.8%</td></tr>
+<tr class="row-edge"><td>Edge</td><td class="tnum edge-flat">-0.1pp</td><td class="tnum edge-flat">+0.4pp</td><td class="tnum edge-flat">-0.3pp</td></tr>
+</tbody></table>
+<div class="slip-pick-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-4" data-slip-key="1x2_H" onclick="toggleSlipLeg('match-4','1x2_H',event)">+ Slip Famalicao (14%)</button><button type="button" class="slip-add-btn" data-slip-match="match-4" data-slip-key="1x2_D" onclick="toggleSlipLeg('match-4','1x2_D',event)">+ Slip Draw (22%)</button><button type="button" class="slip-add-btn" data-slip-match="match-4" data-slip-key="1x2_A" onclick="toggleSlipLeg('match-4','1x2_A',event)">+ Slip Porto (64%)</button></div>
+</div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>
+<div class="derived-grid">
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div><div class="two-bar tnum"><div class="pseg seg-over" style="width:44.5%">O 45%</div><div class="pseg seg-under" style="width:55.5%">U 55%</div></div><div class="derived-sub tnum">Book Fair: Over 52.5% / Under 47.5%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-4" data-slip-key="ou_over" onclick="toggleSlipLeg('match-4','ou_over',event)">+ Slip Over 2.5</button><button type="button" class="slip-add-btn" data-slip-match="match-4" data-slip-key="ou_under" onclick="toggleSlipLeg('match-4','ou_under',event)">+ Slip Under 2.5</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span><span class="unval-tag">No odds &middot; unvalidated</span></div><div class="two-bar tnum"><div class="pseg seg-yes" style="width:45.0%">Yes 45%</div><div class="pseg seg-no" style="width:55.0%">No 55%</div></div><div class="derived-sub tnum">Yes 45.0% / No 55.0%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-4" data-slip-key="btts_yes" onclick="toggleSlipLeg('match-4','btts_yes',event)">+ Slip BTTS Yes</button><button type="button" class="slip-add-btn" data-slip-match="match-4" data-slip-key="btts_no" onclick="toggleSlipLeg('match-4','btts_no',event)">+ Slip BTTS No</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Asian Handicap (+1.25)</span></div><div class="two-bar tnum"><div class="pseg seg-cover" style="width:55.5%">H 56%</div><div class="pseg seg-push" style="width:12.8%">P 13%</div><div class="pseg seg-lose" style="width:31.7%">A 32%</div></div><div class="derived-sub tnum">Book Fair: Home 52.8% / Away 47.2%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-4" data-slip-key="ah_home" onclick="toggleSlipLeg('match-4','ah_home',event)">+ Slip Home AH</button><button type="button" class="slip-add-btn" data-slip-match="match-4" data-slip-key="ah_away" onclick="toggleSlipLeg('match-4','ah_away',event)">+ Slip Away AH</button></div></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>
+<div class="score-pills tnum">
+<div class="score-pill"><strong>0-1</strong><span>13.9%</span></div>
+<div class="score-pill"><strong>0-2</strong><span>11.7%</span></div>
+<div class="score-pill"><strong>1-1</strong><span>11.7%</span></div>
+<div class="score-pill"><strong>1-2</strong><span>9.4%</span></div>
+<div class="score-pill"><strong>0-0</strong><span>8.9%</span></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>
+<div class="compare-grid">
+<div class="compare-card"><div class="compare-label">Best-Calibrated Pick (1X2 Only)</div><div class="compare-pick">Porto to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>64.4%</strong> &middot; all sources agree</div></div>
+<div class="compare-card"><div class="compare-label">Best Pick (All Markets)</div><div class="compare-pick">Porto to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>64.4%</strong> &middot; Matches 1X2 baseline</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="league-card" data-league="Segunda Division" data-league-short="Segunda Division"><div class="league-hdr"><span>Spain - Segunda División</span><span class="league-cnt tnum">1</span></div>
+<div class="match-row-wrap" id="match-1">
+<div class="match-row" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this);}"><div class="team-side home"><span class="team-name">Celta B</span><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#4c1d24" stroke="#f87171" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">CEB</text></svg></div><div class="kickoff-cell"><span class="kickoff-time tnum">19:30</span></div><div class="team-side away"><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#5c2415" stroke="#fb923c" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">ELD</text></svg><span class="team-name">Eldense</span></div><svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="match-drawer">
+<div class="drawer-grid">
+<div class="drawer-block">
+<div class="block-hdr">
+<span class="block-title">1X2 Consensus vs Market</span>
+<span class="agree-pill">sources split: 3 Home, 1 Away</span>
+</div>
+<div class="prob-bar-3 tnum"><div class="pseg pseg-h" style="width:40.5%">H 40.5%</div><div class="pseg pseg-d" style="width:27.3%">D 27.3%</div><div class="pseg pseg-a" style="width:32.2%">A 32.2%</div></div>
+<table class="prob-table tnum"><thead><tr><th>Source</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>
+<tr><td>Elo</td><td>48.0%</td><td>26.9%</td><td>25.1%</td></tr>
+<tr><td>Dixon-Coles</td><td>41.7%</td><td>24.8%</td><td>33.6%</td></tr>
+<tr><td>XGBoost</td><td>36.6%</td><td>29.1%</td><td>34.3%</td></tr>
+<tr class="row-consensus"><td>Consensus</td><td>40.5%</td><td>27.3%</td><td>32.2%</td></tr>
+<tr><td>Book Fair</td><td>35.8%</td><td>28.2%</td><td>36.0%</td></tr>
+<tr class="row-edge"><td>Edge</td><td class="tnum edge-pos">+4.7pp</td><td class="tnum edge-neg">-0.9pp</td><td class="tnum edge-neg">-3.7pp</td></tr>
+</tbody></table>
+<div class="slip-pick-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-1" data-slip-key="1x2_H" onclick="toggleSlipLeg('match-1','1x2_H',event)">+ Slip Celta B (41%)</button><button type="button" class="slip-add-btn" data-slip-match="match-1" data-slip-key="1x2_D" onclick="toggleSlipLeg('match-1','1x2_D',event)">+ Slip Draw (27%)</button><button type="button" class="slip-add-btn" data-slip-match="match-1" data-slip-key="1x2_A" onclick="toggleSlipLeg('match-1','1x2_A',event)">+ Slip Eldense (32%)</button></div>
+</div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>
+<div class="derived-grid">
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div><div class="two-bar tnum"><div class="pseg seg-over" style="width:57.8%">O 58%</div><div class="pseg seg-under" style="width:42.2%">U 42%</div></div><div class="derived-sub tnum">Book Fair: Over 51.1% / Under 48.9%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-1" data-slip-key="ou_over" onclick="toggleSlipLeg('match-1','ou_over',event)">+ Slip Over 2.5</button><button type="button" class="slip-add-btn" data-slip-match="match-1" data-slip-key="ou_under" onclick="toggleSlipLeg('match-1','ou_under',event)">+ Slip Under 2.5</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span><span class="unval-tag">No odds &middot; unvalidated</span></div><div class="two-bar tnum"><div class="pseg seg-yes" style="width:60.5%">Yes 61%</div><div class="pseg seg-no" style="width:39.5%">No 39%</div></div><div class="derived-sub tnum">Yes 60.5% / No 39.5%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-1" data-slip-key="btts_yes" onclick="toggleSlipLeg('match-1','btts_yes',event)">+ Slip BTTS Yes</button><button type="button" class="slip-add-btn" data-slip-match="match-1" data-slip-key="btts_no" onclick="toggleSlipLeg('match-1','btts_no',event)">+ Slip BTTS No</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Asian Handicap (0)</span></div><div class="two-bar tnum"><div class="pseg seg-cover" style="width:41.7%">H 42%</div><div class="pseg seg-push" style="width:24.8%">P 25%</div><div class="pseg seg-lose" style="width:33.6%">A 34%</div></div><div class="derived-sub tnum">Book Fair: Home 49.9% / Away 50.1%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-1" data-slip-key="ah_home" onclick="toggleSlipLeg('match-1','ah_home',event)">+ Slip Home AH</button><button type="button" class="slip-add-btn" data-slip-match="match-1" data-slip-key="ah_away" onclick="toggleSlipLeg('match-1','ah_away',event)">+ Slip Away AH</button></div></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>
+<div class="score-pills tnum">
+<div class="score-pill"><strong>1-1</strong><span>11.4%</span></div>
+<div class="score-pill"><strong>2-1</strong><span>8.9%</span></div>
+<div class="score-pill"><strong>1-2</strong><span>7.9%</span></div>
+<div class="score-pill"><strong>1-0</strong><span>7.6%</span></div>
+<div class="score-pill"><strong>0-1</strong><span>6.7%</span></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>
+<div class="compare-grid">
+<div class="compare-card"><div class="compare-label">Best-Calibrated Pick (1X2 Only)</div><div class="compare-pick">Celta B to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>40.5%</strong> &middot; sources split: 3 Home, 1 Away</div></div>
+<div class="compare-card"><div class="compare-label">Best Pick (All Markets)</div><div class="compare-pick">Both teams to score</div><div class="compare-meta tnum"><span class="mkt-chip mkt-btts">BTTS</span><strong>60.5%</strong> &middot; No odds · unvalidated</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="date-group" id="day-2026-12-22">
+<section class="league-card" data-league="Primeira Liga" data-league-short="Primeira Liga"><div class="league-hdr"><span>Portugal - Primeira Liga</span><span class="league-cnt tnum">2</span></div>
+<div class="match-row-wrap" id="match-5">
+<div class="match-row" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this);}"><div class="team-side home"><span class="team-name">Sp Braga</span><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">SBR</text></svg></div><div class="kickoff-cell"><span class="kickoff-time tnum">18:45</span><span class="day-offset-badge tnum">+1d</span></div><div class="team-side away"><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">AVI</text></svg><span class="team-name">Academico Viseu</span></div><svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="match-drawer">
+<div class="drawer-grid">
+<div class="drawer-block">
+<div class="block-hdr">
+<span class="block-title">1X2 Consensus vs Market</span>
+<span class="no-odds-pill">NO ODDS &middot; 2 sources, no market</span>
+</div>
+<div class="prob-bar-3 tnum"><div class="pseg pseg-h" style="width:58.4%">H 58.4%</div><div class="pseg pseg-d" style="width:23.8%">D 23.8%</div><div class="pseg pseg-a" style="width:17.8%">A 17.8%</div></div>
+<table class="prob-table tnum"><thead><tr><th>Source</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>
+<tr><td>Elo</td><td>61.9%</td><td>23.4%</td><td>14.7%</td></tr>
+<tr><td>Dixon-Coles</td><td>55.0%</td><td>24.2%</td><td>20.8%</td></tr>
+<tr class="row-consensus"><td>Consensus</td><td>58.4%</td><td>23.8%</td><td>17.8%</td></tr>
+</tbody></table>
+<div class="slip-pick-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-5" data-slip-key="1x2_H" onclick="toggleSlipLeg('match-5','1x2_H',event)">+ Slip Sp Braga (58%)</button><button type="button" class="slip-add-btn" data-slip-match="match-5" data-slip-key="1x2_D" onclick="toggleSlipLeg('match-5','1x2_D',event)">+ Slip Draw (24%)</button><button type="button" class="slip-add-btn" data-slip-match="match-5" data-slip-key="1x2_A" onclick="toggleSlipLeg('match-5','1x2_A',event)">+ Slip Academico Viseu (18%)</button></div>
+</div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>
+<div class="derived-grid">
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div><div class="two-bar tnum"><div class="pseg seg-over" style="width:51.0%">O 51%</div><div class="pseg seg-under" style="width:49.0%">U 49%</div></div><div class="derived-sub tnum">Model only &mdash; no market odds</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-5" data-slip-key="ou_over" onclick="toggleSlipLeg('match-5','ou_over',event)">+ Slip Over 2.5</button><button type="button" class="slip-add-btn" data-slip-match="match-5" data-slip-key="ou_under" onclick="toggleSlipLeg('match-5','ou_under',event)">+ Slip Under 2.5</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span><span class="unval-tag">No odds &middot; unvalidated</span></div><div class="two-bar tnum"><div class="pseg seg-yes" style="width:51.7%">Yes 52%</div><div class="pseg seg-no" style="width:48.3%">No 48%</div></div><div class="derived-sub tnum">Yes 51.7% / No 48.3%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-5" data-slip-key="btts_yes" onclick="toggleSlipLeg('match-5','btts_yes',event)">+ Slip BTTS Yes</button><button type="button" class="slip-add-btn" data-slip-match="match-5" data-slip-key="btts_no" onclick="toggleSlipLeg('match-5','btts_no',event)">+ Slip BTTS No</button></div></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>
+<div class="score-pills tnum">
+<div class="score-pill"><strong>1-1</strong><span>11.5%</span></div>
+<div class="score-pill"><strong>1-0</strong><span>11.2%</span></div>
+<div class="score-pill"><strong>2-0</strong><span>10.0%</span></div>
+<div class="score-pill"><strong>2-1</strong><span>9.8%</span></div>
+<div class="score-pill"><strong>0-0</strong><span>6.9%</span></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>
+<div class="compare-grid">
+<div class="compare-card"><div class="compare-label">Best-Calibrated Pick (1X2 Only)</div><div class="compare-pick">Sp Braga to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>58.4%</strong> &middot; all sources agree — 2 sources, no market</div></div>
+<div class="compare-card"><div class="compare-label">Best Pick (All Markets)</div><div class="compare-pick">Sp Braga to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>58.4%</strong> &middot; Matches 1X2 baseline</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="match-row-wrap" id="match-6">
+<div class="match-row" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this);}"><div class="team-side home"><span class="team-name">Sp Lisbon</span><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#5c2415" stroke="#fb923c" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">SLI</text></svg></div><div class="kickoff-cell"><span class="kickoff-time tnum">20:45</span><span class="day-offset-badge tnum">+1d</span></div><div class="team-side away"><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#14453d" stroke="#2dd4bf" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">EST</text></svg><span class="team-name">Estoril</span></div><svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="match-drawer">
+<div class="drawer-grid">
+<div class="drawer-block">
+<div class="block-hdr">
+<span class="block-title">1X2 Consensus vs Market</span>
+<span class="no-odds-pill">NO ODDS &middot; 2 sources, no market</span>
+</div>
+<div class="prob-bar-3 tnum"><div class="pseg pseg-h" style="width:84.8%">H 84.8%</div><div class="pseg pseg-d" style="width:11.1%">D 11.1%</div><div class="pseg pseg-a" style="width:6.0%">A 4.1%</div></div>
+<table class="prob-table tnum"><thead><tr><th>Source</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>
+<tr><td>Elo</td><td>85.7%</td><td>11.6%</td><td>2.7%</td></tr>
+<tr><td>Dixon-Coles</td><td>84.0%</td><td>10.6%</td><td>5.5%</td></tr>
+<tr class="row-consensus"><td>Consensus</td><td>84.8%</td><td>11.1%</td><td>4.1%</td></tr>
+</tbody></table>
+<div class="slip-pick-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-6" data-slip-key="1x2_H" onclick="toggleSlipLeg('match-6','1x2_H',event)">+ Slip Sp Lisbon (85%)</button><button type="button" class="slip-add-btn" data-slip-match="match-6" data-slip-key="1x2_D" onclick="toggleSlipLeg('match-6','1x2_D',event)">+ Slip Draw (11%)</button><button type="button" class="slip-add-btn" data-slip-match="match-6" data-slip-key="1x2_A" onclick="toggleSlipLeg('match-6','1x2_A',event)">+ Slip Estoril (4%)</button></div>
+</div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>
+<div class="derived-grid">
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div><div class="two-bar tnum"><div class="pseg seg-over" style="width:75.3%">O 75%</div><div class="pseg seg-under" style="width:24.7%">U 25%</div></div><div class="derived-sub tnum">Model only &mdash; no market odds</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-6" data-slip-key="ou_over" onclick="toggleSlipLeg('match-6','ou_over',event)">+ Slip Over 2.5</button><button type="button" class="slip-add-btn" data-slip-match="match-6" data-slip-key="ou_under" onclick="toggleSlipLeg('match-6','ou_under',event)">+ Slip Under 2.5</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span><span class="unval-tag">No odds &middot; unvalidated</span></div><div class="two-bar tnum"><div class="pseg seg-yes" style="width:51.1%">Yes 51%</div><div class="pseg seg-no" style="width:48.9%">No 49%</div></div><div class="derived-sub tnum">Yes 51.1% / No 48.9%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-6" data-slip-key="btts_yes" onclick="toggleSlipLeg('match-6','btts_yes',event)">+ Slip BTTS Yes</button><button type="button" class="slip-add-btn" data-slip-match="match-6" data-slip-key="btts_no" onclick="toggleSlipLeg('match-6','btts_no',event)">+ Slip BTTS No</button></div></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>
+<div class="score-pills tnum">
+<div class="score-pill"><strong>3-0</strong><span>10.6%</span></div>
+<div class="score-pill"><strong>2-0</strong><span>9.9%</span></div>
+<div class="score-pill"><strong>4-0</strong><span>8.5%</span></div>
+<div class="score-pill"><strong>3-1</strong><span>8.0%</span></div>
+<div class="score-pill"><strong>2-1</strong><span>7.5%</span></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>
+<div class="compare-grid">
+<div class="compare-card"><div class="compare-label">Best-Calibrated Pick (1X2 Only)</div><div class="compare-pick">Sp Lisbon to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>84.8%</strong> &middot; all sources agree — 2 sources, no market</div></div>
+<div class="compare-card"><div class="compare-label">Best Pick (All Markets)</div><div class="compare-pick">Sp Lisbon to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>84.8%</strong> &middot; Matches 1X2 baseline</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="date-group" id="day-2026-12-26">
+<section class="league-card" data-league="Championship" data-league-short="Championship"><div class="league-hdr"><span>England - Championship</span><span class="league-cnt tnum">3</span></div>
+<div class="match-row-wrap" id="match-9">
+<div class="match-row" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this);}"><div class="team-side home"><span class="team-name">Cardiff</span><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#3f3a14" stroke="#facc15" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">CAR</text></svg></div><div class="kickoff-cell"><span class="kickoff-time tnum">15:00</span><span class="day-offset-badge tnum">+5d</span></div><div class="team-side away"><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#4a1d3f" stroke="#f472b6" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">MIL</text></svg><span class="team-name">Millwall</span></div><svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="match-drawer">
+<div class="drawer-grid">
+<div class="drawer-block">
+<div class="block-hdr">
+<span class="block-title">1X2 Consensus vs Market</span>
+<span class="no-odds-pill">NO ODDS &middot; 2 sources, no market</span>
+</div>
+<div class="prob-bar-3 tnum"><div class="pseg pseg-h" style="width:36.9%">H 36.9%</div><div class="pseg pseg-d" style="width:25.1%">D 25.1%</div><div class="pseg pseg-a" style="width:38.0%">A 38.0%</div></div>
+<table class="prob-table tnum"><thead><tr><th>Source</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>
+<tr><td>Elo</td><td>32.1%</td><td>27.9%</td><td>40.0%</td></tr>
+<tr><td>Dixon-Coles</td><td>41.7%</td><td>22.3%</td><td>36.0%</td></tr>
+<tr class="row-consensus"><td>Consensus</td><td>36.9%</td><td>25.1%</td><td>38.0%</td></tr>
+</tbody></table>
+<div class="slip-pick-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-9" data-slip-key="1x2_H" onclick="toggleSlipLeg('match-9','1x2_H',event)">+ Slip Cardiff (37%)</button><button type="button" class="slip-add-btn" data-slip-match="match-9" data-slip-key="1x2_D" onclick="toggleSlipLeg('match-9','1x2_D',event)">+ Slip Draw (25%)</button><button type="button" class="slip-add-btn" data-slip-match="match-9" data-slip-key="1x2_A" onclick="toggleSlipLeg('match-9','1x2_A',event)">+ Slip Millwall (38%)</button></div>
+</div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>
+<div class="derived-grid">
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div><div class="two-bar tnum"><div class="pseg seg-over" style="width:70.1%">O 70%</div><div class="pseg seg-under" style="width:29.9%">U 30%</div></div><div class="derived-sub tnum">Model only &mdash; no market odds</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-9" data-slip-key="ou_over" onclick="toggleSlipLeg('match-9','ou_over',event)">+ Slip Over 2.5</button><button type="button" class="slip-add-btn" data-slip-match="match-9" data-slip-key="ou_under" onclick="toggleSlipLeg('match-9','ou_under',event)">+ Slip Under 2.5</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span><span class="unval-tag">No odds &middot; unvalidated</span></div><div class="two-bar tnum"><div class="pseg seg-yes" style="width:70.1%">Yes 70%</div><div class="pseg seg-no" style="width:29.9%">No 30%</div></div><div class="derived-sub tnum">Yes 70.1% / No 29.9%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-9" data-slip-key="btts_yes" onclick="toggleSlipLeg('match-9','btts_yes',event)">+ Slip BTTS Yes</button><button type="button" class="slip-add-btn" data-slip-match="match-9" data-slip-key="btts_no" onclick="toggleSlipLeg('match-9','btts_no',event)">+ Slip BTTS No</button></div></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>
+<div class="score-pills tnum">
+<div class="score-pill"><strong>1-1</strong><span>9.0%</span></div>
+<div class="score-pill"><strong>2-1</strong><span>8.2%</span></div>
+<div class="score-pill"><strong>1-2</strong><span>7.6%</span></div>
+<div class="score-pill"><strong>2-2</strong><span>7.2%</span></div>
+<div class="score-pill"><strong>3-1</strong><span>5.2%</span></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>
+<div class="compare-grid">
+<div class="compare-card"><div class="compare-label">Best-Calibrated Pick (1X2 Only)</div><div class="compare-pick">Millwall to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>38.0%</strong> &middot; sources split: 1 Home, 1 Away — 2 sources, no market</div></div>
+<div class="compare-card"><div class="compare-label">Best Pick (All Markets)</div><div class="compare-pick">Both teams to score</div><div class="compare-meta tnum"><span class="mkt-chip mkt-btts">BTTS</span><strong>70.1%</strong> &middot; No odds · unvalidated</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="match-row-wrap" id="match-10">
+<div class="match-row" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this);}"><div class="team-side home"><span class="team-name">Wolves</span><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#3f3a14" stroke="#facc15" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">WOL</text></svg></div><div class="kickoff-cell"><span class="kickoff-time tnum">15:00</span><span class="day-offset-badge tnum">+5d</span></div><div class="team-side away"><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#3f3a14" stroke="#facc15" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">SWA</text></svg><span class="team-name">Swansea</span></div><svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="match-drawer">
+<div class="drawer-grid">
+<div class="drawer-block">
+<div class="block-hdr">
+<span class="block-title">1X2 Consensus vs Market</span>
+<span class="no-odds-pill">NO ODDS &middot; 2 sources, no market</span>
+</div>
+<div class="prob-bar-3 tnum"><div class="pseg pseg-h" style="width:51.1%">H 51.1%</div><div class="pseg pseg-d" style="width:25.9%">D 25.9%</div><div class="pseg pseg-a" style="width:23.1%">A 23.1%</div></div>
+<table class="prob-table tnum"><thead><tr><th>Source</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>
+<tr><td>Elo</td><td>50.7%</td><td>26.4%</td><td>22.9%</td></tr>
+<tr><td>Dixon-Coles</td><td>51.4%</td><td>25.3%</td><td>23.3%</td></tr>
+<tr class="row-consensus"><td>Consensus</td><td>51.1%</td><td>25.9%</td><td>23.1%</td></tr>
+</tbody></table>
+<div class="slip-pick-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-10" data-slip-key="1x2_H" onclick="toggleSlipLeg('match-10','1x2_H',event)">+ Slip Wolves (51%)</button><button type="button" class="slip-add-btn" data-slip-match="match-10" data-slip-key="1x2_D" onclick="toggleSlipLeg('match-10','1x2_D',event)">+ Slip Draw (26%)</button><button type="button" class="slip-add-btn" data-slip-match="match-10" data-slip-key="1x2_A" onclick="toggleSlipLeg('match-10','1x2_A',event)">+ Slip Swansea (23%)</button></div>
+</div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>
+<div class="derived-grid">
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div><div class="two-bar tnum"><div class="pseg seg-over" style="width:49.3%">O 49%</div><div class="pseg seg-under" style="width:50.7%">U 51%</div></div><div class="derived-sub tnum">Model only &mdash; no market odds</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-10" data-slip-key="ou_over" onclick="toggleSlipLeg('match-10','ou_over',event)">+ Slip Over 2.5</button><button type="button" class="slip-add-btn" data-slip-match="match-10" data-slip-key="ou_under" onclick="toggleSlipLeg('match-10','ou_under',event)">+ Slip Under 2.5</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span><span class="unval-tag">No odds &middot; unvalidated</span></div><div class="two-bar tnum"><div class="pseg seg-yes" style="width:51.6%">Yes 52%</div><div class="pseg seg-no" style="width:48.4%">No 48%</div></div><div class="derived-sub tnum">Yes 51.6% / No 48.4%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-10" data-slip-key="btts_yes" onclick="toggleSlipLeg('match-10','btts_yes',event)">+ Slip BTTS Yes</button><button type="button" class="slip-add-btn" data-slip-match="match-10" data-slip-key="btts_no" onclick="toggleSlipLeg('match-10','btts_no',event)">+ Slip BTTS No</button></div></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>
+<div class="score-pills tnum">
+<div class="score-pill"><strong>1-1</strong><span>12.1%</span></div>
+<div class="score-pill"><strong>1-0</strong><span>11.3%</span></div>
+<div class="score-pill"><strong>2-1</strong><span>9.6%</span></div>
+<div class="score-pill"><strong>2-0</strong><span>9.4%</span></div>
+<div class="score-pill"><strong>0-0</strong><span>7.4%</span></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>
+<div class="compare-grid">
+<div class="compare-card"><div class="compare-label">Best-Calibrated Pick (1X2 Only)</div><div class="compare-pick">Wolves to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>51.1%</strong> &middot; all sources agree — 2 sources, no market</div></div>
+<div class="compare-card"><div class="compare-label">Best Pick (All Markets)</div><div class="compare-pick">Both teams to score</div><div class="compare-meta tnum"><span class="mkt-chip mkt-btts">BTTS</span><strong>51.6%</strong> &middot; No odds · unvalidated</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="match-row-wrap" id="match-11">
+<div class="match-row" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this);}"><div class="team-side home"><span class="team-name">West Ham</span><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#1e3a4c" stroke="#38bdf8" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">WHA</text></svg></div><div class="kickoff-cell"><span class="kickoff-time tnum">15:00</span><span class="day-offset-badge tnum">+5d</span></div><div class="team-side away"><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#3b1d5a" stroke="#c084fc" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">NOR</text></svg><span class="team-name">Norwich</span></div><svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="match-drawer">
+<div class="drawer-grid">
+<div class="drawer-block">
+<div class="block-hdr">
+<span class="block-title">1X2 Consensus vs Market</span>
+<span class="no-odds-pill">NO ODDS &middot; 2 sources, no market</span>
+</div>
+<div class="prob-bar-3 tnum"><div class="pseg pseg-h" style="width:53.1%">H 53.1%</div><div class="pseg pseg-d" style="width:23.9%">D 23.9%</div><div class="pseg pseg-a" style="width:23.1%">A 23.1%</div></div>
+<table class="prob-table tnum"><thead><tr><th>Source</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>
+<tr><td>Elo</td><td>51.3%</td><td>26.3%</td><td>22.4%</td></tr>
+<tr><td>Dixon-Coles</td><td>54.9%</td><td>21.4%</td><td>23.7%</td></tr>
+<tr class="row-consensus"><td>Consensus</td><td>53.1%</td><td>23.9%</td><td>23.1%</td></tr>
+</tbody></table>
+<div class="slip-pick-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-11" data-slip-key="1x2_H" onclick="toggleSlipLeg('match-11','1x2_H',event)">+ Slip West Ham (53%)</button><button type="button" class="slip-add-btn" data-slip-match="match-11" data-slip-key="1x2_D" onclick="toggleSlipLeg('match-11','1x2_D',event)">+ Slip Draw (24%)</button><button type="button" class="slip-add-btn" data-slip-match="match-11" data-slip-key="1x2_A" onclick="toggleSlipLeg('match-11','1x2_A',event)">+ Slip Norwich (23%)</button></div>
+</div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>
+<div class="derived-grid">
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div><div class="two-bar tnum"><div class="pseg seg-over" style="width:66.6%">O 67%</div><div class="pseg seg-under" style="width:33.4%">U 33%</div></div><div class="derived-sub tnum">Model only &mdash; no market odds</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-11" data-slip-key="ou_over" onclick="toggleSlipLeg('match-11','ou_over',event)">+ Slip Over 2.5</button><button type="button" class="slip-add-btn" data-slip-match="match-11" data-slip-key="ou_under" onclick="toggleSlipLeg('match-11','ou_under',event)">+ Slip Under 2.5</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span><span class="unval-tag">No odds &middot; unvalidated</span></div><div class="two-bar tnum"><div class="pseg seg-yes" style="width:64.8%">Yes 65%</div><div class="pseg seg-no" style="width:35.2%">No 35%</div></div><div class="derived-sub tnum">Yes 64.8% / No 35.2%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-11" data-slip-key="btts_yes" onclick="toggleSlipLeg('match-11','btts_yes',event)">+ Slip BTTS Yes</button><button type="button" class="slip-add-btn" data-slip-match="match-11" data-slip-key="btts_no" onclick="toggleSlipLeg('match-11','btts_no',event)">+ Slip BTTS No</button></div></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>
+<div class="score-pills tnum">
+<div class="score-pill"><strong>2-1</strong><span>9.5%</span></div>
+<div class="score-pill"><strong>1-1</strong><span>9.3%</span></div>
+<div class="score-pill"><strong>2-0</strong><span>7.1%</span></div>
+<div class="score-pill"><strong>3-1</strong><span>6.7%</span></div>
+<div class="score-pill"><strong>1-0</strong><span>6.6%</span></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>
+<div class="compare-grid">
+<div class="compare-card"><div class="compare-label">Best-Calibrated Pick (1X2 Only)</div><div class="compare-pick">West Ham to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>53.1%</strong> &middot; all sources agree — 2 sources, no market</div></div>
+<div class="compare-card"><div class="compare-label">Best Pick (All Markets)</div><div class="compare-pick">Over 2.5 goals</div><div class="compare-meta tnum"><span class="mkt-chip mkt-ou">O/U</span><strong>66.6%</strong> &middot; ~7pp overconfident</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="league-card" data-league="EPL" data-league-short="EPL"><div class="league-hdr"><span>England - Premier League</span><span class="league-cnt tnum">3</span></div>
+<div class="match-row-wrap" id="match-7">
+<div class="match-row" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this);}"><div class="team-side home"><span class="team-name">Everton</span><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#1e3a4c" stroke="#38bdf8" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">EVE</text></svg></div><div class="kickoff-cell"><span class="kickoff-time tnum">15:00</span><span class="day-offset-badge tnum">+5d</span></div><div class="team-side away"><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#14453d" stroke="#2dd4bf" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">SUN</text></svg><span class="team-name">Sunderland</span></div><svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="match-drawer">
+<div class="drawer-grid">
+<div class="drawer-block">
+<div class="block-hdr">
+<span class="block-title">1X2 Consensus vs Market</span>
+<span class="no-odds-pill">NO ODDS &middot; 2 sources, no market</span>
+</div>
+<div class="prob-bar-3 tnum"><div class="pseg pseg-h" style="width:47.6%">H 47.6%</div><div class="pseg pseg-d" style="width:28.1%">D 28.1%</div><div class="pseg pseg-a" style="width:24.2%">A 24.2%</div></div>
+<table class="prob-table tnum"><thead><tr><th>Source</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>
+<tr><td>Elo</td><td>48.4%</td><td>26.8%</td><td>24.7%</td></tr>
+<tr><td>Dixon-Coles</td><td>46.9%</td><td>29.4%</td><td>23.7%</td></tr>
+<tr class="row-consensus"><td>Consensus</td><td>47.6%</td><td>28.1%</td><td>24.2%</td></tr>
+</tbody></table>
+<div class="slip-pick-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-7" data-slip-key="1x2_H" onclick="toggleSlipLeg('match-7','1x2_H',event)">+ Slip Everton (48%)</button><button type="button" class="slip-add-btn" data-slip-match="match-7" data-slip-key="1x2_D" onclick="toggleSlipLeg('match-7','1x2_D',event)">+ Slip Draw (28%)</button><button type="button" class="slip-add-btn" data-slip-match="match-7" data-slip-key="1x2_A" onclick="toggleSlipLeg('match-7','1x2_A',event)">+ Slip Sunderland (24%)</button></div>
+</div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>
+<div class="derived-grid">
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div><div class="two-bar tnum"><div class="pseg seg-over" style="width:35.7%">O 36%</div><div class="pseg seg-under" style="width:64.3%">U 64%</div></div><div class="derived-sub tnum">Model only &mdash; no market odds</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-7" data-slip-key="ou_over" onclick="toggleSlipLeg('match-7','ou_over',event)">+ Slip Over 2.5</button><button type="button" class="slip-add-btn" data-slip-match="match-7" data-slip-key="ou_under" onclick="toggleSlipLeg('match-7','ou_under',event)">+ Slip Under 2.5</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span><span class="unval-tag">No odds &middot; unvalidated</span></div><div class="two-bar tnum"><div class="pseg seg-yes" style="width:41.3%">Yes 41%</div><div class="pseg seg-no" style="width:58.7%">No 59%</div></div><div class="derived-sub tnum">Yes 41.3% / No 58.7%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-7" data-slip-key="btts_yes" onclick="toggleSlipLeg('match-7','btts_yes',event)">+ Slip BTTS Yes</button><button type="button" class="slip-add-btn" data-slip-match="match-7" data-slip-key="btts_no" onclick="toggleSlipLeg('match-7','btts_no',event)">+ Slip BTTS No</button></div></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>
+<div class="score-pills tnum">
+<div class="score-pill"><strong>1-0</strong><span>15.1%</span></div>
+<div class="score-pill"><strong>1-1</strong><span>13.2%</span></div>
+<div class="score-pill"><strong>0-0</strong><span>12.3%</span></div>
+<div class="score-pill"><strong>2-0</strong><span>10.0%</span></div>
+<div class="score-pill"><strong>0-1</strong><span>9.6%</span></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>
+<div class="compare-grid">
+<div class="compare-card"><div class="compare-label">Best-Calibrated Pick (1X2 Only)</div><div class="compare-pick">Everton to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>47.6%</strong> &middot; all sources agree — 2 sources, no market</div></div>
+<div class="compare-card"><div class="compare-label">Best Pick (All Markets)</div><div class="compare-pick">Under 2.5 goals</div><div class="compare-meta tnum"><span class="mkt-chip mkt-ou">O/U</span><strong>64.3%</strong> &middot; ~7pp overconfident</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="match-row-wrap" id="match-8">
+<div class="match-row" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this);}"><div class="team-side home"><span class="team-name">Fulham</span><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#3f3a14" stroke="#facc15" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">FUL</text></svg></div><div class="kickoff-cell"><span class="kickoff-time tnum">15:00</span><span class="day-offset-badge tnum">+5d</span></div><div class="team-side away"><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#3f3a14" stroke="#facc15" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">BRI</text></svg><span class="team-name">Brighton</span></div><svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="match-drawer">
+<div class="drawer-grid">
+<div class="drawer-block">
+<div class="block-hdr">
+<span class="block-title">1X2 Consensus vs Market</span>
+<span class="no-odds-pill">NO ODDS &middot; 2 sources, no market</span>
+</div>
+<div class="prob-bar-3 tnum"><div class="pseg pseg-h" style="width:26.9%">H 26.9%</div><div class="pseg pseg-d" style="width:28.4%">D 28.4%</div><div class="pseg pseg-a" style="width:44.7%">A 44.7%</div></div>
+<table class="prob-table tnum"><thead><tr><th>Source</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>
+<tr><td>Elo</td><td>30.7%</td><td>27.8%</td><td>41.5%</td></tr>
+<tr><td>Dixon-Coles</td><td>23.0%</td><td>29.0%</td><td>47.9%</td></tr>
+<tr class="row-consensus"><td>Consensus</td><td>26.9%</td><td>28.4%</td><td>44.7%</td></tr>
+</tbody></table>
+<div class="slip-pick-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-8" data-slip-key="1x2_H" onclick="toggleSlipLeg('match-8','1x2_H',event)">+ Slip Fulham (27%)</button><button type="button" class="slip-add-btn" data-slip-match="match-8" data-slip-key="1x2_D" onclick="toggleSlipLeg('match-8','1x2_D',event)">+ Slip Draw (28%)</button><button type="button" class="slip-add-btn" data-slip-match="match-8" data-slip-key="1x2_A" onclick="toggleSlipLeg('match-8','1x2_A',event)">+ Slip Brighton (45%)</button></div>
+</div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>
+<div class="derived-grid">
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div><div class="two-bar tnum"><div class="pseg seg-over" style="width:36.3%">O 36%</div><div class="pseg seg-under" style="width:63.7%">U 64%</div></div><div class="derived-sub tnum">Model only &mdash; no market odds</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-8" data-slip-key="ou_over" onclick="toggleSlipLeg('match-8','ou_over',event)">+ Slip Over 2.5</button><button type="button" class="slip-add-btn" data-slip-match="match-8" data-slip-key="ou_under" onclick="toggleSlipLeg('match-8','ou_under',event)">+ Slip Under 2.5</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span><span class="unval-tag">No odds &middot; unvalidated</span></div><div class="two-bar tnum"><div class="pseg seg-yes" style="width:41.5%">Yes 42%</div><div class="pseg seg-no" style="width:58.5%">No 58%</div></div><div class="derived-sub tnum">Yes 41.5% / No 58.5%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-8" data-slip-key="btts_yes" onclick="toggleSlipLeg('match-8','btts_yes',event)">+ Slip BTTS Yes</button><button type="button" class="slip-add-btn" data-slip-match="match-8" data-slip-key="btts_no" onclick="toggleSlipLeg('match-8','btts_no',event)">+ Slip BTTS No</button></div></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>
+<div class="score-pills tnum">
+<div class="score-pill"><strong>0-1</strong><span>15.1%</span></div>
+<div class="score-pill"><strong>1-1</strong><span>13.1%</span></div>
+<div class="score-pill"><strong>0-0</strong><span>12.0%</span></div>
+<div class="score-pill"><strong>0-2</strong><span>10.2%</span></div>
+<div class="score-pill"><strong>1-0</strong><span>9.3%</span></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>
+<div class="compare-grid">
+<div class="compare-card"><div class="compare-label">Best-Calibrated Pick (1X2 Only)</div><div class="compare-pick">Brighton to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>44.7%</strong> &middot; all sources agree — 2 sources, no market</div></div>
+<div class="compare-card"><div class="compare-label">Best Pick (All Markets)</div><div class="compare-pick">Under 2.5 goals</div><div class="compare-meta tnum"><span class="mkt-chip mkt-ou">O/U</span><strong>63.7%</strong> &middot; ~7pp overconfident</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="match-row-wrap" id="match-12">
+<div class="match-row" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this);}"><div class="team-side home"><span class="team-name">Newcastle</span><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">NEW</text></svg></div><div class="kickoff-cell"><span class="kickoff-time tnum">20:00</span><span class="day-offset-badge tnum">+5d</span></div><div class="team-side away"><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#14453d" stroke="#2dd4bf" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">MCI</text></svg><span class="team-name">Man City</span></div><svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="match-drawer">
+<div class="drawer-grid">
+<div class="drawer-block">
+<div class="block-hdr">
+<span class="block-title">1X2 Consensus vs Market</span>
+<span class="no-odds-pill">NO ODDS &middot; 2 sources, no market</span>
+</div>
+<div class="prob-bar-3 tnum"><div class="pseg pseg-h" style="width:24.8%">H 24.8%</div><div class="pseg pseg-d" style="width:25.2%">D 25.2%</div><div class="pseg pseg-a" style="width:50.0%">A 50.0%</div></div>
+<table class="prob-table tnum"><thead><tr><th>Source</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>
+<tr><td>Elo</td><td>21.9%</td><td>26.3%</td><td>51.8%</td></tr>
+<tr><td>Dixon-Coles</td><td>27.7%</td><td>24.0%</td><td>48.3%</td></tr>
+<tr class="row-consensus"><td>Consensus</td><td>24.8%</td><td>25.2%</td><td>50.0%</td></tr>
+</tbody></table>
+<div class="slip-pick-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-12" data-slip-key="1x2_H" onclick="toggleSlipLeg('match-12','1x2_H',event)">+ Slip Newcastle (25%)</button><button type="button" class="slip-add-btn" data-slip-match="match-12" data-slip-key="1x2_D" onclick="toggleSlipLeg('match-12','1x2_D',event)">+ Slip Draw (25%)</button><button type="button" class="slip-add-btn" data-slip-match="match-12" data-slip-key="1x2_A" onclick="toggleSlipLeg('match-12','1x2_A',event)">+ Slip Man City (50%)</button></div>
+</div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>
+<div class="derived-grid">
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div><div class="two-bar tnum"><div class="pseg seg-over" style="width:58.2%">O 58%</div><div class="pseg seg-under" style="width:41.8%">U 42%</div></div><div class="derived-sub tnum">Model only &mdash; no market odds</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-12" data-slip-key="ou_over" onclick="toggleSlipLeg('match-12','ou_over',event)">+ Slip Over 2.5</button><button type="button" class="slip-add-btn" data-slip-match="match-12" data-slip-key="ou_under" onclick="toggleSlipLeg('match-12','ou_under',event)">+ Slip Under 2.5</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span><span class="unval-tag">No odds &middot; unvalidated</span></div><div class="two-bar tnum"><div class="pseg seg-yes" style="width:59.8%">Yes 60%</div><div class="pseg seg-no" style="width:40.2%">No 40%</div></div><div class="derived-sub tnum">Yes 59.8% / No 40.2%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-12" data-slip-key="btts_yes" onclick="toggleSlipLeg('match-12','btts_yes',event)">+ Slip BTTS Yes</button><button type="button" class="slip-add-btn" data-slip-match="match-12" data-slip-key="btts_no" onclick="toggleSlipLeg('match-12','btts_no',event)">+ Slip BTTS No</button></div></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>
+<div class="score-pills tnum">
+<div class="score-pill"><strong>1-1</strong><span>11.1%</span></div>
+<div class="score-pill"><strong>1-2</strong><span>9.5%</span></div>
+<div class="score-pill"><strong>0-1</strong><span>8.2%</span></div>
+<div class="score-pill"><strong>0-2</strong><span>7.4%</span></div>
+<div class="score-pill"><strong>2-1</strong><span>6.9%</span></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>
+<div class="compare-grid">
+<div class="compare-card"><div class="compare-label">Best-Calibrated Pick (1X2 Only)</div><div class="compare-pick">Man City to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>50.0%</strong> &middot; all sources agree — 2 sources, no market</div></div>
+<div class="compare-card"><div class="compare-label">Best Pick (All Markets)</div><div class="compare-pick">Both teams to score</div><div class="compare-meta tnum"><span class="mkt-chip mkt-btts">BTTS</span><strong>59.8%</strong> &middot; No odds · unvalidated</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="date-group" id="day-2026-12-27">
+<section class="league-card" data-league="EPL" data-league-short="EPL"><div class="league-hdr"><span>England - Premier League</span><span class="league-cnt tnum">3</span></div>
+<div class="match-row-wrap" id="match-13">
+<div class="match-row" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this);}"><div class="team-side home"><span class="team-name">Coventry</span><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#5c2415" stroke="#fb923c" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">COV</text></svg></div><div class="kickoff-cell"><span class="kickoff-time tnum">14:00</span><span class="day-offset-badge tnum">+6d</span></div><div class="team-side away"><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">CHE</text></svg><span class="team-name">Chelsea</span></div><svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="match-drawer">
+<div class="drawer-grid">
+<div class="drawer-block">
+<div class="block-hdr">
+<span class="block-title">1X2 Consensus vs Market</span>
+<span class="no-odds-pill">NO ODDS &middot; 2 sources, no market</span>
+</div>
+<div class="prob-bar-3 tnum"><div class="pseg pseg-h" style="width:28.8%">H 28.8%</div><div class="pseg pseg-d" style="width:24.2%">D 24.2%</div><div class="pseg pseg-a" style="width:47.0%">A 47.0%</div></div>
+<table class="prob-table tnum"><thead><tr><th>Source</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>
+<tr><td>Elo</td><td>29.9%</td><td>27.7%</td><td>42.4%</td></tr>
+<tr><td>Dixon-Coles</td><td>27.7%</td><td>20.7%</td><td>51.6%</td></tr>
+<tr class="row-consensus"><td>Consensus</td><td>28.8%</td><td>24.2%</td><td>47.0%</td></tr>
+</tbody></table>
+<div class="slip-pick-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-13" data-slip-key="1x2_H" onclick="toggleSlipLeg('match-13','1x2_H',event)">+ Slip Coventry (29%)</button><button type="button" class="slip-add-btn" data-slip-match="match-13" data-slip-key="1x2_D" onclick="toggleSlipLeg('match-13','1x2_D',event)">+ Slip Draw (24%)</button><button type="button" class="slip-add-btn" data-slip-match="match-13" data-slip-key="1x2_A" onclick="toggleSlipLeg('match-13','1x2_A',event)">+ Slip Chelsea (47%)</button></div>
+</div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>
+<div class="derived-grid">
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div><div class="two-bar tnum"><div class="pseg seg-over" style="width:73.8%">O 74%</div><div class="pseg seg-under" style="width:26.2%">U 26%</div></div><div class="derived-sub tnum">Model only &mdash; no market odds</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-13" data-slip-key="ou_over" onclick="toggleSlipLeg('match-13','ou_over',event)">+ Slip Over 2.5</button><button type="button" class="slip-add-btn" data-slip-match="match-13" data-slip-key="ou_under" onclick="toggleSlipLeg('match-13','ou_under',event)">+ Slip Under 2.5</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span><span class="unval-tag">No odds &middot; unvalidated</span></div><div class="two-bar tnum"><div class="pseg seg-yes" style="width:71.6%">Yes 72%</div><div class="pseg seg-no" style="width:28.4%">No 28%</div></div><div class="derived-sub tnum">Yes 71.6% / No 28.4%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-13" data-slip-key="btts_yes" onclick="toggleSlipLeg('match-13','btts_yes',event)">+ Slip BTTS Yes</button><button type="button" class="slip-add-btn" data-slip-match="match-13" data-slip-key="btts_no" onclick="toggleSlipLeg('match-13','btts_no',event)">+ Slip BTTS No</button></div></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>
+<div class="score-pills tnum">
+<div class="score-pill"><strong>1-2</strong><span>8.6%</span></div>
+<div class="score-pill"><strong>1-1</strong><span>7.9%</span></div>
+<div class="score-pill"><strong>2-2</strong><span>6.9%</span></div>
+<div class="score-pill"><strong>1-3</strong><span>6.4%</span></div>
+<div class="score-pill"><strong>2-1</strong><span>6.2%</span></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>
+<div class="compare-grid">
+<div class="compare-card"><div class="compare-label">Best-Calibrated Pick (1X2 Only)</div><div class="compare-pick">Chelsea to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>47.0%</strong> &middot; all sources agree — 2 sources, no market</div></div>
+<div class="compare-card"><div class="compare-label">Best Pick (All Markets)</div><div class="compare-pick">Over 2.5 goals</div><div class="compare-meta tnum"><span class="mkt-chip mkt-ou">O/U</span><strong>73.8%</strong> &middot; ~7pp overconfident</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="match-row-wrap" id="match-15">
+<div class="match-row" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this);}"><div class="team-side home"><span class="team-name">Man United</span><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#4a1d3f" stroke="#f472b6" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">MUN</text></svg></div><div class="kickoff-cell"><span class="kickoff-time tnum">16:30</span><span class="day-offset-badge tnum">+6d</span></div><div class="team-side away"><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#1e3a4c" stroke="#38bdf8" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">NFO</text></svg><span class="team-name">Nott&#x27;m Forest</span></div><svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="match-drawer">
+<div class="drawer-grid">
+<div class="drawer-block">
+<div class="block-hdr">
+<span class="block-title">1X2 Consensus vs Market</span>
+<span class="no-odds-pill">NO ODDS &middot; 2 sources, no market</span>
+</div>
+<div class="prob-bar-3 tnum"><div class="pseg pseg-h" style="width:44.0%">H 44.0%</div><div class="pseg pseg-d" style="width:26.2%">D 26.2%</div><div class="pseg pseg-a" style="width:29.8%">A 29.8%</div></div>
+<table class="prob-table tnum"><thead><tr><th>Source</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>
+<tr><td>Elo</td><td>48.1%</td><td>26.9%</td><td>25.0%</td></tr>
+<tr><td>Dixon-Coles</td><td>40.0%</td><td>25.4%</td><td>34.6%</td></tr>
+<tr class="row-consensus"><td>Consensus</td><td>44.0%</td><td>26.2%</td><td>29.8%</td></tr>
+</tbody></table>
+<div class="slip-pick-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-15" data-slip-key="1x2_H" onclick="toggleSlipLeg('match-15','1x2_H',event)">+ Slip Man United (44%)</button><button type="button" class="slip-add-btn" data-slip-match="match-15" data-slip-key="1x2_D" onclick="toggleSlipLeg('match-15','1x2_D',event)">+ Slip Draw (26%)</button><button type="button" class="slip-add-btn" data-slip-match="match-15" data-slip-key="1x2_A" onclick="toggleSlipLeg('match-15','1x2_A',event)">+ Slip Nott&#x27;m Forest (30%)</button></div>
+</div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>
+<div class="derived-grid">
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div><div class="two-bar tnum"><div class="pseg seg-over" style="width:54.9%">O 55%</div><div class="pseg seg-under" style="width:45.1%">U 45%</div></div><div class="derived-sub tnum">Model only &mdash; no market odds</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-15" data-slip-key="ou_over" onclick="toggleSlipLeg('match-15','ou_over',event)">+ Slip Over 2.5</button><button type="button" class="slip-add-btn" data-slip-match="match-15" data-slip-key="ou_under" onclick="toggleSlipLeg('match-15','ou_under',event)">+ Slip Under 2.5</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span><span class="unval-tag">No odds &middot; unvalidated</span></div><div class="two-bar tnum"><div class="pseg seg-yes" style="width:58.4%">Yes 58%</div><div class="pseg seg-no" style="width:41.6%">No 42%</div></div><div class="derived-sub tnum">Yes 58.4% / No 41.6%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-15" data-slip-key="btts_yes" onclick="toggleSlipLeg('match-15','btts_yes',event)">+ Slip BTTS Yes</button><button type="button" class="slip-add-btn" data-slip-match="match-15" data-slip-key="btts_no" onclick="toggleSlipLeg('match-15','btts_no',event)">+ Slip BTTS No</button></div></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>
+<div class="score-pills tnum">
+<div class="score-pill"><strong>1-1</strong><span>11.9%</span></div>
+<div class="score-pill"><strong>2-1</strong><span>8.7%</span></div>
+<div class="score-pill"><strong>1-0</strong><span>8.1%</span></div>
+<div class="score-pill"><strong>1-2</strong><span>8.0%</span></div>
+<div class="score-pill"><strong>0-1</strong><span>7.5%</span></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>
+<div class="compare-grid">
+<div class="compare-card"><div class="compare-label">Best-Calibrated Pick (1X2 Only)</div><div class="compare-pick">Man United to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>44.0%</strong> &middot; all sources agree — 2 sources, no market</div></div>
+<div class="compare-card"><div class="compare-label">Best Pick (All Markets)</div><div class="compare-pick">Both teams to score</div><div class="compare-meta tnum"><span class="mkt-chip mkt-btts">BTTS</span><strong>58.4%</strong> &middot; No odds · unvalidated</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="match-row-wrap" id="match-16">
+<div class="match-row" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this);}"><div class="team-side home"><span class="team-name">Crystal Palace</span><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">CPA</text></svg></div><div class="kickoff-cell"><span class="kickoff-time tnum">19:00</span><span class="day-offset-badge tnum">+6d</span></div><div class="team-side away"><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#14453d" stroke="#2dd4bf" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">ARS</text></svg><span class="team-name">Arsenal</span></div><svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="match-drawer">
+<div class="drawer-grid">
+<div class="drawer-block">
+<div class="block-hdr">
+<span class="block-title">1X2 Consensus vs Market</span>
+<span class="no-odds-pill">NO ODDS &middot; 2 sources, no market</span>
+</div>
+<div class="prob-bar-3 tnum"><div class="pseg pseg-h" style="width:11.1%">H 11.1%</div><div class="pseg pseg-d" style="width:20.0%">D 20.0%</div><div class="pseg pseg-a" style="width:68.9%">A 68.9%</div></div>
+<table class="prob-table tnum"><thead><tr><th>Source</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>
+<tr><td>Elo</td><td>10.2%</td><td>20.8%</td><td>69.1%</td></tr>
+<tr><td>Dixon-Coles</td><td>12.0%</td><td>19.2%</td><td>68.8%</td></tr>
+<tr class="row-consensus"><td>Consensus</td><td>11.1%</td><td>20.0%</td><td>68.9%</td></tr>
+</tbody></table>
+<div class="slip-pick-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-16" data-slip-key="1x2_H" onclick="toggleSlipLeg('match-16','1x2_H',event)">+ Slip Crystal Palace (11%)</button><button type="button" class="slip-add-btn" data-slip-match="match-16" data-slip-key="1x2_D" onclick="toggleSlipLeg('match-16','1x2_D',event)">+ Slip Draw (20%)</button><button type="button" class="slip-add-btn" data-slip-match="match-16" data-slip-key="1x2_A" onclick="toggleSlipLeg('match-16','1x2_A',event)">+ Slip Arsenal (69%)</button></div>
+</div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>
+<div class="derived-grid">
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div><div class="two-bar tnum"><div class="pseg seg-over" style="width:56.3%">O 56%</div><div class="pseg seg-under" style="width:43.7%">U 44%</div></div><div class="derived-sub tnum">Model only &mdash; no market odds</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-16" data-slip-key="ou_over" onclick="toggleSlipLeg('match-16','ou_over',event)">+ Slip Over 2.5</button><button type="button" class="slip-add-btn" data-slip-match="match-16" data-slip-key="ou_under" onclick="toggleSlipLeg('match-16','ou_under',event)">+ Slip Under 2.5</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span><span class="unval-tag">No odds &middot; unvalidated</span></div><div class="two-bar tnum"><div class="pseg seg-yes" style="width:48.2%">Yes 48%</div><div class="pseg seg-no" style="width:51.8%">No 52%</div></div><div class="derived-sub tnum">Yes 48.2% / No 51.8%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-16" data-slip-key="btts_yes" onclick="toggleSlipLeg('match-16','btts_yes',event)">+ Slip BTTS Yes</button><button type="button" class="slip-add-btn" data-slip-match="match-16" data-slip-key="btts_no" onclick="toggleSlipLeg('match-16','btts_no',event)">+ Slip BTTS No</button></div></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>
+<div class="score-pills tnum">
+<div class="score-pill"><strong>0-2</strong><span>12.3%</span></div>
+<div class="score-pill"><strong>0-1</strong><span>11.2%</span></div>
+<div class="score-pill"><strong>1-2</strong><span>9.6%</span></div>
+<div class="score-pill"><strong>1-1</strong><span>9.2%</span></div>
+<div class="score-pill"><strong>0-3</strong><span>8.9%</span></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>
+<div class="compare-grid">
+<div class="compare-card"><div class="compare-label">Best-Calibrated Pick (1X2 Only)</div><div class="compare-pick">Arsenal to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>68.9%</strong> &middot; all sources agree — 2 sources, no market</div></div>
+<div class="compare-card"><div class="compare-label">Best Pick (All Markets)</div><div class="compare-pick">Arsenal to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>68.9%</strong> &middot; Matches 1X2 baseline</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="league-card" data-league="Primeira Liga" data-league-short="Primeira Liga"><div class="league-hdr"><span>Portugal - Primeira Liga</span><span class="league-cnt tnum">1</span></div>
+<div class="match-row-wrap" id="match-14">
+<div class="match-row" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this);}"><div class="team-side home"><span class="team-name">Santa Clara</span><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">SCL</text></svg></div><div class="kickoff-cell"><span class="kickoff-time tnum">15:30</span><span class="day-offset-badge tnum">+6d</span></div><div class="team-side away"><svg class="team-shield" viewBox="0 0 28 30" width="24" height="26" aria-hidden="true" focusable="false"><path d="M14 1.5L25.5 5.5V15.2C25.5 21.8 20.6 26.4 14 28.5C7.4 26.4 2.5 21.8 2.5 15.2V5.5L14 1.5Z" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.35" stroke-linejoin="round"/><text x="14" y="17.5" text-anchor="middle" fill="#F4F4F5" font-size="8.2" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" letter-spacing="0.4">EST</text></svg><span class="team-name">Estrela</span></div><svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="match-drawer">
+<div class="drawer-grid">
+<div class="drawer-block">
+<div class="block-hdr">
+<span class="block-title">1X2 Consensus vs Market</span>
+<span class="no-odds-pill">NO ODDS &middot; 2 sources, no market</span>
+</div>
+<div class="prob-bar-3 tnum"><div class="pseg pseg-h" style="width:56.4%">H 56.4%</div><div class="pseg pseg-d" style="width:24.8%">D 24.8%</div><div class="pseg pseg-a" style="width:18.7%">A 18.7%</div></div>
+<table class="prob-table tnum"><thead><tr><th>Source</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>
+<tr><td>Elo</td><td>58.4%</td><td>24.5%</td><td>17.1%</td></tr>
+<tr><td>Dixon-Coles</td><td>54.5%</td><td>25.2%</td><td>20.4%</td></tr>
+<tr class="row-consensus"><td>Consensus</td><td>56.4%</td><td>24.8%</td><td>18.7%</td></tr>
+</tbody></table>
+<div class="slip-pick-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-14" data-slip-key="1x2_H" onclick="toggleSlipLeg('match-14','1x2_H',event)">+ Slip Santa Clara (56%)</button><button type="button" class="slip-add-btn" data-slip-match="match-14" data-slip-key="1x2_D" onclick="toggleSlipLeg('match-14','1x2_D',event)">+ Slip Draw (25%)</button><button type="button" class="slip-add-btn" data-slip-match="match-14" data-slip-key="1x2_A" onclick="toggleSlipLeg('match-14','1x2_A',event)">+ Slip Estrela (19%)</button></div>
+</div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Derived Markets (Dixon-Coles)</span></div>
+<div class="derived-grid">
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Over / Under 2.5 Goals</span></div><div class="two-bar tnum"><div class="pseg seg-over" style="width:46.9%">O 47%</div><div class="pseg seg-under" style="width:53.1%">U 53%</div></div><div class="derived-sub tnum">Model only &mdash; no market odds</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-14" data-slip-key="ou_over" onclick="toggleSlipLeg('match-14','ou_over',event)">+ Slip Over 2.5</button><button type="button" class="slip-add-btn" data-slip-match="match-14" data-slip-key="ou_under" onclick="toggleSlipLeg('match-14','ou_under',event)">+ Slip Under 2.5</button></div></div>
+<div class="derived-card"><div class="derived-hdr"><span class="derived-name">Both Teams to Score (BTTS)</span><span class="unval-tag">No odds &middot; unvalidated</span></div><div class="two-bar tnum"><div class="pseg seg-yes" style="width:48.3%">Yes 48%</div><div class="pseg seg-no" style="width:51.7%">No 52%</div></div><div class="derived-sub tnum">Yes 48.3% / No 51.7%</div><div class="derived-slip-row tnum"><button type="button" class="slip-add-btn" data-slip-match="match-14" data-slip-key="btts_yes" onclick="toggleSlipLeg('match-14','btts_yes',event)">+ Slip BTTS Yes</button><button type="button" class="slip-add-btn" data-slip-match="match-14" data-slip-key="btts_no" onclick="toggleSlipLeg('match-14','btts_no',event)">+ Slip BTTS No</button></div></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Top 5 Correct Scorelines</span></div>
+<div class="score-pills tnum">
+<div class="score-pill"><strong>1-0</strong><span>12.5%</span></div>
+<div class="score-pill"><strong>1-1</strong><span>11.9%</span></div>
+<div class="score-pill"><strong>2-0</strong><span>10.6%</span></div>
+<div class="score-pill"><strong>2-1</strong><span>9.6%</span></div>
+<div class="score-pill"><strong>0-0</strong><span>8.1%</span></div>
+</div></div>
+<div class="drawer-block">
+<div class="block-hdr"><span class="block-title">Second-Opinion Pick Comparison</span></div>
+<div class="compare-grid">
+<div class="compare-card"><div class="compare-label">Best-Calibrated Pick (1X2 Only)</div><div class="compare-pick">Santa Clara to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>56.4%</strong> &middot; all sources agree — 2 sources, no market</div></div>
+<div class="compare-card"><div class="compare-label">Best Pick (All Markets)</div><div class="compare-pick">Santa Clara to win</div><div class="compare-meta tnum"><span class="mkt-chip mkt-1x2">1X2</span><strong>56.4%</strong> &middot; Matches 1X2 baseline</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<section class="calibration-card" aria-label="Calibration and Market Reality"><div class="calibration-title">Calibration &amp; Market Reality</div><p style="font-size:0.8rem;color:var(--text-sec);">Honest 8-season out-of-sample backtest diagnostics across 9 European leagues. These probabilities are an independent statistical second opinion &mdash; not a claim of beating sharp bookmakers.</p><ul class="calibration-list tnum"><li class="cal-item"><strong>Negative Pinnacle CLV (-2.4% to -3.5%)</strong>Across out-of-sample backtests, model prices trail Pinnacle closing lines by -2.4% to -3.5% CLV. None of these models consistently beat sharp closing markets.</li><li class="cal-item"><strong>1X2 Baseline Well-Calibrated (50.5% vs 51.3%)</strong>Match-result consensus picks are well-calibrated: 50.5% average stated confidence vs 51.3% actual hit rate.</li><li class="cal-item"><strong>All-Market Overconfidence (~7pp hot)</strong>Derived Dixon-Coles markets (O/U 2.5, BTTS, AH) run ~7pp overconfident on average (stated ~65% vs ~58% actual).</li><li class="cal-item"><strong>Unvalidated BTTS &amp; Losing Parlays</strong>BTTS has never been validated against historical bookmaker odds. Multi-leg parlay/accumulator backtests lose money over time due to compounding vig and calibration error.</li></ul></section>
+<footer class="site-footer"><div class="footer-top"><span class="age-badge">18+</span><span class="footer-heading">Informational &amp; Statistical Research Only</span></div><p>The Second Opinion publishes independent statistical match probabilities for informational and research purposes only. This site does not accept, facilitate, or broker wagers, does not provide financial or betting advice, and makes no guarantee of profit or accuracy. Highest probability indicates the most likely modeled outcome, not positive expected value against market odds.</p><p>All interface components and team monogram shields are original geometric graphics created for this project, with no affiliation to, endorsement by, or connection with any third-party sports application, league, or football club.</p></footer>
+</main>
+<div class="my-slip-shell" id="my-slip-shell"><div class="my-slip-inner"><section class="my-slip-panel" id="my-slip-panel" aria-label="My Slip"><div class="my-slip-bar" role="button" tabindex="0" onclick="toggleSlipDrawer()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSlipDrawer();}"><div class="my-slip-bar-left"><span class="my-slip-title">My Slip</span><span class="my-slip-count empty tnum" id="my-slip-count">0 legs</span><div class="my-slip-summary tnum" id="my-slip-summary"></div></div><svg class="my-slip-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 12.5L10 8L14.5 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="my-slip-drawer" id="my-slip-drawer"><ul class="my-slip-legs" id="my-slip-legs"></ul><div class="my-slip-footer"><span class="my-slip-caveat" id="my-slip-caveat"></span><button type="button" class="my-slip-clear" onclick="clearSlip()">Clear All</button></div></div></section></div></div>
+<script type='application/json' id='match-picks-data'>{"match-0":{"id":"match-0","date":"2026-12-21","kickoff":"18:45","league":"Primeira Liga","home":"Rio Ave","away":"Benfica","has_odds":true,"picks":{"1x2_H":{"market":"1X2","code":"H","selection":"Rio Ave to win","prob":0.0662,"book_odds":17.12,"cal_tag":"Well-Calibrated 1X2","cal_cls":"cal-good","unvalidated":false},"1x2_D":{"market":"1X2","code":"D","selection":"Draw","prob":0.1198,"book_odds":9.42,"cal_tag":"Well-Calibrated 1X2","cal_cls":"cal-good","unvalidated":false},"1x2_A":{"market":"1X2","code":"A","selection":"Benfica to win","prob":0.814,"book_odds":1.2,"cal_tag":"Well-Calibrated 1X2","cal_cls":"cal-good","unvalidated":false},"ou_over":{"market":"O/U","selection":"Over 2.5 goals","prob":0.7251,"book_odds":1.35,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ou_under":{"market":"O/U","selection":"Under 2.5 goals","prob":0.2749,"book_odds":3.9,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ah_home":{"market":"AH","selection":"Rio Ave covers AH +2.5","prob":0.5658,"book_odds":1.97,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ah_away":{"market":"AH","selection":"Benfica covers AH +2.5","prob":0.4342,"book_odds":2.03,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"btts_yes":{"market":"BTTS","selection":"Both teams to score","prob":0.4931,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true},"btts_no":{"market":"BTTS","selection":"One or both teams kept clean","prob":0.5069,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true}},"best_1x2_key":"1x2_A","best_all_key":"1x2_A","best_all_no_btts_key":"1x2_A"},"match-1":{"id":"match-1","date":"2026-12-21","kickoff":"19:30","league":"Segunda Division","home":"Celta B","away":"Eldense","has_odds":true,"picks":{"1x2_H":{"market":"1X2","code":"H","selection":"Celta B to win","prob":0.4052,"book_odds":2.79,"cal_tag":"Well-Calibrated 1X2","cal_cls":"cal-good","unvalidated":false},"1x2_D":{"market":"1X2","code":"D","selection":"Draw","prob":0.2725,"book_odds":3.55,"cal_tag":"Well-Calibrated 1X2","cal_cls":"cal-good","unvalidated":false},"1x2_A":{"market":"1X2","code":"A","selection":"Eldense to win","prob":0.3223,"book_odds":2.78,"cal_tag":"Well-Calibrated 1X2","cal_cls":"cal-good","unvalidated":false},"ou_over":{"market":"O/U","selection":"Over 2.5 goals","prob":0.5775,"book_odds":1.96,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ou_under":{"market":"O/U","selection":"Under 2.5 goals","prob":0.4225,"book_odds":2.04,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ah_home":{"market":"AH","selection":"Celta B covers AH 0","prob":0.4166,"book_odds":2.01,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ah_away":{"market":"AH","selection":"Eldense covers AH 0","prob":0.3359,"book_odds":1.99,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"btts_yes":{"market":"BTTS","selection":"Both teams to score","prob":0.6051,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true},"btts_no":{"market":"BTTS","selection":"One or both teams kept clean","prob":0.3949,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true}},"best_1x2_key":"1x2_H","best_all_key":"btts_yes","best_all_no_btts_key":"ou_over"},"match-2":{"id":"match-2","date":"2026-12-21","kickoff":"20:00","league":"EPL","home":"Chelsea","away":"Aston Villa","has_odds":true,"picks":{"1x2_H":{"market":"1X2","code":"H","selection":"Chelsea to win","prob":0.4349,"book_odds":2.1,"cal_tag":"Well-Calibrated 1X2","cal_cls":"cal-good","unvalidated":false},"1x2_D":{"market":"1X2","code":"D","selection":"Draw","prob":0.2566,"book_odds":4.03,"cal_tag":"Well-Calibrated 1X2","cal_cls":"cal-good","unvalidated":false},"1x2_A":{"market":"1X2","code":"A","selection":"Aston Villa to win","prob":0.3085,"book_odds":3.63,"cal_tag":"Well-Calibrated 1X2","cal_cls":"cal-good","unvalidated":false},"ou_over":{"market":"O/U","selection":"Over 2.5 goals","prob":0.73,"book_odds":1.64,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ou_under":{"market":"O/U","selection":"Under 2.5 goals","prob":0.27,"book_odds":2.56,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ah_home":{"market":"AH","selection":"Chelsea covers AH -0.5","prob":0.4365,"book_odds":2.07,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ah_away":{"market":"AH","selection":"Aston Villa covers AH -0.5","prob":0.5635,"book_odds":1.93,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"btts_yes":{"market":"BTTS","selection":"Both teams to score","prob":0.7226,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true},"btts_no":{"market":"BTTS","selection":"One or both teams kept clean","prob":0.2774,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true}},"best_1x2_key":"1x2_H","best_all_key":"ou_over","best_all_no_btts_key":"ou_over"},"match-3":{"id":"match-3","date":"2026-12-21","kickoff":"20:00","league":"La Liga","home":"Ath Bilbao","away":"Betis","has_odds":true,"picks":{"1x2_H":{"market":"1X2","code":"H","selection":"Ath Bilbao to win","prob":0.4254,"book_odds":2.04,"cal_tag":"Well-Calibrated 1X2","cal_cls":"cal-good","unvalidated":false},"1x2_D":{"market":"1X2","code":"D","selection":"Draw","prob":0.264,"book_odds":3.97,"cal_tag":"Well-Calibrated 1X2","cal_cls":"cal-good","unvalidated":false},"1x2_A":{"market":"1X2","code":"A","selection":"Betis to win","prob":0.3106,"book_odds":3.89,"cal_tag":"Well-Calibrated 1X2","cal_cls":"cal-good","unvalidated":false},"ou_over":{"market":"O/U","selection":"Over 2.5 goals","prob":0.5432,"book_odds":1.79,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ou_under":{"market":"O/U","selection":"Under 2.5 goals","prob":0.4568,"book_odds":2.27,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ah_home":{"market":"AH","selection":"Ath Bilbao covers AH -0.5","prob":0.4102,"book_odds":2.01,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ah_away":{"market":"AH","selection":"Betis covers AH -0.5","prob":0.5898,"book_odds":1.99,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"btts_yes":{"market":"BTTS","selection":"Both teams to score","prob":0.5788,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true},"btts_no":{"market":"BTTS","selection":"One or both teams kept clean","prob":0.4212,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true}},"best_1x2_key":"1x2_H","best_all_key":"ah_away","best_all_no_btts_key":"ah_away"},"match-4":{"id":"match-4","date":"2026-12-21","kickoff":"20:45","league":"Primeira Liga","home":"Famalicao","away":"Porto","has_odds":true,"picks":{"1x2_H":{"market":"1X2","code":"H","selection":"Famalicao to win","prob":0.1397,"book_odds":7.13,"cal_tag":"Well-Calibrated 1X2","cal_cls":"cal-good","unvalidated":false},"1x2_D":{"market":"1X2","code":"D","selection":"Draw","prob":0.2159,"book_odds":4.72,"cal_tag":"Well-Calibrated 1X2","cal_cls":"cal-good","unvalidated":false},"1x2_A":{"market":"1X2","code":"A","selection":"Porto to win","prob":0.6444,"book_odds":1.54,"cal_tag":"Well-Calibrated 1X2","cal_cls":"cal-good","unvalidated":false},"ou_over":{"market":"O/U","selection":"Over 2.5 goals","prob":0.4451,"book_odds":1.9,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ou_under":{"market":"O/U","selection":"Under 2.5 goals","prob":0.5549,"book_odds":2.11,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ah_home":{"market":"AH","selection":"Famalicao covers AH +1.2","prob":0.5552,"book_odds":1.89,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ah_away":{"market":"AH","selection":"Porto covers AH +1.2","prob":0.3167,"book_odds":2.12,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"btts_yes":{"market":"BTTS","selection":"Both teams to score","prob":0.4496,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true},"btts_no":{"market":"BTTS","selection":"One or both teams kept clean","prob":0.5504,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true}},"best_1x2_key":"1x2_A","best_all_key":"1x2_A","best_all_no_btts_key":"1x2_A"},"match-5":{"id":"match-5","date":"2026-12-22","kickoff":"18:45","league":"Primeira Liga","home":"Sp Braga","away":"Academico Viseu","has_odds":false,"picks":{"1x2_H":{"market":"1X2","code":"H","selection":"Sp Braga to win","prob":0.5843,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_D":{"market":"1X2","code":"D","selection":"Draw","prob":0.2379,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_A":{"market":"1X2","code":"A","selection":"Academico Viseu to win","prob":0.1778,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"ou_over":{"market":"O/U","selection":"Over 2.5 goals","prob":0.5101,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ou_under":{"market":"O/U","selection":"Under 2.5 goals","prob":0.4899,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"btts_yes":{"market":"BTTS","selection":"Both teams to score","prob":0.517,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true},"btts_no":{"market":"BTTS","selection":"One or both teams kept clean","prob":0.483,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true}},"best_1x2_key":"1x2_H","best_all_key":"1x2_H","best_all_no_btts_key":"1x2_H"},"match-6":{"id":"match-6","date":"2026-12-22","kickoff":"20:45","league":"Primeira Liga","home":"Sp Lisbon","away":"Estoril","has_odds":false,"picks":{"1x2_H":{"market":"1X2","code":"H","selection":"Sp Lisbon to win","prob":0.8484,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_D":{"market":"1X2","code":"D","selection":"Draw","prob":0.111,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_A":{"market":"1X2","code":"A","selection":"Estoril to win","prob":0.0406,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"ou_over":{"market":"O/U","selection":"Over 2.5 goals","prob":0.7532,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ou_under":{"market":"O/U","selection":"Under 2.5 goals","prob":0.2468,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"btts_yes":{"market":"BTTS","selection":"Both teams to score","prob":0.5111,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true},"btts_no":{"market":"BTTS","selection":"One or both teams kept clean","prob":0.4889,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true}},"best_1x2_key":"1x2_H","best_all_key":"1x2_H","best_all_no_btts_key":"1x2_H"},"match-7":{"id":"match-7","date":"2026-12-26","kickoff":"15:00","league":"EPL","home":"Everton","away":"Sunderland","has_odds":false,"picks":{"1x2_H":{"market":"1X2","code":"H","selection":"Everton to win","prob":0.4765,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_D":{"market":"1X2","code":"D","selection":"Draw","prob":0.2811,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_A":{"market":"1X2","code":"A","selection":"Sunderland to win","prob":0.2424,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"ou_over":{"market":"O/U","selection":"Over 2.5 goals","prob":0.3567,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ou_under":{"market":"O/U","selection":"Under 2.5 goals","prob":0.6433,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"btts_yes":{"market":"BTTS","selection":"Both teams to score","prob":0.4131,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true},"btts_no":{"market":"BTTS","selection":"One or both teams kept clean","prob":0.5869,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true}},"best_1x2_key":"1x2_H","best_all_key":"ou_under","best_all_no_btts_key":"ou_under"},"match-8":{"id":"match-8","date":"2026-12-26","kickoff":"15:00","league":"EPL","home":"Fulham","away":"Brighton","has_odds":false,"picks":{"1x2_H":{"market":"1X2","code":"H","selection":"Fulham to win","prob":0.2689,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_D":{"market":"1X2","code":"D","selection":"Draw","prob":0.284,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_A":{"market":"1X2","code":"A","selection":"Brighton to win","prob":0.4471,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"ou_over":{"market":"O/U","selection":"Over 2.5 goals","prob":0.363,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ou_under":{"market":"O/U","selection":"Under 2.5 goals","prob":0.637,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"btts_yes":{"market":"BTTS","selection":"Both teams to score","prob":0.4154,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true},"btts_no":{"market":"BTTS","selection":"One or both teams kept clean","prob":0.5846,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true}},"best_1x2_key":"1x2_A","best_all_key":"ou_under","best_all_no_btts_key":"ou_under"},"match-9":{"id":"match-9","date":"2026-12-26","kickoff":"15:00","league":"Championship","home":"Cardiff","away":"Millwall","has_odds":false,"picks":{"1x2_H":{"market":"1X2","code":"H","selection":"Cardiff to win","prob":0.3688,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_D":{"market":"1X2","code":"D","selection":"Draw","prob":0.2509,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_A":{"market":"1X2","code":"A","selection":"Millwall to win","prob":0.3803,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"ou_over":{"market":"O/U","selection":"Over 2.5 goals","prob":0.7008,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ou_under":{"market":"O/U","selection":"Under 2.5 goals","prob":0.2992,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"btts_yes":{"market":"BTTS","selection":"Both teams to score","prob":0.7011,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true},"btts_no":{"market":"BTTS","selection":"One or both teams kept clean","prob":0.2989,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true}},"best_1x2_key":"1x2_A","best_all_key":"btts_yes","best_all_no_btts_key":"ou_over"},"match-10":{"id":"match-10","date":"2026-12-26","kickoff":"15:00","league":"Championship","home":"Wolves","away":"Swansea","has_odds":false,"picks":{"1x2_H":{"market":"1X2","code":"H","selection":"Wolves to win","prob":0.5105,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_D":{"market":"1X2","code":"D","selection":"Draw","prob":0.2586,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_A":{"market":"1X2","code":"A","selection":"Swansea to win","prob":0.2309,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"ou_over":{"market":"O/U","selection":"Over 2.5 goals","prob":0.4931,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ou_under":{"market":"O/U","selection":"Under 2.5 goals","prob":0.5069,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"btts_yes":{"market":"BTTS","selection":"Both teams to score","prob":0.5161,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true},"btts_no":{"market":"BTTS","selection":"One or both teams kept clean","prob":0.4839,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true}},"best_1x2_key":"1x2_H","best_all_key":"btts_yes","best_all_no_btts_key":"1x2_H"},"match-11":{"id":"match-11","date":"2026-12-26","kickoff":"15:00","league":"Championship","home":"West Ham","away":"Norwich","has_odds":false,"picks":{"1x2_H":{"market":"1X2","code":"H","selection":"West Ham to win","prob":0.5308,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_D":{"market":"1X2","code":"D","selection":"Draw","prob":0.2386,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_A":{"market":"1X2","code":"A","selection":"Norwich to win","prob":0.2307,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"ou_over":{"market":"O/U","selection":"Over 2.5 goals","prob":0.6661,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ou_under":{"market":"O/U","selection":"Under 2.5 goals","prob":0.3339,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"btts_yes":{"market":"BTTS","selection":"Both teams to score","prob":0.648,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true},"btts_no":{"market":"BTTS","selection":"One or both teams kept clean","prob":0.352,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true}},"best_1x2_key":"1x2_H","best_all_key":"ou_over","best_all_no_btts_key":"ou_over"},"match-12":{"id":"match-12","date":"2026-12-26","kickoff":"20:00","league":"EPL","home":"Newcastle","away":"Man City","has_odds":false,"picks":{"1x2_H":{"market":"1X2","code":"H","selection":"Newcastle to win","prob":0.2481,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_D":{"market":"1X2","code":"D","selection":"Draw","prob":0.2516,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_A":{"market":"1X2","code":"A","selection":"Man City to win","prob":0.5003,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"ou_over":{"market":"O/U","selection":"Over 2.5 goals","prob":0.582,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ou_under":{"market":"O/U","selection":"Under 2.5 goals","prob":0.418,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"btts_yes":{"market":"BTTS","selection":"Both teams to score","prob":0.5979,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true},"btts_no":{"market":"BTTS","selection":"One or both teams kept clean","prob":0.4021,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true}},"best_1x2_key":"1x2_A","best_all_key":"btts_yes","best_all_no_btts_key":"ou_over"},"match-13":{"id":"match-13","date":"2026-12-27","kickoff":"14:00","league":"EPL","home":"Coventry","away":"Chelsea","has_odds":false,"picks":{"1x2_H":{"market":"1X2","code":"H","selection":"Coventry to win","prob":0.288,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_D":{"market":"1X2","code":"D","selection":"Draw","prob":0.2421,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_A":{"market":"1X2","code":"A","selection":"Chelsea to win","prob":0.4699,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"ou_over":{"market":"O/U","selection":"Over 2.5 goals","prob":0.7375,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ou_under":{"market":"O/U","selection":"Under 2.5 goals","prob":0.2625,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"btts_yes":{"market":"BTTS","selection":"Both teams to score","prob":0.7165,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true},"btts_no":{"market":"BTTS","selection":"One or both teams kept clean","prob":0.2835,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true}},"best_1x2_key":"1x2_A","best_all_key":"ou_over","best_all_no_btts_key":"ou_over"},"match-14":{"id":"match-14","date":"2026-12-27","kickoff":"15:30","league":"Primeira Liga","home":"Santa Clara","away":"Estrela","has_odds":false,"picks":{"1x2_H":{"market":"1X2","code":"H","selection":"Santa Clara to win","prob":0.5645,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_D":{"market":"1X2","code":"D","selection":"Draw","prob":0.2481,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_A":{"market":"1X2","code":"A","selection":"Estrela to win","prob":0.1874,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"ou_over":{"market":"O/U","selection":"Over 2.5 goals","prob":0.4688,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ou_under":{"market":"O/U","selection":"Under 2.5 goals","prob":0.5312,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"btts_yes":{"market":"BTTS","selection":"Both teams to score","prob":0.4835,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true},"btts_no":{"market":"BTTS","selection":"One or both teams kept clean","prob":0.5165,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true}},"best_1x2_key":"1x2_H","best_all_key":"1x2_H","best_all_no_btts_key":"1x2_H"},"match-15":{"id":"match-15","date":"2026-12-27","kickoff":"16:30","league":"EPL","home":"Man United","away":"Nott'm Forest","has_odds":false,"picks":{"1x2_H":{"market":"1X2","code":"H","selection":"Man United to win","prob":0.4403,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_D":{"market":"1X2","code":"D","selection":"Draw","prob":0.2617,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_A":{"market":"1X2","code":"A","selection":"Nott'm Forest to win","prob":0.298,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"ou_over":{"market":"O/U","selection":"Over 2.5 goals","prob":0.5487,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ou_under":{"market":"O/U","selection":"Under 2.5 goals","prob":0.4513,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"btts_yes":{"market":"BTTS","selection":"Both teams to score","prob":0.5839,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true},"btts_no":{"market":"BTTS","selection":"One or both teams kept clean","prob":0.4161,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true}},"best_1x2_key":"1x2_H","best_all_key":"btts_yes","best_all_no_btts_key":"ou_over"},"match-16":{"id":"match-16","date":"2026-12-27","kickoff":"19:00","league":"EPL","home":"Crystal Palace","away":"Arsenal","has_odds":false,"picks":{"1x2_H":{"market":"1X2","code":"H","selection":"Crystal Palace to win","prob":0.1109,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_D":{"market":"1X2","code":"D","selection":"Draw","prob":0.1999,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"1x2_A":{"market":"1X2","code":"A","selection":"Arsenal to win","prob":0.6891,"book_odds":null,"cal_tag":"No Market Odds","cal_cls":"cal-warn","unvalidated":false},"ou_over":{"market":"O/U","selection":"Over 2.5 goals","prob":0.5629,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"ou_under":{"market":"O/U","selection":"Under 2.5 goals","prob":0.4371,"book_odds":null,"cal_tag":"~7pp Overconfident","cal_cls":"cal-warn","unvalidated":false},"btts_yes":{"market":"BTTS","selection":"Both teams to score","prob":0.4819,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true},"btts_no":{"market":"BTTS","selection":"One or both teams kept clean","prob":0.5181,"book_odds":null,"cal_tag":"Unvalidated BTTS","cal_cls":"cal-unval","unvalidated":true}},"best_1x2_key":"1x2_A","best_all_key":"1x2_A","best_all_no_btts_key":"1x2_A"}}</script>
+<script>(function() {
+  var state = { date: null, league: 'ALL', mode: 'all', slipMode: '1x2', includeBtts: false, slipOpen: false };
+  var matchData = {};
+  var mySlip = {}; // { matchId: pickKey } — enforces max 1 leg per match
+  var lastAutoPresets = {};
+
+  function loadMatchData() {
+    var el = document.getElementById('match-picks-data');
+    if (!el) return;
+    try {
+      matchData = JSON.parse(el.textContent || '{}');
+    } catch (e) {
+      matchData = {};
+    }
+  }
+
+  function escHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function fmtFairOdds(prob) {
+    if (!prob || prob <= 0) return '&mdash;';
+    return (1 / prob).toFixed(2) + 'x';
+  }
+
+  function mktChipClass(mkt) {
+    if (mkt === 'O/U') return 'mkt-ou';
+    if (mkt === 'BTTS') return 'mkt-btts';
+    if (mkt === 'AH') return 'mkt-ah';
+    return 'mkt-1x2';
+  }
+
+  function closeAllDrawers(exceptEl) {
+    document.querySelectorAll('.match-row-wrap.open').forEach(function(el) {
+      if (el !== exceptEl) {
+        el.classList.remove('open');
+        var btn = el.querySelector('.match-row');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  window.toggleMatch = function(rowEl) {
+    var wrap = rowEl.closest('.match-row-wrap');
+    if (!wrap) return;
+    var willOpen = !wrap.classList.contains('open');
+    closeAllDrawers(wrap);
+    wrap.classList.toggle('open', willOpen);
+    rowEl.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  };
+
+  window.jumpToMatch = function(matchId) {
+    var wrap = document.getElementById(matchId);
+    if (!wrap) return;
+    var row = wrap.querySelector('.match-row');
+    closeAllDrawers(wrap);
+    wrap.classList.add('open');
+    if (row) row.setAttribute('aria-expanded', 'true');
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  function rebuildLeaguePills() {
+    var container = document.getElementById('league-pills');
+    if (!container || !state.date) return;
+    var group = document.getElementById('day-' + state.date);
+    var leagues = [];
+    if (group) {
+      group.querySelectorAll('.league-card').forEach(function(card) {
+        leagues.push({ key: card.dataset.league, label: card.dataset.leagueShort || card.dataset.league });
+      });
+    }
+    var validKeys = leagues.map(function(l) { return l.key; });
+    if (state.league !== 'ALL' && validKeys.indexOf(state.league) === -1) {
+      state.league = 'ALL';
+    }
+    var html = '<button type="button" class="filter-pill' + (state.league === 'ALL' ? ' active' : '') +
+      '" data-league="ALL" onclick="setLeague(\'ALL\')">All Leagues</button>';
+    leagues.forEach(function(l) {
+      var active = state.league === l.key ? ' active' : '';
+      html += '<button type="button" class="filter-pill' + active +
+        '" data-league="' + l.key.replace(/"/g, '&quot;') +
+        '" onclick="setLeague(this.dataset.league)">' + l.label + '</button>';
+    });
+    container.innerHTML = html;
+  }
+
+  function getEligibleAutoPicks() {
+    var list = [];
+    Object.keys(matchData).forEach(function(id) {
+      var m = matchData[id];
+      if (!m) return;
+      if (state.date && m.date !== state.date) return;
+      if (state.league !== 'ALL' && m.league !== state.league) return;
+      var key = null;
+      if (state.slipMode === '1x2') {
+        key = m.best_1x2_key;
+      } else {
+        key = state.includeBtts ? m.best_all_key : m.best_all_no_btts_key;
+      }
+      if (!key || !m.picks || !m.picks[key]) return;
+      var p = m.picks[key];
+      if (!p.prob || p.prob <= 0) return;
+      list.push({ matchId: id, pickKey: key, match: m, pick: p });
+    });
+    list.sort(function(a, b) { return b.pick.prob - a.pick.prob; });
+    return list;
+  }
+
+  function renderAutoSlips() {
+    var grid = document.getElementById('slip-presets-grid');
+    if (!grid) return;
+
+    document.querySelectorAll('.slip-mode-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.dataset.slipMode === state.slipMode);
+    });
+    var bttsToggle = document.getElementById('slip-btts-toggle');
+    if (bttsToggle) bttsToggle.classList.toggle('visible', state.slipMode === 'all_markets');
+
+    var subEl = document.getElementById('slip-gen-sub');
+    var picks = getEligibleAutoPicks();
+    if (subEl) {
+      var scope = state.league === 'ALL' ? 'All Leagues' : state.league;
+      subEl.textContent = (state.date ? fmtShortDate(state.date) : '') + ' · ' + scope + ' · ' + picks.length + ' match(es)';
+    }
+
+    var accCount = picks.length >= 4 ? 4 : 3;
+    var presets = [
+      {
+        key: 'single',
+        badge: 'Highest Win Rate',
+        badgeCls: '',
+        title: 'Recommended Single',
+        need: 1,
+        legs: picks.slice(0, 1),
+        warn: state.slipMode === 'all_markets'
+          ? 'Secondary markets run ~7pp overconfident on average vs 8-season backtests.'
+          : 'Single picks avoid compounding bookmaker vig across multiple legs.'
+      },
+      {
+        key: 'double',
+        badge: 'Balanced Combo',
+        badgeCls: 'warn',
+        title: '2-Leg Double',
+        need: 2,
+        legs: picks.slice(0, 2),
+        warn: 'Combined hit rate multiplies across legs (p1 × p2); bookmaker margin also compounds.'
+      },
+      {
+        key: 'acca',
+        badge: 'High Variance / For Fun',
+        badgeCls: 'fun',
+        title: accCount + '-Leg Accumulator',
+        need: 3,
+        legs: picks.slice(0, accCount),
+        warn: 'Bookmaker vig compounds across every leg — 8-season backtests show parlays lose money long-term.'
+      }
+    ];
+
+    lastAutoPresets = {};
+    var html = '';
+    presets.forEach(function(pr) {
+      html += '<div class="slip-preset">';
+      html += '<div class="slip-preset-top">';
+      html += '<span class="slip-preset-badge ' + pr.badgeCls + '">' + escHtml(pr.badge) + '</span>';
+      html += '<span class="slip-preset-name">' + escHtml(pr.title) + '</span>';
+      html += '</div>';
+
+      if (pr.legs.length < pr.need) {
+        html += '<div class="slip-preset-empty">Not enough matches in the current date/league filter (need at least ' + pr.need + ', found ' + picks.length + ').</div>';
+      } else {
+        lastAutoPresets[pr.key] = pr.legs.map(function(x) { return { matchId: x.matchId, pickKey: x.pickKey }; });
+        var joint = 1.0;
+        var sumP = 0.0;
+        html += '<ul class="slip-preset-legs">';
+        pr.legs.forEach(function(leg) {
+          joint *= leg.pick.prob;
+          sumP += leg.pick.prob;
+          html += '<li class="slip-preset-leg">' +
+            '<div><span class="mkt-chip ' + mktChipClass(leg.pick.market) + '">' + escHtml(leg.pick.market) + '</span> ' +
+            '<span>' + escHtml(leg.pick.selection) + '</span>' +
+            '<span class="slip-preset-leg-meta">' + escHtml(leg.match.home + ' vs ' + leg.match.away) + '</span></div>' +
+            '<strong class="tnum">' + (leg.pick.prob * 100).toFixed(1) + '%</strong>' +
+            '</li>';
+        });
+        html += '</ul>';
+        var avgP = (sumP / pr.legs.length) * 100;
+        var jointPct = (joint * 100).toFixed(1);
+        html += '<div class="slip-preset-metrics tnum">';
+        if (pr.legs.length > 1) {
+          html += '<div>' + pr.legs.length + ' legs @ ~' + avgP.toFixed(1) + '% avg = <strong>' + jointPct + '% combined hit rate</strong></div>';
+        } else {
+          html += '<div>Model win prob: <strong>' + jointPct + '%</strong></div>';
+        }
+        html += '<div>Fair decimal odds: <strong>' + fmtFairOdds(joint) + '</strong></div>';
+        html += '</div>';
+        html += '<div class="slip-preset-warn">' + escHtml(pr.warn) + '</div>';
+        html += '<button type="button" class="slip-load-btn" onclick="loadAutoSlip(\'' + pr.key + '\')">Load into My Slip</button>';
+      }
+      html += '</div>';
+    });
+
+    grid.innerHTML = html;
+  }
+
+  function syncSlipButtons() {
+    document.querySelectorAll('.slip-add-btn').forEach(function(btn) {
+      var mid = btn.dataset.slipMatch;
+      var pkey = btn.dataset.slipKey;
+      var active = Boolean(mySlip[mid] && mySlip[mid] === pkey);
+      btn.classList.toggle('in-slip', active);
+    });
+  }
+
+  function renderMySlip() {
+    var panel = document.getElementById('my-slip-panel');
+    var countEl = document.getElementById('my-slip-count');
+    var summaryEl = document.getElementById('my-slip-summary');
+    var legsEl = document.getElementById('my-slip-legs');
+    var caveatEl = document.getElementById('my-slip-caveat');
+    if (!panel || !countEl || !summaryEl || !legsEl) return;
+
+    var ids = Object.keys(mySlip);
+    var count = ids.length;
+    countEl.textContent = count + (count === 1 ? ' leg' : ' legs');
+    countEl.classList.toggle('empty', count === 0);
+    panel.classList.toggle('open', state.slipOpen);
+
+    if (count === 0) {
+      summaryEl.innerHTML = '<span>Tap <strong>+ Slip</strong> inside any match or load an Auto-Slip</span>';
+      legsEl.innerHTML = '<li class="slip-preset-empty">Your slip is empty. Expand any match row and tap a pick (+ Slip), or click "Load into My Slip" above.</li>';
+      if (caveatEl) caveatEl.textContent = 'Max 1 leg per match. Probabilities are independent statistical estimates, not betting advice.';
+      syncSlipButtons();
+      return;
+    }
+
+    var joint = 1.0;
+    var hasOverconf = false;
+    var hasUnval = false;
+    var hasNoOdds = false;
+    var html = '';
+
+    ids.forEach(function(mid) {
+      var m = matchData[mid];
+      var pkey = mySlip[mid];
+      if (!m || !m.picks || !m.picks[pkey]) return;
+      var p = m.picks[pkey];
+      joint *= p.prob;
+      if (p.cal_tag === '~7pp Overconfident') hasOverconf = true;
+      if (p.unvalidated) hasUnval = true;
+      if (!m.has_odds) hasNoOdds = true;
+
+      var bookTxt = p.book_odds ? (' · Book ~' + p.book_odds.toFixed(2) + 'x') : '';
+      html += '<li class="my-slip-leg">' +
+        '<div class="my-slip-leg-info">' +
+        '<div class="my-slip-leg-top">' +
+        '<span class="mkt-chip ' + mktChipClass(p.market) + '">' + escHtml(p.market) + '</span>' +
+        '<strong>' + escHtml(p.selection) + '</strong>' +
+        '<span class="cal-tag ' + escHtml(p.cal_cls) + '">' + escHtml(p.cal_tag) + '</span>' +
+        '</div>' +
+        '<div class="my-slip-leg-match tnum">' + escHtml(m.home + ' vs ' + m.away) + ' · ' + escHtml(m.league) + ' · ' + escHtml(m.date) + bookTxt + '</div>' +
+        '</div>' +
+        '<div class="my-slip-leg-right tnum">' +
+        '<strong>' + (p.prob * 100).toFixed(1) + '%</strong>' +
+        '<button type="button" class="my-slip-remove" aria-label="Remove leg" onclick="removeSlipLeg(\'' + mid + '\')">&times;</button>' +
+        '</div>' +
+        '</li>';
+    });
+
+    legsEl.innerHTML = html;
+    summaryEl.innerHTML =
+      '<span>Win prob: <strong>' + (joint * 100).toFixed(1) + '%</strong></span>' +
+      '<span>Fair odds: <strong>' + fmtFairOdds(joint) + '</strong></span>';
+
+    if (caveatEl) {
+      var notes = [];
+      if (count >= 2) notes.push('Multi-leg combos compound bookmaker vig and lose long-term in 8-season backtests.');
+      if (hasOverconf) notes.push('Contains secondary markets (~7pp overconfident).');
+      if (hasUnval) notes.push('Contains unvalidated BTTS.');
+      if (hasNoOdds) notes.push('Some legs have no bookmaker odds (2-source model only).');
+      if (!notes.length) notes.push('All legs are calibrated 1X2 picks (still trails Pinnacle CLV by -2.4% to -3.5% in backtests).');
+      caveatEl.textContent = notes.join(' ');
+    }
+    syncSlipButtons();
+  }
+
+  window.setSlipMode = function(modeKey) {
+    state.slipMode = modeKey;
+    renderAutoSlips();
+  };
+
+  window.toggleSlipBtts = function(checked) {
+    state.includeBtts = Boolean(checked);
+    renderAutoSlips();
+  };
+
+  window.loadAutoSlip = function(presetKey) {
+    var legs = lastAutoPresets[presetKey];
+    if (!legs || !legs.length) return;
+    mySlip = {};
+    legs.forEach(function(item) { mySlip[item.matchId] = item.pickKey; });
+    state.slipOpen = true;
+    renderMySlip();
+  };
+
+  window.toggleSlipLeg = function(matchId, pickKey, ev) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    if (mySlip[matchId] === pickKey) {
+      delete mySlip[matchId];
+    } else {
+      mySlip[matchId] = pickKey;
+    }
+    renderMySlip();
+  };
+
+  window.removeSlipLeg = function(matchId) {
+    delete mySlip[matchId];
+    renderMySlip();
+  };
+
+  window.clearSlip = function() {
+    mySlip = {};
+    renderMySlip();
+  };
+
+  window.toggleSlipDrawer = function() {
+    state.slipOpen = !state.slipOpen;
+    renderMySlip();
+  };
+
+  function applyFilters() {
+    document.querySelectorAll('.date-tab').forEach(function(t) {
+      t.classList.toggle('active', t.dataset.date === state.date);
+    });
+    document.querySelectorAll('.date-group').forEach(function(g) {
+      g.classList.toggle('active', g.id === 'day-' + state.date);
+    });
+    var activeGroup = document.getElementById('day-' + state.date);
+    if (activeGroup) {
+      activeGroup.querySelectorAll('.league-card').forEach(function(card) {
+        var show = (state.league === 'ALL' || card.dataset.league === state.league);
+        card.style.display = show ? '' : 'none';
+      });
+    }
+    document.querySelectorAll('.mode-pill').forEach(function(p) {
+      p.classList.toggle('active', p.dataset.mode === state.mode);
+    });
+    var badge = document.getElementById('overconf-badge');
+    if (badge) badge.classList.toggle('visible', state.mode === 'all_markets');
+
+    var p1x2 = document.getElementById('mode-panel-1x2');
+    var pAll = document.getElementById('mode-panel-all');
+    if (p1x2) p1x2.classList.toggle('visible', state.mode === '1x2');
+    if (pAll) pAll.classList.toggle('visible', state.mode === 'all_markets');
+
+    ['mode-panel-1x2', 'mode-panel-all'].forEach(function(pid) {
+      var panel = document.getElementById(pid);
+      if (!panel) return;
+      panel.querySelectorAll('.pick-strip-item').forEach(function(item) {
+        var matchDate = item.dataset.date === state.date;
+        var matchLeague = (state.league === 'ALL' || item.dataset.league === state.league);
+        item.style.display = (matchDate && matchLeague) ? '' : 'none';
+      });
+    });
+
+    renderAutoSlips();
+  }
+
+  window.switchDate = function(dateKey) {
+    state.date = dateKey;
+    closeAllDrawers(null);
+    rebuildLeaguePills();
+    applyFilters();
+  };
+
+  window.setLeague = function(leagueKey) {
+    state.league = leagueKey;
+    closeAllDrawers(null);
+    rebuildLeaguePills();
+    applyFilters();
+  };
+
+  window.setMode = function(modeKey) {
+    state.mode = modeKey;
+    applyFilters();
+  };
+
+  function fmtShortDate(iso) {
+    var parts = iso.split('-');
+    if (parts.length !== 3) return iso;
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var m = parseInt(parts[1], 10) - 1;
+    var d = parseInt(parts[2], 10);
+    return (months[m] || parts[1]) + ' ' + (d < 10 ? '0' + d : d);
+  }
+
+  function hydrateArchiveNav() {
+    var navEl = document.getElementById('archive-nav');
+    if (!navEl) return;
+    var isArchive = window.location.pathname.indexOf('/archive/') !== -1 || navEl.dataset.isArchive === 'true';
+    var indexUrl = isArchive ? 'index.json' : 'archive/index.json';
+    var curDate = navEl.dataset.currentDate || '';
+    fetch(indexUrl).then(function(r) {
+      if (!r.ok) return null;
+      return r.json();
+    }).then(function(dates) {
+      if (!Array.isArray(dates) || !dates.length) return;
+      var idx = dates.indexOf(curDate);
+      if (idx === -1) idx = dates.length - 1;
+      var prevDate = idx > 0 ? dates[idx - 1] : null;
+      var nextDate = idx < dates.length - 1 ? dates[idx + 1] : null;
+      var prefix = isArchive ? '' : 'archive/';
+      var latestHref = isArchive ? '../index.html' : 'index.html';
+      var html = '';
+      if (prevDate) {
+        html += '<a class="archive-nav-link tnum" href="' + prefix + 'predictions-' + prevDate + '.html">&larr; ' + fmtShortDate(prevDate) + '</a>';
+      } else {
+        html += '<span class="archive-nav-link disabled">&larr; Prev</span>';
+      }
+      if (isArchive) {
+        html += '<a class="archive-nav-link" href="' + latestHref + '">Latest</a>';
+      } else {
+        html += '<span class="archive-nav-current tnum">' + fmtShortDate(dates[idx]) + ' (Latest)</span>';
+      }
+      if (nextDate) {
+        html += '<a class="archive-nav-link tnum" href="' + prefix + 'predictions-' + nextDate + '.html">' + fmtShortDate(nextDate) + ' &rarr;</a>';
+      } else {
+        html += '<span class="archive-nav-link disabled">Next &rarr;</span>';
+      }
+      navEl.innerHTML = html;
+    }).catch(function() {});
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    loadMatchData();
+    var first = document.querySelector('.date-tab');
+    if (first) {
+      state.date = first.dataset.date;
+      rebuildLeaguePills();
+      applyFilters();
+    } else {
+      renderAutoSlips();
+    }
+    renderMySlip();
+    hydrateArchiveNav();
+  });
+})();
+</script>
+</body>
+</html>
